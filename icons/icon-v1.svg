@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="96" fill="#f6ecdc"/>
+<circle cx="128" cy="128" r="86" fill="#dff2ea"/>
+<circle cx="396" cy="116" r="72" fill="#fbe4ec"/>
+<circle cx="404" cy="404" r="88" fill="#fdf0cd"/>
+<circle cx="112" cy="404" r="66" fill="#e9e4f7"/>
+<text x="256" y="330" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="230" font-weight="900" fill="#2e7d6b" text-anchor="middle">薪</text>
+</svg>
