@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone20">
+<meta name="version" content="standalone21">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -310,6 +310,91 @@ dialog#profileDialog::backdrop{background:rgba(59,45,35,.45)}
 .profile-bar .cap{font-size:.88rem;white-space:nowrap}
 .profile-bar select{min-width:0;flex:1 1 auto;padding:6px 6px}
 .profile-btn{padding:5px 10px;font-size:.88rem;white-space:nowrap}
+}
+/* ===== 按鈕與控制項精簡（2026-12-19）：存檔列 31px、範例迷你膠囊 27px、
+   本月/年度 34px、卡片清除/收合 26px、說明併入標題列右側不再獨佔一列；
+   電腦與手機同步精簡，手機再壓一階，讓基本設定輸入欄直接露出來 ===== */
+button,select,summary{min-height:0}
+.wrap{padding:10px 12px 32px}
+.sticky{padding:8px 12px;border-width:1.5px;border-radius:14px}
+.sticky .lbl{font-size:1rem}
+.sticky .net{font-size:1.9rem}
+.sticky .sub{gap:12px;font-size:.86rem}
+.bar{height:8px;margin-top:6px}
+.legend{font-size:.78rem;margin-top:3px}
+h1{font-size:1.28rem;line-height:1.25;margin:10px 2px 0}
+.tagline{font-size:.85rem;line-height:1.45;margin:2px 2px 8px}
+/* 存檔工具列：單行、31px、13px、細邊框 */
+.profile-bar{gap:6px;flex-wrap:nowrap;margin:0 0 8px}
+.profile-bar .cap{font-size:13px;white-space:nowrap}
+.profile-bar select{flex:0 1 220px;min-width:0;height:31px;min-height:31px;padding:0 8px;font-size:13px;border-width:1.5px;border-radius:9px}
+.profile-btn{height:31px;min-height:31px;padding:0 10px;font-size:13px;border-width:1.5px;white-space:nowrap}
+/* 一鍵範例：迷你膠囊 27px，清除全部同列低調小按鈕不獨佔一行 */
+.scenarios{gap:6px;margin:0 0 8px}
+.scenarios .cap{font-size:13px}
+.chip{height:27px;min-height:27px;padding:2px 10px;font-size:12.5px;border-width:1px;line-height:1.2;display:inline-flex;align-items:center}
+.clear{height:27px;min-height:27px;padding:2px 10px;font-size:12.5px;border-width:1px;margin-left:0;background:transparent}
+/* 本月 / 年度切換條 34px */
+.mode-toggle{padding:3px;margin:0 auto 10px;border-radius:11px}
+.mode-toggle button{height:34px;min-height:34px;padding:0 8px;font-size:14px;border-radius:8px}
+.version-toggle{margin:0}
+.version-toggle button{font-size:13px}
+/* 卡片與標題列：右側預留說明膠囊位置，各區清除/收合欄位仍切齊 */
+section{position:relative;margin-bottom:12px;border-radius:14px}
+.sec-head{padding:7px 70px 7px 12px;font-size:1.02rem;gap:8px;min-height:40px}
+.sec-head .no{font-size:.8rem;padding:0 7px}
+.sec-actions{gap:6px}
+.sec-clear,.toggle-btn{width:62px;height:26px;min-height:26px;padding:0;font-size:12px}
+.sec-clear{border-width:1px}
+.sec-clear.armed{font-size:.72rem}
+.sec-clear-spacer{width:62px}
+.sec-summary{font-size:.78rem;padding:1px 8px}
+.sec-body{padding:10px 12px 12px}
+.grid{gap:10px}
+.field label,.field .flabel{font-size:.94rem;margin-bottom:4px}
+select,input[type=number],input[type=text]{min-height:40px;padding:7px 10px;border-width:1.5px;border-radius:10px}
+.switch-row{padding:8px 10px}
+.btn{min-height:38px;padding:8px 14px}
+.btn-row{margin-top:10px}
+.add-btn{min-height:34px;padding:5px 14px;font-size:.92rem;border-width:1.5px}
+.del{min-height:40px}
+details.basis-details>summary{min-height:36px;padding:7px 12px;font-size:.92rem;border-width:1.5px}
+/* 說明：迷你膠囊併入標題列最右側，內容以下拉卡片顯示（JS 把 details 移到 section 層） */
+details.note{position:absolute;top:7px;right:12px;margin:0;z-index:10;text-align:left}
+details.note summary{height:26px;padding:0 8px;font-size:12px;font-weight:800;color:#3b2d23;background:rgba(255,255,255,.94);border:none;align-items:center}
+details.note .note-body{position:absolute;top:31px;right:0;width:min(86vw,480px);max-height:min(62vh,520px);overflow-y:auto;margin-top:0;font-size:.88rem;border:1.5px solid var(--line);box-shadow:0 14px 36px rgba(60,40,10,.28);z-index:20}
+@media(min-width:960px){
+.sticky .net{font-size:2.3rem}
+.sec-head{font-size:1.08rem}
+select,input[type=number],input[type=text]{min-height:42px;padding:9px 12px}
+}
+@media(max-width:768px){
+.wrap{padding:8px 10px 28px}
+.sticky{padding:7px 10px}
+.sticky .lbl{font-size:.95rem}
+.sticky .net{font-size:1.65rem}
+.sticky .sub{gap:10px;font-size:.82rem}
+.legend{font-size:.74rem;gap:10px}
+h1{font-size:1.18rem;margin:8px 2px 0}
+.tagline{font-size:.78rem;margin:1px 2px 7px}
+.profile-bar{margin-bottom:7px}
+.profile-bar .cap{font-size:12.5px}
+.profile-bar select{flex:1 1 auto}
+.profile-btn{padding:0 8px}
+.scenarios{margin-bottom:7px;justify-content:center}
+.mode-toggle{margin-bottom:9px}
+section{margin-bottom:10px}
+.sec-body{padding:9px 10px 11px}
+details.note{right:10px}
+details.note summary{padding:0 7px;font-size:11.5px}
+}
+@media(max-width:640px){
+.sec-head{grid-template-columns:auto 1fr auto auto;column-gap:6px;padding:7px 64px 7px 10px;min-height:40px}
+.sec-head .no{font-size:.75rem;padding:0 6px}
+.sec-title{font-size:.95rem}
+.sec-summary{margin-top:5px;font-size:.74rem}
+.sec-clear,.toggle-btn,.sec-clear-spacer{width:54px}
+.sec-clear.armed{font-size:.65rem}
 }
 </style>
 </head>
@@ -2022,7 +2107,25 @@ loadProfiles();
 render();
 
 </script>
-<div class="xm-version">standalone20</div>
+<script>
+/* 說明膠囊併入標題列：把各區 details.note 移到 section 層，
+   收合狀態也看得到、點得到；內容以下拉卡片顯示，點外面或開別區自動關閉 */
+(function(){
+var notes=document.querySelectorAll("section > .sec-body > details.note");
+notes.forEach(function(d){d.parentElement.parentElement.appendChild(d);});
+document.querySelectorAll("details.note").forEach(function(d){
+d.addEventListener("toggle",function(){
+if(!d.open)return;
+document.querySelectorAll("details.note[open]").forEach(function(o){if(o!==d)o.open=false;});
+});
+});
+document.addEventListener("click",function(e){
+if(e.target.closest&&e.target.closest("details.note"))return;
+document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false;});
+});
+})();
+</script>
+<div class="xm-version">standalone21</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
