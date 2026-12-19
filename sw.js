@@ -1,4 +1,4 @@
-const CACHE = 'teacher-salary-standalone27';
+const CACHE = 'teacher-salary-standalone28';
 const ASSETS = ['./index.html', './manifest.webmanifest', './icons/icon-v1.svg'];
 self.addEventListener('install', (e) => {
   // cache:'reload' 繞過 HTTP 快取，預快取一定是線上最新版
