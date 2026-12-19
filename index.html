@@ -5,13 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone22">
+<meta name="version" content="standalone23">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
 <style>.xm-version{text-align:center;color:#8a7a68;font-size:11px;padding:10px 0 4px;font-family:system-ui,sans-serif;}</style>
-
-
 <title>教師薪資試算</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -351,9 +349,9 @@ h1{font-size:1.28rem;line-height:1.25;margin:10px 2px 0}
 .mode-toggle button{height:34px;min-height:34px;padding:0 8px;font-size:14px;border-radius:8px}
 .version-toggle{margin:0}
 .version-toggle button{font-size:13px}
-/* 卡片與標題列：右側預留說明膠囊位置，各區清除/收合欄位仍切齊 */
+/* 卡片與標題列：右側預留 ⓘ 說明圓鈕位置，各區清除/收合欄位仍切齊 */
 section{position:relative;margin-bottom:12px;border-radius:14px}
-.sec-head{padding:7px 66px 7px 12px;font-size:1.02rem;gap:8px;min-height:40px}
+.sec-head{padding:7px 44px 7px 12px;font-size:1.02rem;gap:8px;min-height:40px}
 .sec-head .no{font-size:.8rem;padding:0 7px}
 .sec-actions{gap:6px}
 .sec-clear,.toggle-btn{width:62px;height:26px;min-height:26px;padding:0;font-size:12px}
@@ -371,10 +369,10 @@ select,input[type=number],input[type=text]{min-height:40px;padding:7px 10px;bord
 .add-btn{min-height:34px;padding:5px 14px;font-size:.92rem;border-width:1.5px}
 .del{min-height:40px}
 details.basis-details>summary{min-height:36px;padding:7px 12px;font-size:.92rem;border-width:1.5px}
-/* 說明：迷你膠囊併入標題列最右側（2026-12-19 再縮小：23px 高、11.5px 字，
-   比清除/收合的 26px 略小一號、垂直置中對齊），內容以下拉卡片顯示（JS 把 details 移到 section 層） */
+/* 說明：改用 ⓘ 符號小圓鈕併入標題列最右側（2026-12-19 使用者：用符號代替文字，
+   24px 圓形、垂直置中對齊清除/收合），內容以下拉卡片顯示（JS 把 details 移到 section 層） */
 details.note{position:absolute;top:8px;right:12px;margin:0;z-index:10;text-align:left}
-details.note summary{height:23px;min-height:23px;padding:0 6px;font-size:11.5px;line-height:1;font-weight:800;color:#3b2d23;background:rgba(255,255,255,.94);border:none;align-items:center}
+details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:17px;line-height:1;font-weight:800;color:#3b2d23;background:rgba(255,255,255,.94);border:none;border-radius:50%;align-items:center;justify-content:center}
 details.note .note-body{position:absolute;top:28px;right:0;width:min(86vw,480px);max-height:min(62vh,520px);overflow-y:auto;margin-top:0;font-size:.88rem;border:1.5px solid var(--line);box-shadow:0 14px 36px rgba(60,40,10,.28);z-index:20}
 @media(min-width:960px){
 .sticky .net{font-size:2.3rem}
@@ -398,11 +396,11 @@ h1{font-size:1.18rem;margin:8px 2px 0}
 .mode-toggle{margin-bottom:9px}
 section{margin-bottom:10px}
 .sec-body{padding:9px 10px 11px}
-details.note{top:9px;right:10px}
-details.note summary{height:22px;min-height:22px;padding:0 5px;font-size:11px}
+details.note{top:8px;right:10px}
+details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:17px}
 }
 @media(max-width:640px){
-.sec-head{grid-template-columns:auto 1fr auto auto;column-gap:6px;padding:7px 60px 7px 10px;min-height:40px}
+.sec-head{grid-template-columns:auto 1fr auto auto;column-gap:6px;padding:7px 42px 7px 10px;min-height:40px}
 .sec-head .no{font-size:.75rem;padding:0 6px}
 .sec-title{font-size:.95rem}
 .sec-summary{margin-top:5px;font-size:.74rem}
@@ -460,7 +458,7 @@ details.note summary{height:22px;min-height:22px;padding:0 5px;font-size:11px}
 <section class="form-sec" id="basicSec">
 <div class="sec-head h-mint collapsible-head" data-toggle="basicSec" data-name="基本設定"><span class="no">01</span><span class="sec-title">基本設定</span><span class="sec-actions"><span class="sec-summary" id="sumBasic"></span><button type="button" class="sec-clear" data-clear-section="basic" aria-label="清除基本設定">清除</button><button type="button" class="toggle-btn" aria-expanded="true" aria-controls="basicBody" aria-label="收合基本設定">收合 ▴</button></span></div>
 <div class="sec-body" id="basicBody">
-<details class="note"><summary>說明 ▾</summary><div class="note-body">
+<details class="note"><summary aria-label="說明" title="說明">ⓘ</summary><div class="note-body">
 <p>「加2000前」是對舊薪資單用的：學術研究加給、主管職務加給（教保員職務加給）各減 2,000 元，未具證八折以減後金額計；健保級距、年終、考核與全年跟著重算，退撫、公保只看本薪、不變。116 年 4% 正式實施後會拿掉這個切換、4% 併入主數字。</p>
 <p>薪點決定本薪與學術研究加給級距：學士起敘 190、碩士 245、博士 330，之後依年資與考核晉級。</p>
 <p>未具合格教師證者，學術研究加給打八折（含 115/7 定額調增部分，實增 1,600 元）。</p>
@@ -568,7 +566,7 @@ details.note summary{height:22px;min-height:22px;padding:0 5px;font-size:11px}
 <section class="form-sec closed" id="regionSec">
 <div class="sec-head h-sky collapsible-head" data-toggle="regionSec" data-name="地域加給"><span class="no">02</span><span class="sec-title"><button type="button" class="term" data-t="地域加給" style="color:#fff;background:transparent">地域加給</button></span><span class="sec-actions"><span class="sec-summary" id="sumRegion"></span><button type="button" class="sec-clear" data-clear-section="region" aria-label="清除地域加給">清除</button><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="regionBody" aria-label="展開地域加給">展開 ▾</button></span></div>
 <div class="sec-body" id="regionBody">
-<details class="note"><summary>說明 ▾</summary><div class="note-body">
+<details class="note"><summary aria-label="說明" title="說明">ⓘ</summary><div class="note-body">
 <p>偏遠依學校到最近公車站／火車站步行路程分級；高山依海拔分級。兩者同時符合，基本數額合併、年資加成擇優。</p>
 <p>離島與其他地區擇一支給。代理教師只支基本數額，不計年資加成。教保員地域加給依各縣市補充規定核發，金額與教師表不同時請填自訂金額，不計年資加成。</p>
 <p>部分縣市採「地域加給合理化調整方案」，金額與全國表不同，請直接填自訂金額（基本數額＋年資加成的實領數），填了就以自訂為準。</p>
@@ -618,7 +616,7 @@ details.note summary{height:22px;min-height:22px;padding:0 5px;font-size:11px}
 <section class="form-sec closed" id="clockSec">
 <div class="sec-head h-butter collapsible-head" data-toggle="clockSec" data-name="鐘點費"><span class="no">03</span><span class="sec-title">鐘點費</span><span class="sec-actions"><span class="sec-summary" id="sumClock"></span><button type="button" class="sec-clear" data-clear-section="clock" aria-label="清除鐘點費">清除</button><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="clockBody" aria-label="展開鐘點費">展開 ▾</button></span></div>
 <div class="sec-body" id="clockBody">
-<details class="note"><summary>說明 ▾</summary><div class="note-body">
+<details class="note"><summary aria-label="說明" title="說明">ⓘ</summary><div class="note-body">
 <p>兼代課／超鐘點單價 114/9/1 起：國小 405、國中 455、高中 505 元／節。實際依出勤節數核發，段考、放假週會少算，請直接填本月實際節數（次），五週的月份就填五週的次數。</p>
 <p>輔導課各縣市規定不同，請依學校實際核發的單價填。</p>
 <p>社團課鐘點各縣市與學校規定不同，沒有全國統一價，請依學校實際核發的單價填。</p>
@@ -675,7 +673,7 @@ details.note summary{height:22px;min-height:22px;padding:0 5px;font-size:11px}
 <section class="form-sec closed" id="customSec">
 <div class="sec-head h-lav collapsible-head" data-toggle="customSec" data-name="自訂項目"><span class="no">04</span><span class="sec-title">自訂項目</span><span class="sec-actions"><span class="sec-summary" id="sumCustom"></span><button type="button" class="sec-clear" data-clear-section="custom" aria-label="清除自訂項目">清除</button><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="customBody" aria-label="展開自訂項目">展開 ▾</button></span></div>
 <div class="sec-body" id="customBody">
-<details class="note"><summary>說明 ▾</summary><div class="note-body">
+<details class="note"><summary aria-label="說明" title="說明">ⓘ</summary><div class="note-body">
 <p>薪資單上有、上面沒列的項目自己加：應發如子女教育補助、不休假加班費；扣款如教師會費、所得稅預扣、福利互助金。</p>
 <p>自訂項目只進本月應發／扣款，不影響健保投保金額與獎金基準。</p>
 </div></details>
@@ -696,7 +694,7 @@ details.note summary{height:22px;min-height:22px;padding:0 5px;font-size:11px}
 <section class="form-sec closed" id="deductSec">
 <div class="sec-head h-pink collapsible-head" data-toggle="deductSec" data-name="扣款設定"><span class="no">05</span><span class="sec-title">扣款設定</span><span class="sec-actions"><span class="sec-summary" id="sumDeduct"></span><button type="button" class="sec-clear" data-clear-section="deduct" aria-label="清除扣款設定">清除</button><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="deductBody" aria-label="展開扣款設定">展開 ▾</button></span></div>
 <div class="sec-body" id="deductBody">
-<details class="note"><summary>說明 ▾</summary><div class="note-body">
+<details class="note"><summary aria-label="說明" title="說明">ⓘ</summary><div class="note-body">
 <p>正式教師扣退撫、公保、健保；代理教師與教保員扣勞保、勞退自提（有選才扣）、健保，不扣公保與退撫。切換身分會自動換扣款項目。</p>
 <p>健保投保金額以月固定薪（本薪＋學術研究加給＋導師／特教／主管加給＋地域加給，不含鐘點、行政工作獎金與自訂項目）對照 115 年分級表；若與薪資單不同，可在「手動覆寫」填薪資單上的投保金額。</p>
 <p>所得稅不會自動算，需要的話在自訂扣款自己加一列「所得稅預扣」。</p>
@@ -731,7 +729,7 @@ details.note summary{height:22px;min-height:22px;padding:0 5px;font-size:11px}
 <section class="closed" id="bonusSec">
 <div class="sec-head h-peach collapsible-head" data-toggle="bonusSec" data-name="獎金與全年估算"><span class="no">06</span><span class="sec-title">獎金與全年估算</span><span class="sec-actions"><span class="sec-summary" id="sumBonus"></span><button type="button" class="sec-clear" data-clear-section="bonus" aria-label="清除獎金與全年估算">清除</button><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="bonusBody2" aria-label="展開獎金與全年估算">展開 ▾</button></span></div>
 <div class="sec-body" id="bonusBody2">
-<details class="note"><summary>說明 ▾</summary><div class="note-body">
+<details class="note"><summary aria-label="說明" title="說明">ⓘ</summary><div class="note-body">
 <p>年終工作獎金基準＝本薪＋學術研究加給＋主管職務加給（不含導師、特教、地域、行政工作獎金），乘 1.5 個月，再按在職月數比例。</p>
 <p>考核獎金基準＝薪給總額（本薪＋學術研究加給＋主管＋導師＋特教＋地域，不含鐘點與行政工作獎金）。代理教師無考核獎金。教保員年終基準＝月薪＋職務加給，也無考核獎金，年終考核甲等是次學年晉一級。</p>
 <p>全年估算＝固定薪 × 12 ＋ 全年鐘點（依全年上課月數）＋ 年終 ＋ 考核 － 月扣款 × 12。獎金未扣所得稅與補充保費。</p>
@@ -786,7 +784,7 @@ details.note summary{height:22px;min-height:22px;padding:0 5px;font-size:11px}
 <section class="closed" id="raiseSec">
 <div class="sec-head h-butter collapsible-head" data-toggle="raiseSec" data-name="加薪試算對照"><span class="no">08</span><span class="sec-title">加薪試算對照</span><span class="sec-actions"><span class="sec-summary" id="sumRaise"></span><button type="button" class="sec-clear" data-clear-section="raise" aria-label="清除加薪試算對照">清除</button><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="raiseBody2" aria-label="展開加薪試算對照">展開 ▾</button></span></div>
 <div class="sec-body" id="raiseBody2">
-<details class="note"><summary>說明 ▾</summary><div class="note-body">
+<details class="note"><summary aria-label="說明" title="說明">ⓘ</summary><div class="note-body">
 <p>預設 4% 是 116 年<button type="button" class="term" data-t="通案調薪">通案調薪</button>預估，預計 116/1/1 生效，待 116 年度中央政府總預算通過後實施，尚未確定。可以自己改百分比試算（可填小數，如 3、3.5、5、10）。</p>
 <p>教保員調升：月薪與職務加給，扣款同步重算。</p>
 <p>教師調升：本薪、學術研究加給、主管職務加給。導師、特教、行政工作獎金、鐘點費（含輔導課、社團課、課後班）、地域加給基本數額不調；地域年資加成隨本薪重算。扣款（退撫、公保、健保級距、自提）同步重算，健保以調薪後固定薪重新對照級距（手動覆寫不套用）。</p>
@@ -2123,7 +2121,7 @@ render();
 
 </script>
 <script>
-/* 說明膠囊併入標題列：把各區 details.note 移到 section 層，
+/* ⓘ 說明圓鈕併入標題列：把各區 details.note 移到 section 層，
    收合狀態也看得到、點得到；內容以下拉卡片顯示，點外面或開別區自動關閉 */
 (function(){
 var notes=document.querySelectorAll("section > .sec-body > details.note");
@@ -2140,7 +2138,7 @@ document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false
 });
 })();
 </script>
-<div class="xm-version">standalone22</div>
+<div class="xm-version">standalone23</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
