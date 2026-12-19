@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone25">
+<meta name="version" content="standalone26">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -427,7 +427,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 </div>
 
 <h1>教師薪資試算</h1>
-<p class="tagline" id="tagline">115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；教保員用公幼契約進用薪資支給基準表）。</p>
+<p class="tagline" id="tagline">115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；幼兒園正式／代理教師沿用教師標準；公幼教保員 115/8/1 起每月 +2,000 元，具合格教師證開關在身分選教保員時出現）。</p>
 
 <div class="profile-bar no-print">
 <span class="cap">存檔：</span>
@@ -488,7 +488,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <option value="junior" selected>國中</option>
 <option value="senior">高中</option>
 </select>
-<div class="hint" id="stageHint">影響兼代課鐘點費單價</div>
+<div class="hint" id="stageHint">幼兒園／國小／國中／高中，影響兼代課鐘點費單價</div>
 </div>
 <div class="field teacher-only"><span class="flabel"><button type="button" class="term" data-t="薪點">薪點</button>（自動帶入<button type="button" class="term" data-t="本薪">本薪</button>）</span>
 <select id="salaryPoint"></select>
@@ -2183,9 +2183,24 @@ document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false
 });
 })();
 </script>
-<div class="xm-version">standalone25</div>
+<div class="xm-version">standalone26</div>
 <script>
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+if('serviceWorker' in navigator){
+  var hadController = !!navigator.serviceWorker.controller;
+  var reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function(){
+    // 新版 SW 接管後自動重載一次（首次安裝不重載、防無限重載）
+    if(!hadController || reloaded) return;
+    try{ if(sessionStorage.getItem('sw-reloaded-26')) return; sessionStorage.setItem('sw-reloaded-26','1'); }catch(e){}
+    reloaded = true; location.reload();
+  });
+  navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(function(reg){
+    reg.update().catch(function(){});
+    document.addEventListener('visibilitychange', function(){
+      if(document.visibilityState === 'visible') reg.update().catch(function(){});
+    });
+  }).catch(function(){});
+}
 </script>
 </body>
 </html>
