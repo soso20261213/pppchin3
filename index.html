@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone26">
+<meta name="version" content="standalone27">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -343,6 +343,7 @@ h1{font-size:1.28rem;line-height:1.25;margin:10px 2px 0}
 .chip:nth-child(4){border-color:var(--sky);background:var(--sky-bg);color:#2f567c}
 .chip:nth-child(5){border-color:var(--lav);background:var(--lav-bg);color:#52448a}
 .chip:nth-child(6){border-color:var(--peach);background:var(--peach-bg);color:#8f3f1e}
+.chip:nth-child(7){border-color:#5c7a3a;background:#e6efd8;color:#3f5a26}
 .clear{height:27px;min-height:27px;padding:2px 10px;font-size:12.5px;border-width:1px;margin-left:0;background:transparent}
 /* 本月 / 年度切換條 34px */
 .mode-toggle{padding:3px;margin:0 auto 10px;border-radius:11px}
@@ -427,7 +428,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 </div>
 
 <h1>教師薪資試算</h1>
-<p class="tagline" id="tagline">115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；幼兒園正式／代理教師沿用教師標準；公幼教保員 115/8/1 起每月 +2,000 元，具合格教師證開關在身分選教保員時出現）。</p>
+<p class="tagline" id="tagline">115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；幼教老師（幼兒園正式／代理教師）沿用教師標準，與契約進用教保員不同；公幼教保員 115/8/1 起每月 +2,000 元，具合格教師證開關在身分選教保員時出現）。</p>
 
 <div class="profile-bar no-print">
 <span class="cap">存檔：</span>
@@ -450,6 +451,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <button type="button" class="chip" data-scenario="homeroom">導師</button>
 <button type="button" class="chip" data-scenario="director">主任</button>
 <button type="button" class="chip" data-scenario="agent">代理教師</button>
+<button type="button" class="chip" data-scenario="kinder">幼教老師</button>
 <button type="button" class="chip" data-scenario="caregiver">教保員</button>
 <button type="button" class="clear" id="clearBtn">清除全部</button>
 </div>
@@ -462,7 +464,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <p>薪點決定本薪與學術研究加給級距：學士起敘 190、碩士 245、博士 330，之後依年資與考核晉級。</p>
 <p>未具合格教師證者，學術研究加給打八折（含 115/7 定額調增部分，實增 1,600 元）。</p>
 <p>行政工作獎金依學校班級數與主管機關審定分三級，不是每位兼行政教師自動都有，請依學校核定選。</p>
-<p>教保員（公立幼兒園契約進用）不看薪點，依學歷與級別（第 1–20 級）對照薪資支給基準表領月薪；高級中等學校學歷者依助理教保員表。兼任組長、主任或專任園長才有職務加給，助理教保員沒有。公幼教保員自 115/8/1 起每月定額調增 2,000 元：「加2000後」版本月薪已含這 2,000 元，「加2000前」版本用 114/1/1 級別表原金額、職務加給也扣回 2,000 元。具合格教師證的教保員請勾開關，116 年試算會分開提示（見 08）。幼兒園正式／代理教師本薪、學術研究加給、導師、特教與扣款沿用教師標準，行政職務可選園長 9,750 元。</p>
+<p>教保員（公立幼兒園契約進用）不看薪點，依學歷與級別（第 1–20 級）對照薪資支給基準表領月薪；高級中等學校學歷者依助理教保員表。兼任組長、主任或專任園長才有職務加給，助理教保員沒有。公幼教保員自 115/8/1 起每月定額調增 2,000 元：「加2000後」版本月薪已含這 2,000 元，「加2000前」版本用 114/1/1 級別表原金額、職務加給也扣回 2,000 元。具合格教師證的教保員請勾開關，116 年試算會分開提示（見 08）。幼教老師是幼兒園正式／代理教師：身分選正式教師（或代理教師）、學校階段選「幼教老師（幼兒園）」，本薪、學術研究加給、導師、特教與扣款沿用教師標準，行政職務可選園長 9,750 元；跟契約進用的教保員是兩種身分，不要選錯。</p>
 </div></details>
 <div class="grid">
 <div class="field wide"><span class="flabel">對照版本</span>
@@ -481,14 +483,14 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 </select>
 <div class="hint" id="identityHint"></div>
 </div>
-<div class="field teacher-only"><span class="flabel">學校階段</span>
+<div class="field teacher-only"><span class="flabel">學校階段（<button type="button" class="term" data-t="幼教老師">幼教老師</button>選幼兒園）</span>
 <select id="stage">
-<option value="kinder">幼兒園</option>
+<option value="kinder">幼教老師（幼兒園）</option>
 <option value="elem">國小</option>
 <option value="junior" selected>國中</option>
 <option value="senior">高中</option>
 </select>
-<div class="hint" id="stageHint">幼兒園／國小／國中／高中，影響兼代課鐘點費單價</div>
+<div class="hint" id="stageHint">幼教老師（幼兒園）／國小／國中／高中，影響兼代課鐘點費單價</div>
 </div>
 <div class="field teacher-only"><span class="flabel"><button type="button" class="term" data-t="薪點">薪點</button>（自動帶入<button type="button" class="term" data-t="本薪">本薪</button>）</span>
 <select id="salaryPoint"></select>
@@ -848,7 +850,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 </ul>
 <h3>【三、教保員與助理教保員】</h3>
 <ul>
-<li>・<button type="button" class="term" data-t="月薪">月薪</button>：114/1/1 級別表（第 1–20 級，依學歷分表，高中學歷依助理教保員表）；公幼教保員自 115/8/1 起每月定額調增 2,000 元，「加2000後」版本已含、「加2000前」版本不含且職務加給扣回 2,000 元。幼兒園正式／代理教師依教師標準，園長主管職務加給 9,750 元（已含 115/7 +2,000）。</li>
+<li>・<button type="button" class="term" data-t="月薪">月薪</button>：114/1/1 級別表（第 1–20 級，依學歷分表，高中學歷依助理教保員表）；公幼教保員自 115/8/1 起每月定額調增 2,000 元，「加2000後」版本已含、「加2000前」版本不含且職務加給扣回 2,000 元。幼教老師（幼兒園正式／代理教師）依教師標準，園長主管職務加給 9,750 元（已含 115/7 +2,000）；與契約進用教保員不同。</li>
 <li>・<button type="button" class="term" data-t="職務加給">職務加給</button>與獎金：115/7/1 含調增版為委五 6,320／薦六 6,870／薦七 7,930／薦八 9,750 元（組長依級別對應委五至薦七、主任薦七、園長薦八）；行政獎金準用教師規定。</li>
 <li>・年終與考核：年終以 1.5 個月（月薪＋職務加給）估算；無<button type="button" class="term" data-t="考核獎金">考核獎金</button>（甲等晉級、丙等不發年終）。</li>
 </ul>
@@ -928,7 +930,7 @@ var REMOTE={1:[3090,10],2:[4120,20],3:[6180,30]};
 var MOUNTAIN={1:[1030,10],2:[2060,10],3:[4120,20],4:[8240,30]};
 var ISLAND={1:[7700,10],2:[8730,20],3:[9790,30]};
 var STAGE_RATE={elem:405,junior:455,senior:505};
-var STAGE_NAME={kinder:"幼兒園",elem:"國小",junior:"國中",senior:"高中"};
+var STAGE_NAME={kinder:"幼教老師（幼兒園）",elem:"國小",junior:"國中",senior:"高中"};
 var CARE_SALARY={
 junior:[39126,40273,41420,42568,43715,44863,46010,47158,48305,49453,50600,51747,52895,54042,55190,56338,57485,58632,59779,60928],
 bachelor:[41420,42568,43715,44863,46010,47158,48305,49453,50600,51747,52895,54042,55190,56338,57485,58632,59779,60928,62075,63222],
@@ -983,7 +985,8 @@ var TERMS={
 "職務加給":"教保員兼任組長、主任或專任園長才有的每月加給，依級別與職務分級。",
 "契約進用":"依勞動基準法簽勞動契約進用，不是編制內教師，參加勞保與勞退。",
 "延長照顧":"幼兒園放學後延長照顧幼兒的時段，鐘點費依園所核發單價自訂填。",
-"課後留園":"幼兒園課後留園照顧，鐘點費依園所核發單價自訂填。"
+"課後留園":"幼兒園課後留園照顧，鐘點費依園所核發單價自訂填。",
+"幼教老師":"幼兒園正式／代理教師，薪資沿用教師標準（本薪看薪點）；跟契約進用、月薪看學歷級別的教保員是兩種身分。"
 };
 
 /* salary point options */
@@ -1220,13 +1223,13 @@ var isKinder=$("stage").value==="kinder";
 $("kinderPrincipalOpt").hidden=!isKinder;
 $("kinderPrincipalOpt").disabled=!isKinder;
 document.querySelectorAll(".kinder-note").forEach(function(el){el.classList.toggle("hidden",!isKinder)});
-$("stageHint").textContent=isKinder?"幼兒園鐘點單價自訂（延長照顧／課後留園），行政職務可選園長":"影響兼代課鐘點費單價";
-$("subRateLabel").textContent=isKinder?"每節單價（幼兒園自訂，依園所核發）":"每節單價（依階段自動帶，可改）";
+$("stageHint").textContent=isKinder?"幼教老師（幼兒園正式／代理教師）沿用教師標準，跟教保員不同；鐘點單價自訂（延長照顧／課後留園），行政職務可選園長":"影響兼代課鐘點費單價";
+$("subRateLabel").textContent=isKinder?"每節單價（幼教老師／幼兒園自訂，依園所核發）":"每節單價（依階段自動帶，可改）";
 $("careRaiseExtraRow").classList.toggle("hidden",!(r.isCare&&r.careEdu!=="assistant"&&!r.careCert));
 $("careCertRaiseNote").classList.toggle("hidden",!(r.isCare&&r.careCert));
 $("identityHint").textContent=r.identity==="formalOld"?"公保 7.22%・退撫基金，扣退撫、公保、健保":r.identity==="formalNew"?"公保 16.33%・個人專戶制退撫儲金，可自願增提":r.isCare?"扣勞保、勞退自提、健保，不扣公保退撫；無考核獎金，甲等晉一級":"扣勞保、勞退自提、健保；地域加給不計年資，無考核獎金";
 $("bothHint").classList.toggle("hidden",r.isCare||!($("homeroom").checked&&r.admin>0));
-$("tagline").textContent=r.before?"目前以「加2000前」對照舊薪資單：學術研究加給、主管／教保職務加給各少 2,000 元，公幼教保員月薪未含 115/8/1 定額 +2,000 元（未具證八折以減後金額計），健保級距與獎金跟著重算，退撫公保不變。":"115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；公幼教保員 115/8/1 起每月定額調增 2,000 元）。";
+$("tagline").textContent=r.before?"目前以「加2000前」對照舊薪資單：學術研究加給、主管／教保職務加給各少 2,000 元，公幼教保員月薪未含 115/8/1 定額 +2,000 元（未具證八折以減後金額計），健保級距與獎金跟著重算，退撫公保不變。":"115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；幼教老師（幼兒園正式／代理教師）沿用教師標準；公幼教保員 115/8/1 起每月定額調增 2,000 元）。";
 $("adminRoleSuffix").textContent=r.before?"，加2000前":"，已含 115/7 定額 +2,000";
 $("careAdminSuffix").textContent=r.before?"，加2000前":"，已含 115/7 定額 +2,000";
 function setOpt(selId,val,text){var s=$(selId);for(var i=0;i<s.options.length;i++){if(s.options[i].value===val){s.options[i].textContent=text;break}}}
@@ -1251,7 +1254,7 @@ $("academicShow").value=fmt(r.academic)+" 元";
 $("academicHint").textContent=(r.cert?("依 "+r.point+" 薪點級距"):("全額 "+fmt(r.acadFull)+" × 八折"))+(r.before?"（加2000前）":"");
 $("regionShow").value=fmt(r.region.total)+" 元";
 $("regionHint").textContent=r.region.note;
-$("subHint").textContent=(r.isCare||isKinder)?("本月 "+r.subHours+" 節（次），"+fmt(r.subPay)+" 元（"+(isKinder?"幼兒園延長照顧／課後留園，":"")+"單價自訂、依園所核發）"):("本月 "+r.subHours+" 節（次），"+fmt(r.subPay)+" 元（"+STAGE_NAME[$("stage").value]+"標準 "+STAGE_RATE[$("stage").value]+" 元／節）");
+$("subHint").textContent=(r.isCare||isKinder)?("本月 "+r.subHours+" 節（次），"+fmt(r.subPay)+" 元（"+(isKinder?"幼教老師延長照顧／課後留園，":"")+"單價自訂、依園所核發）"):("本月 "+r.subHours+" 節（次），"+fmt(r.subPay)+" 元（"+STAGE_NAME[$("stage").value]+"標準 "+STAGE_RATE[$("stage").value]+" 元／節）");
 $("tutorHint").textContent="本月 "+fmt(r.tutorPay)+" 元";
 $("clubHint").textContent="本月 "+fmt(r.clubPay)+" 元";
 $("afterHint").textContent="本月 "+fmt(r.afterPay)+" 元"+(isKinder?"（延長照顧／課後留園，單價自訂）":"");
@@ -1384,6 +1387,7 @@ master:function(){$("identity").value="formalNew";$("salaryPoint").value="245"},
 homeroom:function(){$("salaryPoint").value="245";$("homeroom").checked=true},
 director:function(){$("salaryPoint").value="350";$("adminRole").value="director1";$("adminBonus").value="1000"},
 agent:function(){$("identity").value="agent";$("salaryPoint").value="190";$("cert").checked=false;$("appraisal").value="0"},
+kinder:function(){$("identity").value="formalNew";$("stage").value="kinder";$("salaryPoint").value="190";$("homeroom").checked=true;$("subRate").value=""},
 caregiver:function(){$("identity").value="caregiver";$("careEdu").value="bachelor";updateCareLevelOptions();$("careLevel").value="1";$("careAdminRole").value="none";$("appraisal").value="0"}
 };
 document.querySelectorAll("[data-scenario]").forEach(function(btn){
@@ -2183,15 +2187,14 @@ document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false
 });
 })();
 </script>
-<div class="xm-version">standalone26</div>
+<div class="xm-version">standalone27</div>
 <script>
 if('serviceWorker' in navigator){
   var hadController = !!navigator.serviceWorker.controller;
   var reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', function(){
-    // 新版 SW 接管後自動重載一次（首次安裝不重載、防無限重載）
     if(!hadController || reloaded) return;
-    try{ if(sessionStorage.getItem('sw-reloaded-26')) return; sessionStorage.setItem('sw-reloaded-26','1'); }catch(e){}
+    try{ if(sessionStorage.getItem('sw-reloaded-27')) return; sessionStorage.setItem('sw-reloaded-27','1'); }catch(e){}
     reloaded = true; location.reload();
   });
   navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(function(reg){
