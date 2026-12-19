@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<script>try{if(localStorage.getItem("xian-apps-gate-v1")!=="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1")document.documentElement.classList.add("xian-gate-locked");}catch(e){document.documentElement.classList.add("xian-gate-locked");}</script>
+<script>try{if(localStorage.getItem("xian-apps-gate-v1")!=="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"&&localStorage.getItem("xian-apps-share-v1:teacher-salary")!=="cd62ac65ea5e4c193c813aec7c914fdd1b1679433357074b34860f953a21f762")document.documentElement.classList.add("xian-gate-locked");}catch(e){document.documentElement.classList.add("xian-gate-locked");}</script>
 <style>
 html.xian-gate-locked body>*:not(#xian-gate){display:none!important;}
 html.xian-gate-locked body{overflow:hidden!important;}
@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone28">
+<meta name="version" content="standalone29">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -441,6 +441,8 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <script>
 (function(){
   var HASH="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1";
+  var SHARE_HASH="cd62ac65ea5e4c193c813aec7c914fdd1b1679433357074b34860f953a21f762";
+  var SHARE_KEY="xian-apps-share-v1:teacher-salary";
   
 function xianSha256(input){
   var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
@@ -476,8 +478,8 @@ function xianSha256(input){
   return H.map(function(x){return ("00000000"+(x>>>0).toString(16)).slice(-8);}).join("");
 }
 
-  function digest(value){
-    var text="xian-apps-gate-v1:"+value;
+  function digest(prefix,value){
+    var text=prefix+value;
     if(window.crypto&&crypto.subtle&&window.TextEncoder){
       return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)).then(function(buf){
         return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");
@@ -493,20 +495,24 @@ function xianSha256(input){
   }
   form.addEventListener("submit",function(ev){
     ev.preventDefault();
-    digest(input.value).then(function(hex){
-      if(hex===HASH){
+    var value=input.value;
+    Promise.all([digest("xian-apps-gate-v1:",value),digest("xian-apps-share-v1:teacher-salary:",value)]).then(function(hexes){
+      if(hexes[0]===HASH){
         try{localStorage.setItem("xian-apps-gate-v1",HASH);}catch(e){}
-        document.documentElement.classList.remove("xian-gate-locked");
-        input.value="";err.textContent="";
-        window.scrollTo(0,0);
+      }else if(hexes[1]===SHARE_HASH){
+        try{localStorage.setItem(SHARE_KEY,SHARE_HASH);}catch(e){}
       }else{
         err.textContent="密碼不對，再試一次";
         input.value="";input.focus();
+        return;
       }
+      document.documentElement.classList.remove("xian-gate-locked");
+      input.value="";err.textContent="";
+      window.scrollTo(0,0);
     });
   });
   document.getElementById("xian-gate-lock").addEventListener("click",function(){
-    try{localStorage.removeItem("xian-apps-gate-v1");}catch(e){}
+    try{["xian-apps-gate-v1","xian-apps-share-v1:xian-xian-mei-shi","xian-apps-share-v1:mi-ke-ju","xian-apps-share-v1:rou-wan-ze-ri","xian-apps-share-v1:xian-xian-suan-suan","xian-apps-share-v1:teacher-salary","xian-apps-share-v1:psi-surgery"].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
     document.documentElement.classList.add("xian-gate-locked");
     input.value="";err.textContent="";
     setTimeout(function(){try{input.focus();}catch(e){}},60);
@@ -2290,7 +2296,7 @@ document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false
 });
 })();
 </script>
-<div class="xm-version">standalone28</div>
+<div class="xm-version">standalone29</div>
 <script>
 if('serviceWorker' in navigator){
   var hadController = !!navigator.serviceWorker.controller;
