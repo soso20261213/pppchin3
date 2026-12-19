@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone19">
+<meta name="version" content="standalone20">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -290,6 +290,27 @@ td.va-val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;wid
 td.va-val .formula{font-size:.8rem;color:var(--muted);font-weight:400}
 #previewBody table:not(.va-cmp){table-layout:fixed}
 #previewBody table:not(.va-cmp) td:first-child{width:62%}
+/* 多份存檔列：表頭下方小小一排，家裡多位教師各存一份、切換帶入 */
+.profile-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:0 0 12px}
+.profile-bar .cap{font-weight:900;font-size:.92rem;color:var(--sky)}
+.profile-bar select{width:auto;min-width:150px;max-width:240px;padding:6px 10px;min-height:40px;border-color:var(--sky);background:var(--sky-bg);font-weight:900}
+.profile-btn{border:2px solid var(--sky);background:#fff;color:#2f567c;border-radius:99px;padding:5px 14px;font-weight:800;cursor:pointer;min-height:40px;font-size:.92rem}
+.profile-btn:active{transform:scale(.97)}
+.profile-btn.armed{background:#c0392b;border-color:#c0392b;color:#fff}
+dialog#profileDialog{border:none;border-radius:18px;padding:0;width:min(92vw,400px);background:#fffdf7;color:var(--ink);box-shadow:0 18px 50px rgba(60,40,10,.35);margin:auto}
+dialog#profileDialog::backdrop{background:rgba(59,45,35,.45)}
+.profile-dlg{padding:20px 22px 16px;text-align:center}
+.profile-dlg h2{margin:0 0 6px;font-size:1.15rem;color:var(--sky)}
+.profile-dlg p{margin:0 0 12px;font-size:.9rem;color:var(--muted);text-align:left}
+.profile-dlg .row{display:flex;gap:8px;margin-top:14px}
+.profile-dlg .row .btn{flex:1}
+.profile-dlg .btn.cancel{background:#fff;color:var(--muted);border:1.5px solid #cbb894}
+@media(max-width:480px){
+.profile-bar{gap:6px;flex-wrap:nowrap}
+.profile-bar .cap{font-size:.88rem;white-space:nowrap}
+.profile-bar select{min-width:0;flex:1 1 auto;padding:6px 6px}
+.profile-btn{padding:5px 10px;font-size:.88rem;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -310,7 +331,15 @@ td.va-val .formula{font-size:.8rem;color:var(--muted);font-weight:400}
 </div>
 
 <h1>教師薪資試算</h1>
-<p class="tagline" id="tagline">115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；教保員用公幼契約進用薪資支給基準表）。點橘色標記的詞，看一句白話說明。</p>
+<p class="tagline" id="tagline">115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；教保員用公幼契約進用薪資支給基準表）。</p>
+
+<div class="profile-bar no-print">
+<span class="cap">存檔：</span>
+<select id="profileSelect" aria-label="選擇存檔"></select>
+<button type="button" class="profile-btn" id="profileAddBtn">＋新增</button>
+<button type="button" class="profile-btn" id="profileRenameBtn">改名</button>
+<button type="button" class="profile-btn" id="profileDeleteBtn">刪除</button>
+</div>
 
 <div class="scenarios no-print">
 <span class="cap">一鍵範例：</span>
@@ -721,7 +750,7 @@ td.va-val .formula{font-size:.8rem;color:var(--muted);font-weight:400}
 </section>
 
 <div class="foot">
-<p>免登入、不送出資料；所有計算都在這台裝置的瀏覽器裡完成。設定只存本機、不上傳，下次打開自動帶回；按「清除全部」會一併清掉保存。</p>
+<p>免登入、不送出資料；所有計算都在這台裝置的瀏覽器裡完成。存檔只存本機、不上傳，下次打開自動帶回目前這份；按「清除全部」只清目前這份存檔，其他存檔不動。</p>
 </div>
 </div>
 
@@ -748,6 +777,18 @@ td.va-val .formula{font-size:.8rem;color:var(--muted);font-weight:400}
 <div class="preview-foot">
 <button type="button" class="btn peach" id="imageDownloadBtn">下載圖檔</button>
 <button type="button" class="btn" id="imageCloseBtn">關閉</button>
+</div>
+</dialog>
+
+<dialog id="profileDialog" aria-labelledby="profileDlgTitle">
+<div class="profile-dlg">
+<h2 id="profileDlgTitle">存檔名稱</h2>
+<p id="profileDlgHint">幫這份存檔取個名字，例：爸爸、媽媽、大姐。改任何欄位都會自動存進目前這份。</p>
+<input type="text" id="profileNameInput" maxlength="20" placeholder="例：爸爸" aria-label="存檔名稱">
+<div class="row">
+<button type="button" class="btn cancel" id="profileCancelBtn">取消</button>
+<button type="button" class="btn secondary" id="profileSaveBtn">儲存</button>
+</div>
 </div>
 </dialog>
 
@@ -1053,7 +1094,7 @@ else{$("adminBonusField").classList.remove("hidden")}
 $("appraisalField").classList.toggle("hidden",r.isCare);
 $("identityHint").textContent=r.identity==="formalOld"?"公保 7.22%・退撫基金，扣退撫、公保、健保":r.identity==="formalNew"?"公保 16.33%・個人專戶制退撫儲金，可自願增提":r.isCare?"扣勞保、勞退自提、健保，不扣公保退撫；無考核獎金，甲等晉一級":"扣勞保、勞退自提、健保；地域加給不計年資，無考核獎金";
 $("bothHint").classList.toggle("hidden",r.isCare||!($("homeroom").checked&&r.admin>0));
-$("tagline").textContent=r.before?"目前以「加2000前」對照舊薪資單：學術研究加給、主管／教保職務加給各少 2,000 元（未具證八折以減後金額計），健保級距與獎金跟著重算，退撫公保不變。點橘色標記的詞，看一句白話說明。":"115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；教保員用公幼契約進用薪資支給基準表）。點橘色標記的詞，看一句白話說明。";
+$("tagline").textContent=r.before?"目前以「加2000前」對照舊薪資單：學術研究加給、主管／教保職務加給各少 2,000 元（未具證八折以減後金額計），健保級距與獎金跟著重算，退撫公保不變。":"115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；教保員用公幼契約進用薪資支給基準表）。";
 $("adminRoleSuffix").textContent=r.before?"，加2000前":"，已含 115/7 定額 +2,000";
 $("careAdminSuffix").textContent=r.before?"，加2000前":"，已含 115/7 定額 +2,000";
 function setOpt(selId,val,text){var s=$(selId);for(var i=0;i<s.options.length;i++){if(s.options[i].value===val){s.options[i].textContent=text;break}}}
@@ -1226,8 +1267,9 @@ return;
 }
 clearTimeout(clearTimer);clearArmed=false;this.textContent="清除全部";this.classList.remove("armed");
 suppressSave=true;resetAll();render();suppressSave=false;
-try{localStorage.removeItem(STORAGE_KEY)}catch(e){}
-toast("已清除，回到預設值");
+saveState();
+var cp=activeProfile();
+toast("已清除「"+(cp?cp.name:"目前存檔")+"」，回到預設值，其他存檔不動");
 });
 
 /* 每區清除鍵：兩段確認，只清該區回預設、其他區不動；render() 同步重算、存本機與收合小字 */
@@ -1725,14 +1767,20 @@ document.querySelectorAll("select,input").forEach(function(el){
 el.addEventListener("input",render);
 el.addEventListener("change",render);
 });
-/* 本機保存：設定只存這台裝置的 localStorage，不上傳；環境擋住時靜默略過 */
+/* 本機保存＋多份存檔：設定只存這台裝置的 localStorage，不上傳；環境擋住時靜默略過。
+   家裡多位教師各存一份、可命名，改任何欄位自動存進目前這份，切換就帶入該人全部設定。
+   舊版單份存檔（STORAGE_KEY）第一次打開自動變成第一份「教師1」，不遺失；
+   之後也同步寫回舊鍵，退回舊版時還讀得到目前這份。 */
 var STORAGE_KEY="teacher-salary-calc-v1";
+var PROFILES_KEY="teacher-salary-profiles-v1";
 var suppressSave=false;
 var SAVE_FIELDS=["identity","stage","salaryPoint","special","adminRole","adminBonus","careEdu","careLevel","careAdminRole",
 "remote","mountain","island","regionYears","regionCustom",
 "subHours","subMonths","subRate","tutorHours","tutorRate","tutorMonths","clubHours","clubRate","clubMonths","afterHours","afterRate","afterMonths",
 "voluntary","laborVoluntary","dependents","healthOverride","yearEndMonths","appraisal","raisePct"];
 var SAVE_CHECKS=["cert","homeroom"];
+var PROFILES=[];
+var ACTIVE_PROFILE_ID=null;
 function collectCustomRows(listId){
 var out=[];
 $(listId).querySelectorAll(".custom-row").forEach(function(r){
@@ -1740,23 +1788,36 @@ out.push({name:r.querySelector(".c-name").value,amount:r.querySelector(".c-amt")
 });
 return out;
 }
-function saveState(){
-if(suppressSave)return;
-try{
+function collectState(){
 var data={v:1,mode:MODE,version:VERSION,fields:{},checks:{},
 customAdd:collectCustomRows("customAddList"),customDed:collectCustomRows("customDedList")};
 SAVE_FIELDS.forEach(function(id){data.fields[id]=$(id).value});
 SAVE_CHECKS.forEach(function(id){data.checks[id]=!!$(id).checked});
-localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+return data;
+}
+function activeProfile(){
+for(var i=0;i<PROFILES.length;i++){if(PROFILES[i].id===ACTIVE_PROFILE_ID)return PROFILES[i]}
+return null;
+}
+function persistProfiles(){
+try{
+localStorage.setItem(PROFILES_KEY,JSON.stringify({v:1,activeId:ACTIVE_PROFILE_ID,profiles:PROFILES}));
+var p=activeProfile();
+if(p&&p.data)localStorage.setItem(STORAGE_KEY,JSON.stringify(p.data));
 }catch(e){}
 }
-function loadState(){
-var data=null;
-try{
-var raw=localStorage.getItem(STORAGE_KEY);
-if(!raw)return;
-data=JSON.parse(raw);
-}catch(e){return}
+function saveState(){
+if(suppressSave)return;
+var p=activeProfile();
+if(!p)return;
+p.data=collectState();
+persistProfiles();
+}
+function applyState(data){
+resetAll();
+MODE="month";
+$("modeMonth").classList.add("on");
+$("modeYear").classList.remove("on");
 if(!data||typeof data!=="object")return;
 try{
 if(data.fields)SAVE_FIELDS.forEach(function(id){
@@ -1802,6 +1863,141 @@ syncVersionButtons();
 }
 }catch(e){}
 }
+function refreshProfileSelect(){
+var sel=$("profileSelect");
+sel.innerHTML="";
+PROFILES.forEach(function(p){
+var opt=document.createElement("option");
+opt.value=p.id;
+opt.textContent=p.name;
+sel.appendChild(opt);
+});
+sel.value=ACTIVE_PROFILE_ID;
+}
+function makeProfileId(){
+return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+}
+function loadProfiles(){
+var stored=null;
+try{
+var raw=localStorage.getItem(PROFILES_KEY);
+if(raw)stored=JSON.parse(raw);
+}catch(e){}
+if(stored&&Array.isArray(stored.profiles)){
+PROFILES=stored.profiles.filter(function(p){
+return p&&typeof p==="object"&&typeof p.id==="string"&&typeof p.name==="string"&&p.name;
+}).slice(0,50);
+}
+if(!PROFILES.length){
+var legacy=null;
+try{
+var legacyRaw=localStorage.getItem(STORAGE_KEY);
+if(legacyRaw)legacy=JSON.parse(legacyRaw);
+}catch(e){}
+PROFILES=[{id:makeProfileId(),name:"教師1",data:(legacy&&typeof legacy==="object")?legacy:null}];
+ACTIVE_PROFILE_ID=PROFILES[0].id;
+}else{
+ACTIVE_PROFILE_ID=PROFILES[0].id;
+if(stored&&typeof stored.activeId==="string"){
+for(var i=0;i<PROFILES.length;i++){if(PROFILES[i].id===stored.activeId){ACTIVE_PROFILE_ID=stored.activeId;break}}
+}
+}
+refreshProfileSelect();
+var p=activeProfile();
+applyState(p?p.data:null);
+}
+function switchProfile(id){
+var target=null;
+for(var i=0;i<PROFILES.length;i++){if(PROFILES[i].id===id)target=PROFILES[i]}
+if(!target||id===ACTIVE_PROFILE_ID){refreshProfileSelect();return}
+var cur=activeProfile();
+if(cur)cur.data=collectState();
+ACTIVE_PROFILE_ID=id;
+refreshProfileSelect();
+applyState(target.data);
+render();
+toast("已切換到「"+target.name+"」");
+}
+/* 存檔列操作：新增（複製目前設定再改名調整）、改名、刪除（兩段確認） */
+$("profileSelect").addEventListener("change",function(){switchProfile(this.value)});
+function openProfileDialog(title,hint,value){
+$("profileDlgTitle").textContent=title;
+$("profileDlgHint").textContent=hint;
+$("profileNameInput").value=value||"";
+var d=$("profileDialog");
+if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");
+$("profileNameInput").focus();
+$("profileNameInput").select();
+}
+function closeProfileDialog(){
+var d=$("profileDialog");
+if(d.close)d.close();else d.removeAttribute("open");
+}
+$("profileAddBtn").addEventListener("click",function(){
+var cur=activeProfile();
+if(cur)cur.data=collectState();
+var n=PROFILES.length+1,name="教師"+n;
+while(PROFILES.some(function(p){return p.name===name})){n++;name="教師"+n}
+var np={id:makeProfileId(),name:name,data:JSON.parse(JSON.stringify(collectState()))};
+PROFILES.push(np);
+ACTIVE_PROFILE_ID=np.id;
+refreshProfileSelect();
+persistProfiles();
+render();
+openProfileDialog("新增存檔","已複製目前設定成新的一份，取個名字（例：媽媽）後再改他的身分、薪點等欄位；原本那份不會被動到。",name);
+});
+$("profileRenameBtn").addEventListener("click",function(){
+var p=activeProfile();
+if(!p)return;
+openProfileDialog("存檔改名","幫這份存檔取個名字，例：爸爸、媽媽、大姐。改任何欄位都會自動存進目前這份。",p.name);
+});
+function saveProfileName(){
+var p=activeProfile();
+if(!p){closeProfileDialog();return}
+var name=$("profileNameInput").value.trim();
+if(!name){toast("請輸入存檔名稱");$("profileNameInput").focus();return}
+if(PROFILES.some(function(o){return o.id!==p.id&&o.name===name})){toast("已有同名存檔，換個名字");$("profileNameInput").focus();return}
+p.name=name;
+refreshProfileSelect();
+persistProfiles();
+closeProfileDialog();
+toast("已存成「"+name+"」");
+}
+$("profileSaveBtn").addEventListener("click",saveProfileName);
+$("profileCancelBtn").addEventListener("click",closeProfileDialog);
+$("profileNameInput").addEventListener("keydown",function(e){
+if(e.key==="Enter"){e.preventDefault();saveProfileName()}
+});
+$("profileDialog").addEventListener("click",function(e){
+if(e.target===this)closeProfileDialog();
+});
+var profileDeleteArmed=false,profileDeleteTimer=null;
+$("profileDeleteBtn").addEventListener("click",function(){
+var p=activeProfile();
+if(!p)return;
+if(PROFILES.length<=1){toast("只剩一份存檔，不能刪除");return}
+if(!profileDeleteArmed){
+profileDeleteArmed=true;
+this.textContent="確定刪除「"+p.name+"」？";
+this.classList.add("armed");
+var self=this;
+profileDeleteTimer=setTimeout(function(){
+profileDeleteArmed=false;self.textContent="刪除";self.classList.remove("armed");
+},3000);
+return;
+}
+clearTimeout(profileDeleteTimer);
+profileDeleteArmed=false;
+this.textContent="刪除";
+this.classList.remove("armed");
+var deletedName=p.name;
+PROFILES=PROFILES.filter(function(o){return o.id!==p.id});
+ACTIVE_PROFILE_ID=PROFILES[0].id;
+refreshProfileSelect();
+applyState(PROFILES[0].data);
+render();
+toast("已刪除「"+deletedName+"」，切換到「"+PROFILES[0].name+"」");
+});
 /* 各區收合：非常態區與扣款設定每次打開預設先收合（金額在按鈕旁小字顯示），
    基本設定、本月明細預設展開、只補收合鍵讓需要的人能合；頁尾計算基準摘要常駐、完整規則用 details 收合，不走這套；
    點區標題或「展開／收合」鈕切換，術語鈕與清除鍵不觸發；在該區填了資料就展開、不自動合回去 */
@@ -1822,11 +2018,11 @@ el.addEventListener("input",function(){if(sec.classList.contains("closed"))setOp
 el.addEventListener("change",function(){if(sec.classList.contains("closed"))setOpen(true)});
 });
 });
-loadState();
+loadProfiles();
 render();
 
 </script>
-<div class="xm-version">standalone19</div>
+<div class="xm-version">standalone20</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
