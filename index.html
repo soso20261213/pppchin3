@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone21">
+<meta name="version" content="standalone22">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
 <style>.xm-version{text-align:center;color:#8a7a68;font-size:11px;padding:10px 0 4px;font-family:system-ui,sans-serif;}</style>
+
+
 <title>教師薪資試算</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -329,10 +331,20 @@ h1{font-size:1.28rem;line-height:1.25;margin:10px 2px 0}
 .profile-bar .cap{font-size:13px;white-space:nowrap}
 .profile-bar select{flex:0 1 220px;min-width:0;height:31px;min-height:31px;padding:0 8px;font-size:13px;border-width:1.5px;border-radius:9px}
 .profile-btn{height:31px;min-height:31px;padding:0 10px;font-size:13px;border-width:1.5px;white-space:nowrap}
-/* 一鍵範例：迷你膠囊 27px，清除全部同列低調小按鈕不獨佔一行 */
-.scenarios{gap:6px;margin:0 0 8px}
-.scenarios .cap{font-size:13px}
+/* 一鍵範例：平常收合，只留一顆迷你膠囊，需要再點開；展開後迷你膠囊 27px，
+   清除全部同列低調小按鈕不獨佔一行 */
+.scenarios-fold{margin:0 0 8px;text-align:center}
+.scenarios-fold>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:4px;height:27px;min-height:27px;padding:2px 12px;font-size:12.5px;font-weight:800;color:#1f5c4e;background:var(--mint-bg);border:1px solid var(--mint);border-radius:99px;line-height:1.2}
+.scenarios-fold>summary::-webkit-details-marker{display:none}
+.scenarios-fold>summary .chev{display:inline-block;transition:transform .2s}
+.scenarios-fold[open]>summary .chev{transform:rotate(180deg)}
+.scenarios{gap:6px;margin:7px 0 0;justify-content:center}
 .chip{height:27px;min-height:27px;padding:2px 10px;font-size:12.5px;border-width:1px;line-height:1.2;display:inline-flex;align-items:center}
+.chip:nth-child(2){border-color:var(--pink);background:var(--pink-bg);color:#8f3a5a}
+.chip:nth-child(3){border-color:var(--butter);background:var(--butter-bg);color:#7a580a}
+.chip:nth-child(4){border-color:var(--sky);background:var(--sky-bg);color:#2f567c}
+.chip:nth-child(5){border-color:var(--lav);background:var(--lav-bg);color:#52448a}
+.chip:nth-child(6){border-color:var(--peach);background:var(--peach-bg);color:#8f3f1e}
 .clear{height:27px;min-height:27px;padding:2px 10px;font-size:12.5px;border-width:1px;margin-left:0;background:transparent}
 /* 本月 / 年度切換條 34px */
 .mode-toggle{padding:3px;margin:0 auto 10px;border-radius:11px}
@@ -341,7 +353,7 @@ h1{font-size:1.28rem;line-height:1.25;margin:10px 2px 0}
 .version-toggle button{font-size:13px}
 /* 卡片與標題列：右側預留說明膠囊位置，各區清除/收合欄位仍切齊 */
 section{position:relative;margin-bottom:12px;border-radius:14px}
-.sec-head{padding:7px 70px 7px 12px;font-size:1.02rem;gap:8px;min-height:40px}
+.sec-head{padding:7px 66px 7px 12px;font-size:1.02rem;gap:8px;min-height:40px}
 .sec-head .no{font-size:.8rem;padding:0 7px}
 .sec-actions{gap:6px}
 .sec-clear,.toggle-btn{width:62px;height:26px;min-height:26px;padding:0;font-size:12px}
@@ -359,10 +371,11 @@ select,input[type=number],input[type=text]{min-height:40px;padding:7px 10px;bord
 .add-btn{min-height:34px;padding:5px 14px;font-size:.92rem;border-width:1.5px}
 .del{min-height:40px}
 details.basis-details>summary{min-height:36px;padding:7px 12px;font-size:.92rem;border-width:1.5px}
-/* 說明：迷你膠囊併入標題列最右側，內容以下拉卡片顯示（JS 把 details 移到 section 層） */
-details.note{position:absolute;top:7px;right:12px;margin:0;z-index:10;text-align:left}
-details.note summary{height:26px;padding:0 8px;font-size:12px;font-weight:800;color:#3b2d23;background:rgba(255,255,255,.94);border:none;align-items:center}
-details.note .note-body{position:absolute;top:31px;right:0;width:min(86vw,480px);max-height:min(62vh,520px);overflow-y:auto;margin-top:0;font-size:.88rem;border:1.5px solid var(--line);box-shadow:0 14px 36px rgba(60,40,10,.28);z-index:20}
+/* 說明：迷你膠囊併入標題列最右側（2026-12-19 再縮小：23px 高、11.5px 字，
+   比清除/收合的 26px 略小一號、垂直置中對齊），內容以下拉卡片顯示（JS 把 details 移到 section 層） */
+details.note{position:absolute;top:8px;right:12px;margin:0;z-index:10;text-align:left}
+details.note summary{height:23px;min-height:23px;padding:0 6px;font-size:11.5px;line-height:1;font-weight:800;color:#3b2d23;background:rgba(255,255,255,.94);border:none;align-items:center}
+details.note .note-body{position:absolute;top:28px;right:0;width:min(86vw,480px);max-height:min(62vh,520px);overflow-y:auto;margin-top:0;font-size:.88rem;border:1.5px solid var(--line);box-shadow:0 14px 36px rgba(60,40,10,.28);z-index:20}
 @media(min-width:960px){
 .sticky .net{font-size:2.3rem}
 .sec-head{font-size:1.08rem}
@@ -381,15 +394,15 @@ h1{font-size:1.18rem;margin:8px 2px 0}
 .profile-bar .cap{font-size:12.5px}
 .profile-bar select{flex:1 1 auto}
 .profile-btn{padding:0 8px}
-.scenarios{margin-bottom:7px;justify-content:center}
+.scenarios-fold{margin-bottom:7px}
 .mode-toggle{margin-bottom:9px}
 section{margin-bottom:10px}
 .sec-body{padding:9px 10px 11px}
-details.note{right:10px}
-details.note summary{padding:0 7px;font-size:11.5px}
+details.note{top:9px;right:10px}
+details.note summary{height:22px;min-height:22px;padding:0 5px;font-size:11px}
 }
 @media(max-width:640px){
-.sec-head{grid-template-columns:auto 1fr auto auto;column-gap:6px;padding:7px 64px 7px 10px;min-height:40px}
+.sec-head{grid-template-columns:auto 1fr auto auto;column-gap:6px;padding:7px 60px 7px 10px;min-height:40px}
 .sec-head .no{font-size:.75rem;padding:0 6px}
 .sec-title{font-size:.95rem}
 .sec-summary{margin-top:5px;font-size:.74rem}
@@ -426,8 +439,9 @@ details.note summary{padding:0 7px;font-size:11.5px}
 <button type="button" class="profile-btn" id="profileDeleteBtn">刪除</button>
 </div>
 
-<div class="scenarios no-print">
-<span class="cap">一鍵範例：</span>
+<details class="scenarios-fold no-print">
+<summary>一鍵範例 <span class="chev">▾</span></summary>
+<div class="scenarios">
 <button type="button" class="chip" data-scenario="bachelor">新進學士</button>
 <button type="button" class="chip" data-scenario="master">新進碩士</button>
 <button type="button" class="chip" data-scenario="homeroom">導師</button>
@@ -436,6 +450,7 @@ details.note summary{padding:0 7px;font-size:11.5px}
 <button type="button" class="chip" data-scenario="caregiver">教保員</button>
 <button type="button" class="clear" id="clearBtn">清除全部</button>
 </div>
+</details>
 
 <div class="mode-toggle no-print" role="tablist" aria-label="本月或年度模式">
 <button type="button" id="modeMonth" class="on">本月</button>
@@ -2125,7 +2140,7 @@ document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false
 });
 })();
 </script>
-<div class="xm-version">standalone21</div>
+<div class="xm-version">standalone22</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
