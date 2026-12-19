@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone24">
+<meta name="version" content="standalone25">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -462,7 +462,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <p>薪點決定本薪與學術研究加給級距：學士起敘 190、碩士 245、博士 330，之後依年資與考核晉級。</p>
 <p>未具合格教師證者，學術研究加給打八折（含 115/7 定額調增部分，實增 1,600 元）。</p>
 <p>行政工作獎金依學校班級數與主管機關審定分三級，不是每位兼行政教師自動都有，請依學校核定選。</p>
-<p>教保員（公立幼兒園契約進用）不看薪點，依學歷與級別（第 1–20 級）對照薪資支給基準表領月薪；高級中等學校學歷者依助理教保員表。兼任組長、主任或專任園長才有職務加給，助理教保員沒有。</p>
+<p>教保員（公立幼兒園契約進用）不看薪點，依學歷與級別（第 1–20 級）對照薪資支給基準表領月薪；高級中等學校學歷者依助理教保員表。兼任組長、主任或專任園長才有職務加給，助理教保員沒有。公幼教保員自 115/8/1 起每月定額調增 2,000 元：「加2000後」版本月薪已含這 2,000 元，「加2000前」版本用 114/1/1 級別表原金額、職務加給也扣回 2,000 元。具合格教師證的教保員請勾開關，116 年試算會分開提示（見 08）。幼兒園正式／代理教師本薪、學術研究加給、導師、特教與扣款沿用教師標準，行政職務可選園長 9,750 元。</p>
 </div></details>
 <div class="grid">
 <div class="field wide"><span class="flabel">對照版本</span>
@@ -470,7 +470,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <button type="button" id="verAfter" class="on" aria-pressed="true">115/7加2000後（現在）</button>
 <button type="button" id="verBefore" aria-pressed="false">加2000前（對舊薪資單）</button>
 </div>
-<div class="hint">對115/7以前或還沒補發的薪資單用；116年4%正式實施後會拿掉切換、4%併入主數字</div>
+<div class="hint">對115/7以前或還沒補發的薪資單用；116年4%正式實施後會拿掉切換、4%併入主數字。公幼教保員自 115/8/1 起每月定額調增 2,000 元（加2000後版本已含、加2000前不含）</div>
 </div>
 <div class="field"><span class="flabel">身分</span>
 <select id="identity">
@@ -483,11 +483,12 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 </div>
 <div class="field teacher-only"><span class="flabel">學校階段</span>
 <select id="stage">
+<option value="kinder">幼兒園</option>
 <option value="elem">國小</option>
 <option value="junior" selected>國中</option>
 <option value="senior">高中</option>
 </select>
-<div class="hint">影響兼代課鐘點費單價</div>
+<div class="hint" id="stageHint">影響兼代課鐘點費單價</div>
 </div>
 <div class="field teacher-only"><span class="flabel"><button type="button" class="term" data-t="薪點">薪點</button>（自動帶入<button type="button" class="term" data-t="本薪">本薪</button>）</span>
 <select id="salaryPoint"></select>
@@ -513,6 +514,12 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <option value="principal">園長　9,750</option>
 </select>
 <div class="hint" id="careAdminHint"></div>
+</div>
+<div class="field caregiver-only hidden" id="careCertField"><span class="flabel"><button type="button" class="term" data-t="合格教師證">具合格教師證</button></span>
+<div class="switch-row"><span>具合格教師證 <span class="amt">116 年另訂新基準表</span></span>
+<span class="switch"><input type="checkbox" id="careCert" aria-label="教保員具合格教師證"><span class="track"></span></span>
+</div>
+<div class="hint">未勾＝一般教保員，116 年通案調薪外再加額外調增（見 08）；助理教保員不顯示此開關</div>
 </div>
 <div class="field agent-only hidden"><span class="flabel"><button type="button" class="term" data-t="合格教師證">合格教師證</button></span>
 <div class="switch-row"><span>具合格教師證 <span class="amt">關閉＝學術研究加給八折</span></span>
@@ -541,6 +548,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <option value="director2">主任（高中處室、70 班以上國中處室）　9,750</option>
 <option value="principal" data-principal="1">校長（國中小）　12,010</option>
 <option value="hsPrincipal" data-principal="1">高中職校長　15,510</option>
+<option value="kinderPrincipal" id="kinderPrincipalOpt" hidden>園長（幼兒園）　9,750</option>
 </select>
 <div class="hint" id="adminHint"></div>
 </div>
@@ -619,14 +627,14 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <p>兼代課／超鐘點單價 114/9/1 起：國小 405、國中 455、高中 505 元／節。實際依出勤節數核發，段考、放假週會少算，請直接填本月實際節數（次），五週的月份就填五週的次數。</p>
 <p>輔導課各縣市規定不同，請依學校實際核發的單價填。</p>
 <p>社團課鐘點各縣市與學校規定不同，沒有全國統一價，請依學校實際核發的單價填。</p>
-<p>課後班是放學後的課後照顧、第八節輔導、學習扶助這一類，跟超鐘點不同，單價各縣市與學校規定不同，請依學校實際核發的單價填。</p>
+<p>課後班是放學後的課後照顧、第八節輔導、學習扶助這一類，跟超鐘點不同，單價各縣市與學校規定不同，請依學校實際核發的單價填。學校階段選「幼兒園」時，兼代課／課後班就是延長照顧／課後留園，單價自訂、依園所核發填，全年上課月數照樣選。</p>
 </div></details>
 <div class="grid">
-<div class="field"><span class="flabel"><button type="button" class="term" data-t="兼代課">兼代課／超鐘點</button>本月節數（次）</span>
+<div class="field"><span class="flabel"><button type="button" class="term" data-t="兼代課">兼代課／超鐘點</button><span class="kinder-note hidden">（<button type="button" class="term" data-t="延長照顧">延長照顧</button>／<button type="button" class="term" data-t="課後留園">課後留園</button>）</span>本月節數（次）</span>
 <input type="number" id="subHours" inputmode="numeric" min="0" value="0" placeholder="例：16">
 <div class="hint">直接填本月實際次數，五週的月份就填五週的節數，不用再乘週數</div>
 </div>
-<div class="field"><span class="flabel">每節單價（依階段自動帶，可改）</span>
+<div class="field"><span class="flabel" id="subRateLabel">每節單價（依階段自動帶，可改）</span>
 <input type="number" id="subRate" inputmode="numeric" min="0" value="455">
 <div class="hint" id="subHint"></div>
 </div>
@@ -654,7 +662,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <div class="field"><span class="flabel">社團課全年上課月數（年度模式用）</span>
 <select id="clubMonths"></select>
 </div>
-<div class="field"><span class="flabel"><button type="button" class="term" data-t="課後班">課後班</button>本月節數</span>
+<div class="field"><span class="flabel"><button type="button" class="term" data-t="課後班">課後班</button><span class="kinder-note hidden">（<button type="button" class="term" data-t="延長照顧">延長照顧</button>／<button type="button" class="term" data-t="課後留園">課後留園</button>）</span>本月節數</span>
 <input type="number" id="afterHours" inputmode="numeric" min="0" value="0" placeholder="例：8">
 </div>
 <div class="field"><span class="flabel">課後班每節單價（自訂）</span>
@@ -785,7 +793,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <div class="sec-body" id="raiseBody2">
 <details class="note"><summary aria-label="說明" title="說明">ⓘ</summary><div class="note-body">
 <p>預設 4% 是 116 年<button type="button" class="term" data-t="通案調薪">通案調薪</button>預估，預計 116/1/1 生效，待 116 年度中央政府總預算通過後實施，尚未確定。可以自己改百分比試算（可填小數，如 3、3.5、5、10）。</p>
-<p>教保員調升：月薪與職務加給，扣款同步重算。</p>
+<p>教保員調升：月薪與職務加給，扣款同步重算。依教育部 115/12/18 公布方案，一般教保員 116 年除通案調薪外再加額外調增 2,500～3,500 元（下方欄位可調，預設 2,500 元），一併計入預估月薪並重算勞健保與年終；以「加2000後」版本計，學士畢業初任 116/1 後預估為 48,800 元，試算以此公布初任金額為錨點校準各級距。具合格教師證者 116/1/1 起另訂新基準表，目前先以百分比試算。</p>
 <p>教師調升：本薪、學術研究加給、主管職務加給。導師、特教、行政工作獎金、鐘點費（含輔導課、社團課、課後班）、地域加給基本數額不調；地域年資加成隨本薪重算。扣款（退撫、公保、健保級距、自提）同步重算，健保以調薪後固定薪重新對照級距（手動覆寫不套用）。</p>
 <p>預估金額以現行金額乘上加薪百分比後四捨五入到元；實際實施時薪額表會重編，金額可能差幾十元，以新待遇表為準。</p>
 </div></details>
@@ -794,6 +802,14 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <span class="pct-wrap"><input type="number" id="raisePct" inputmode="decimal" step="0.1" value="4" aria-label="加薪百分比"><span class="pct-sign">%</span></span>
 <span class="rl">會變多少錢？</span>
 <span class="rhint">預設 4% 是 116 年預估、待預算通過，可自己改 % 試算，實際以新待遇表為準。</span>
+</div>
+<div class="raise-row no-print hidden" id="careRaiseExtraRow">
+<span class="rl">116 年額外調增金額</span>
+<span class="pct-wrap"><input type="number" id="careRaiseExtra" inputmode="numeric" min="2500" max="3500" step="100" value="2500" aria-label="116 年額外調增金額"><span class="pct-sign">元</span></span>
+<span class="rhint" id="careRaiseExtraHint">一般教保員：通案調薪 % 之外再加這筆（可自訂 2,500～3,500 元），計入 116 年預估月薪並重算勞健保與年終。以「加2000後」版本、預設 2,500 元計，大學畢業初任 116/1 後預估為 48,800 元。</span>
+</div>
+<div class="raise-row no-print hidden" id="careCertRaiseNote">
+<span class="rhint" style="font-size:.95rem;color:var(--ink)">具合格教師證：116/1/1 起參考教師薪資表明定新基準表（含通案 4%），大學畢業初任為 50,830 元，待正式各級距新表發布後更新；目前先以上方百分比試算。</span>
 </div>
 <div class="big3" style="margin:0 0 12px">
 <div class="box b-butter"><div class="t" id="raiseNetLabel">調薪後每月實領</div><div class="v" id="raiseNetMonth">0</div></div>
@@ -812,7 +828,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <section class="no-print" id="sourceSec">
 <div class="sec-head h-lav"><span class="no">§</span><span class="sec-title">計算基準</span></div>
 <div class="basis-body">
-<p class="basis-summary">本試算依 114–115 年現行公教與教保員待遇標準計算（已含 115/7/1 學術研究與主管加給定額調增 2,000 元、115/2/1 特教加給 2,800 元及 115/1/1 勞健保分級表）。116 年調薪方案與草案均非確定金額，不併入主數字；未計入所得稅、二代健保補充保費、不休假加班費（可自訂加入）及健保減免補助，實際金額以人事室核定為準。</p>
+<p class="basis-summary">本試算依 114–115 年現行公教與教保員待遇標準計算（已含 115/7/1 學術研究與主管加給定額調增 2,000 元、公幼教保員 115/8/1 起每月定額調增 2,000 元、115/2/1 特教加給 2,800 元及 115/1/1 勞健保分級表）。116 年調薪與學前教保新表不併入主數字（08 可試算）；未計入所得稅、二代健保補充保費、不休假加班費（可自訂加入）及健保減免補助，實際金額以人事室核定為準。</p>
 <details class="basis-details" id="basisDetails">
 <summary>查看完整計算基準與規則 <span class="chev" aria-hidden="true">▾</span></summary>
 <div class="basis-full">
@@ -832,13 +848,13 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 </ul>
 <h3>【三、教保員與助理教保員】</h3>
 <ul>
-<li>・<button type="button" class="term" data-t="月薪">月薪</button>：114/1/1 起適用（第 1–20 級，依學歷分表，高中學歷依助理教保員表）。</li>
+<li>・<button type="button" class="term" data-t="月薪">月薪</button>：114/1/1 級別表（第 1–20 級，依學歷分表，高中學歷依助理教保員表）；公幼教保員自 115/8/1 起每月定額調增 2,000 元，「加2000後」版本已含、「加2000前」版本不含且職務加給扣回 2,000 元。幼兒園正式／代理教師依教師標準，園長主管職務加給 9,750 元（已含 115/7 +2,000）。</li>
 <li>・<button type="button" class="term" data-t="職務加給">職務加給</button>與獎金：115/7/1 含調增版為委五 6,320／薦六 6,870／薦七 7,930／薦八 9,750 元（組長依級別對應委五至薦七、主任薦七、園長薦八）；行政獎金準用教師規定。</li>
 <li>・年終與考核：年終以 1.5 個月（月薪＋職務加給）估算；無<button type="button" class="term" data-t="考核獎金">考核獎金</button>（甲等晉級、丙等不發年終）。</li>
 </ul>
 <h3>【四、調薪預估與未計入】</h3>
 <ul>
-<li>・116 年軍公教 +4%（待總預算通過）及教保員新表草案（尚未正式發布）均不併入主數字。</li>
+<li>・依教育部 115/12/18 公布方案：公幼教保員 115/8/1 起每月 +2,000 元；116/1/1 起具教師證者另訂新表（學士初任 50,830 元）、其他教保員通案 +4% 再加 2,500～3,500 元（學士初任 48,800 元），實際各級距以正式核定表為準。116 年軍公教 +4% 待總預算通過，均不併入主數字。</li>
 <li>・未計入綜合所得稅、二代健保補充保費、不休假加班費（可自訂）及健保減免補助。</li>
 </ul>
 </div>
@@ -912,7 +928,7 @@ var REMOTE={1:[3090,10],2:[4120,20],3:[6180,30]};
 var MOUNTAIN={1:[1030,10],2:[2060,10],3:[4120,20],4:[8240,30]};
 var ISLAND={1:[7700,10],2:[8730,20],3:[9790,30]};
 var STAGE_RATE={elem:405,junior:455,senior:505};
-var STAGE_NAME={elem:"國小",junior:"國中",senior:"高中"};
+var STAGE_NAME={kinder:"幼兒園",elem:"國小",junior:"國中",senior:"高中"};
 var CARE_SALARY={
 junior:[39126,40273,41420,42568,43715,44863,46010,47158,48305,49453,50600,51747,52895,54042,55190,56338,57485,58632,59779,60928],
 bachelor:[41420,42568,43715,44863,46010,47158,48305,49453,50600,51747,52895,54042,55190,56338,57485,58632,59779,60928,62075,63222],
@@ -920,6 +936,10 @@ master:[43715,44863,46010,47158,48305,49453,50600,51747,52895,54042,55190,56338,
 assistant:[34536,35110,35682,36257,36830,37404,37978,38552,39126,39698,40273,40847,41420,41994,42568,43142,43715,44289,44863,45436]};
 var CARE_EDU_NAME={junior:"專科",bachelor:"學士",master:"碩士以上",assistant:"助理教保員"};
 var CARE_ADMIN_NAME={leader:"組長",director:"主任",principal:"園長"};
+/* 116 一般教保員錨點校準：公布學士初任 48,800，(41,420+2,000)×1.04+2,500=47,657，差額 1,143 為新表重編校準，
+   使預設 4%＋額外 2,500 元時學士第 1 級預估月薪正好 48,800；各級距同加此校準，正式表發布後更新。 */
+var CARE116_CAL=48800-Math.round((CARE_SALARY.bachelor[0]+2000)*1.04)-2500;
+function careRaiseExtraAmt(){var v=parseFloat($("careRaiseExtra").value);if(isNaN(v))return 2500;return Math.min(3500,Math.max(2500,Math.round(v)))}
 
 var TERMS={
 "實領":"應發合計扣掉所有扣款後，實際匯進帳戶的錢。",
@@ -961,7 +981,9 @@ var TERMS={
 "級別":"教保員月薪的級距，第 1–20 級，新進第 1 級，考核甲等次學年晉一級。",
 "月薪":"教保員依學歷與級別對照薪資支給基準表的固定月薪，不含職務加給與鐘點。",
 "職務加給":"教保員兼任組長、主任或專任園長才有的每月加給，依級別與職務分級。",
-"契約進用":"依勞動基準法簽勞動契約進用，不是編制內教師，參加勞保與勞退。"
+"契約進用":"依勞動基準法簽勞動契約進用，不是編制內教師，參加勞保與勞退。",
+"延長照顧":"幼兒園放學後延長照顧幼兒的時段，鐘點費依園所核發單價自訂填。",
+"課後留園":"幼兒園課後留園照顧，鐘點費依園所核發單價自訂填。"
 };
 
 /* salary point options */
@@ -989,10 +1011,12 @@ var IDENTITY_NAME={formalOld:"正式教師（112/7/1 前初任）",formalNew:"�
 function careSubtitle(r){return r.careEdu==="assistant"?("助理教保員・第 "+r.careLevel+" 級"):(IDENTITY_NAME.caregiver+"・"+CARE_EDU_NAME[r.careEdu]+"・第 "+r.careLevel+" 級")}
 function updateCareLevelOptions(){
 var edu=$("careEdu").value,sel=$("careLevel");
-if(sel.dataset.edu===edu&&sel.options.length)return;
+var key=edu+"|"+VERSION;
+if(sel.dataset.edu===key&&sel.options.length)return;
 var cur=sel.value||"1",html="";
-CARE_SALARY[edu].forEach(function(amt,i){html+='<option value="'+(i+1)+'">第 '+(i+1)+" 級　月薪 "+fmt(amt)+"</option>"});
-sel.innerHTML=html;sel.dataset.edu=edu;
+var plus=(edu!=="assistant"&&VERSION!=="before")?2000:0;
+CARE_SALARY[edu].forEach(function(amt,i){html+='<option value="'+(i+1)+'">第 '+(i+1)+" 級　月薪 "+fmt(amt+plus)+(plus?"（含115/8 +2,000）":"")+"</option>"});
+sel.innerHTML=html;sel.dataset.edu=key;
 sel.value=(parseInt(cur,10)>=1&&parseInt(cur,10)<=20)?cur:"1";
 }
 
@@ -1048,18 +1072,21 @@ var acadFull=academicFull(point,isPrincipal)-(before?2000:0);
 var identity0=$("identity").value;
 var cert=identity0!=="agent"||$("cert").checked;
 var academic0=cert?acadFull:Math.round(acadFull*0.8);
-var ADMIN_AMT={none:0,director1:7930,director2:9750,principal:12010,hsPrincipal:15510};
+var ADMIN_AMT={none:0,director1:7930,director2:9750,principal:12010,hsPrincipal:15510,kinderPrincipal:9750};
 var admin0=adminSel.value==="leader"?(point<=230?6320:point<=275?6870:7930):(ADMIN_AMT[adminSel.value]||0);
 var isCare=identity0==="caregiver";
 var careEdu=$("careEdu").value,careLevel=Math.min(20,Math.max(1,parseInt($("careLevel").value,10)||1));
 var careAdminRole=$("careAdminRole").value;
+var careCert=isCare&&careEdu!=="assistant"&&$("careCert").checked;
 if(isCare){
-base0=CARE_SALARY[careEdu][careLevel-1];
+base0=CARE_SALARY[careEdu][careLevel-1]+((careEdu!=="assistant"&&!before)?2000:0);
 academic0=0;acadFull=0;
 admin0=careEdu==="assistant"?0:careAdminRole==="leader"?(careLevel<=5?6320:careLevel<=8?6870:7930):careAdminRole==="director"?7930:careAdminRole==="principal"?9750:0;
 }
 if(before&&admin0>0)admin0-=2000;
 var base=Math.round(base0*factor);
+var careExtra116=0;
+if(isScenario&&isCare&&careEdu!=="assistant"&&!careCert){careExtra116=careRaiseExtraAmt();base+=careExtra116+CARE116_CAL}
 var academic=Math.round(academic0*factor);
 var admin=Math.round(admin0*factor);
 var homeroom=isCare?0:($("homeroom").checked?4000:0);
@@ -1075,7 +1102,7 @@ var afterHours=Math.max(0,num("afterHours")),afterRate=Math.max(0,num("afterRate
 var afterPay=Math.round(afterHours*afterRate);
 var addItems=[],dedItems=[];
 if(isCare){
-addItems.push({name:"月薪",sub:(careEdu==="assistant"?"助理教保員":CARE_EDU_NAME[careEdu])+"・第 "+careLevel+" 級",amount:base});
+addItems.push({name:"月薪",sub:(careEdu==="assistant"?"助理教保員":CARE_EDU_NAME[careEdu])+"・第 "+careLevel+" 級"+(careEdu==="assistant"?"":before?"・加2000前（未含115/8 +2,000）":"・含115/8 +2,000")+(careCert?"・具教師證":""),amount:base});
 if(admin)addItems.push({name:"職務加給",sub:(CARE_ADMIN_NAME[careAdminRole]||"")+(before?"・加2000前":""),amount:admin});
 }else{
 addItems.push({name:"本薪",sub:point+" 薪點",amount:base});
@@ -1126,7 +1153,7 @@ var ded=dedItems.reduce(function(s,i){return s+i.amount},0);
 return{point:point,base:base,academic:academic,acadFull:acadFull,cert:cert,admin:admin,
 homeroom:homeroom,special:special,adminBonus:adminBonus,region:region,fixed:fixed,
 addItems:addItems,dedItems:dedItems,gross:gross,ded:ded,net:gross-ded,
-healthGrade:healthGrade,healthPer:healthPer,subPay:subPay,tutorPay:tutorPay,clubPay:clubPay,afterPay:afterPay,identity:identity,admin0:admin0,subHours:subHours,isCare:isCare,careEdu:careEdu,careLevel:careLevel,careAdminRole:careAdminRole,before:before};
+healthGrade:healthGrade,healthPer:healthPer,subPay:subPay,tutorPay:tutorPay,clubPay:clubPay,afterPay:afterPay,identity:identity,admin0:admin0,subHours:subHours,isCare:isCare,careEdu:careEdu,careLevel:careLevel,careAdminRole:careAdminRole,before:before,careCert:careCert,careExtra116:careExtra116};
 }
 
 function termBtn(name){
@@ -1186,12 +1213,20 @@ document.querySelectorAll(".agent-only").forEach(function(el){el.classList.toggl
 document.querySelectorAll(".labor-only").forEach(function(el){el.classList.toggle("hidden",!isLabor)});
 document.querySelectorAll(".teacher-only").forEach(function(el){el.classList.toggle("hidden",r.isCare)});
 document.querySelectorAll(".caregiver-only").forEach(function(el){el.classList.toggle("hidden",!r.isCare)});
-if(r.isCare&&r.careEdu==="assistant"){$("careAdminField").classList.add("hidden");$("adminBonusField").classList.add("hidden")}
+if(r.isCare&&r.careEdu==="assistant"){$("careAdminField").classList.add("hidden");$("careCertField").classList.add("hidden");$("adminBonusField").classList.add("hidden")}
 else{$("adminBonusField").classList.remove("hidden")}
 $("appraisalField").classList.toggle("hidden",r.isCare);
+var isKinder=$("stage").value==="kinder";
+$("kinderPrincipalOpt").hidden=!isKinder;
+$("kinderPrincipalOpt").disabled=!isKinder;
+document.querySelectorAll(".kinder-note").forEach(function(el){el.classList.toggle("hidden",!isKinder)});
+$("stageHint").textContent=isKinder?"幼兒園鐘點單價自訂（延長照顧／課後留園），行政職務可選園長":"影響兼代課鐘點費單價";
+$("subRateLabel").textContent=isKinder?"每節單價（幼兒園自訂，依園所核發）":"每節單價（依階段自動帶，可改）";
+$("careRaiseExtraRow").classList.toggle("hidden",!(r.isCare&&r.careEdu!=="assistant"&&!r.careCert));
+$("careCertRaiseNote").classList.toggle("hidden",!(r.isCare&&r.careCert));
 $("identityHint").textContent=r.identity==="formalOld"?"公保 7.22%・退撫基金，扣退撫、公保、健保":r.identity==="formalNew"?"公保 16.33%・個人專戶制退撫儲金，可自願增提":r.isCare?"扣勞保、勞退自提、健保，不扣公保退撫；無考核獎金，甲等晉一級":"扣勞保、勞退自提、健保；地域加給不計年資，無考核獎金";
 $("bothHint").classList.toggle("hidden",r.isCare||!($("homeroom").checked&&r.admin>0));
-$("tagline").textContent=r.before?"目前以「加2000前」對照舊薪資單：學術研究加給、主管／教保職務加給各少 2,000 元（未具證八折以減後金額計），健保級距與獎金跟著重算，退撫公保不變。":"115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；教保員用公幼契約進用薪資支給基準表）。";
+$("tagline").textContent=r.before?"目前以「加2000前」對照舊薪資單：學術研究加給、主管／教保職務加給各少 2,000 元，公幼教保員月薪未含 115/8/1 定額 +2,000 元（未具證八折以減後金額計），健保級距與獎金跟著重算，退撫公保不變。":"115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；公幼教保員 115/8/1 起每月定額調增 2,000 元）。";
 $("adminRoleSuffix").textContent=r.before?"，加2000前":"，已含 115/7 定額 +2,000";
 $("careAdminSuffix").textContent=r.before?"，加2000前":"，已含 115/7 定額 +2,000";
 function setOpt(selId,val,text){var s=$(selId);for(var i=0;i<s.options.length;i++){if(s.options[i].value===val){s.options[i].textContent=text;break}}}
@@ -1199,11 +1234,12 @@ setOpt("adminRole","director1","主任（國小、未滿 70 班國中、高中�
 setOpt("adminRole","director2","主任（高中處室、70 班以上國中處室）　"+(r.before?"7,750":"9,750"));
 setOpt("adminRole","principal","校長（國中小）　"+(r.before?"10,010":"12,010"));
 setOpt("adminRole","hsPrincipal","高中職校長　"+(r.before?"13,510":"15,510"));
+setOpt("adminRole","kinderPrincipal","園長（幼兒園）　"+(r.before?"7,750":"9,750"));
 setOpt("careAdminRole","leader","組長（依級別自動帶 "+(r.before?"4,320／4,870／5,930":"6,320／6,870／7,930")+"）");
 setOpt("careAdminRole","director","主任　"+(r.before?"5,930":"7,930"));
 setOpt("careAdminRole","principal","園長　"+(r.before?"7,750":"9,750"));
 $("adminHint").textContent=r.admin?("目前主管職務加給 "+fmt(r.admin0)+" 元"+(r.before?"（加2000前）":"")+($("adminRole").value==="leader"?"（組長依 "+r.point+" 薪點自動帶）":"")):"";
-$("careHint").textContent=r.isCare?((r.careEdu==="assistant"?"助理教保員":CARE_EDU_NAME[r.careEdu])+"第 "+r.careLevel+" 級，月薪 "+fmt(r.base)+" 元"):"";
+$("careHint").textContent=r.isCare?((r.careEdu==="assistant"?"助理教保員":CARE_EDU_NAME[r.careEdu])+"第 "+r.careLevel+" 級，月薪 "+fmt(r.base)+" 元"+(r.careEdu==="assistant"?"":r.before?"（114 級別表，未含 115/8 +2,000）":"（含 115/8/1 定額 +2,000）")):"";
 $("careAdminHint").textContent=(r.isCare&&r.admin)?("目前職務加給 "+fmt(r.admin0)+" 元"+(r.before?"（加2000前）":"")+(r.careAdminRole==="leader"?"（組長依第 "+r.careLevel+" 級自動帶）":"")):"";
 $("appraisal").disabled=!formal;
 $("appraisalNa").classList.toggle("hidden",formal||r.isCare);
@@ -1215,10 +1251,10 @@ $("academicShow").value=fmt(r.academic)+" 元";
 $("academicHint").textContent=(r.cert?("依 "+r.point+" 薪點級距"):("全額 "+fmt(r.acadFull)+" × 八折"))+(r.before?"（加2000前）":"");
 $("regionShow").value=fmt(r.region.total)+" 元";
 $("regionHint").textContent=r.region.note;
-$("subHint").textContent=r.isCare?("本月 "+r.subHours+" 節（次），"+fmt(r.subPay)+" 元（單價依園所核發，可自行改）"):("本月 "+r.subHours+" 節（次），"+fmt(r.subPay)+" 元（"+STAGE_NAME[$("stage").value]+"標準 "+STAGE_RATE[$("stage").value]+" 元／節）");
+$("subHint").textContent=(r.isCare||isKinder)?("本月 "+r.subHours+" 節（次），"+fmt(r.subPay)+" 元（"+(isKinder?"幼兒園延長照顧／課後留園，":"")+"單價自訂、依園所核發）"):("本月 "+r.subHours+" 節（次），"+fmt(r.subPay)+" 元（"+STAGE_NAME[$("stage").value]+"標準 "+STAGE_RATE[$("stage").value]+" 元／節）");
 $("tutorHint").textContent="本月 "+fmt(r.tutorPay)+" 元";
 $("clubHint").textContent="本月 "+fmt(r.clubPay)+" 元";
-$("afterHint").textContent="本月 "+fmt(r.afterPay)+" 元";
+$("afterHint").textContent="本月 "+fmt(r.afterPay)+" 元"+(isKinder?"（延長照顧／課後留園，單價自訂）":"");
 $("healthHint").textContent="每口 "+fmt(r.healthPer)+" 元，投保金額 "+fmt(r.healthGrade);
 
 /* sticky */
@@ -1274,7 +1310,7 @@ $("raiseDiffMonth").textContent=signed(r116.net-r.net);
 $("raiseDiffYear").textContent=signed(annual116.net-annual0.net);
 $("raiseBody").innerHTML=
 (r.isCare?
-crow(termBtn("月薪"),r.base,r116.base)+
+crow(termBtn("月薪")+(r116.careExtra116?' <span class="formula">含116額外調增 '+fmt(r116.careExtra116)+"</span>":""),r.base,r116.base)+
 (r.admin?crow(termBtn("職務加給"),r.admin,r116.admin):"")
 :
 crow(termBtn("本薪"),r.base,r116.base)+
@@ -1332,7 +1368,7 @@ function resetAll(){
 VERSION="after";syncVersionButtons();
 $("identity").value="formalOld";$("stage").value="junior";$("salaryPoint").value="245";
 $("careEdu").value="bachelor";updateCareLevelOptions();$("careLevel").value="1";$("careAdminRole").value="none";
-$("cert").checked=true;$("homeroom").checked=false;$("special").value="0";
+$("cert").checked=true;$("careCert").checked=false;$("homeroom").checked=false;$("special").value="0";
 $("adminRole").value="none";$("adminBonus").value="0";
 $("remote").value="0";$("mountain").value="0";$("island").value="0";
 $("regionYears").value="0";$("regionCustom").value="";
@@ -1340,7 +1376,7 @@ $("subHours").value="0";$("subMonths").value="10";$("tutorMonths").value="10";$(
 $("customAddList").innerHTML="";$("customDedList").innerHTML="";
 $("voluntary").value="0";$("laborVoluntary").value="0";
 $("dependents").value="0";$("healthOverride").value="";
-$("yearEndMonths").value="12";$("appraisal").value="1";$("raisePct").value="4";
+$("yearEndMonths").value="12";$("appraisal").value="1";$("raisePct").value="4";$("careRaiseExtra").value="2500";
 }
 var SCENARIOS={
 bachelor:function(){$("identity").value="formalNew";$("salaryPoint").value="190"},
@@ -1379,7 +1415,7 @@ basic:{name:"基本設定",fn:function(){
 VERSION="after";syncVersionButtons();
 $("identity").value="formalOld";$("stage").value="junior";$("salaryPoint").value="245";
 $("careEdu").value="bachelor";updateCareLevelOptions();$("careLevel").value="1";$("careAdminRole").value="none";
-$("cert").checked=true;$("homeroom").checked=false;$("special").value="0";
+$("cert").checked=true;$("careCert").checked=false;$("homeroom").checked=false;$("special").value="0";
 $("adminRole").value="none";$("adminBonus").value="0";
 }},
 region:{name:"地域加給",fn:function(){
@@ -1389,7 +1425,7 @@ $("regionYears").value="0";$("regionCustom").value="";
 clock:{name:"鐘點費",fn:function(){
 $("subHours").value="0";
 $("subMonths").value="10";$("tutorMonths").value="10";$("clubMonths").value="10";$("afterMonths").value="10";
-$("subRate").value=STAGE_RATE[$("stage").value]||455;
+if(STAGE_RATE[$("stage").value])$("subRate").value=STAGE_RATE[$("stage").value];
 $("tutorHours").value="0";$("tutorRate").value="0";
 $("clubHours").value="0";$("clubRate").value="0";
 $("afterHours").value="0";$("afterRate").value="0";
@@ -1405,7 +1441,7 @@ bonus:{name:"獎金與全年估算",fn:function(){
 $("yearEndMonths").value="12";$("appraisal").value="1";
 }},
 raise:{name:"加薪試算對照",fn:function(){
-$("raisePct").value="4";
+$("raisePct").value="4";$("careRaiseExtra").value="2500";
 }}
 };
 var secClearArmed=null,secClearTimer=null;
@@ -1432,7 +1468,10 @@ toast("已清除「"+cfg.name+"」，回到預設值");
 });
 
 /* stage rate */
-$("stage").addEventListener("change",function(){$("subRate").value=STAGE_RATE[this.value];render()});
+$("stage").addEventListener("change",function(){
+if(STAGE_RATE[this.value])$("subRate").value=STAGE_RATE[this.value];
+if(this.value!=="kinder"&&$("adminRole").value==="kinderPrincipal")$("adminRole").value="none";
+render()});
 
 function toast(msg){
 var t=$("toast");t.textContent=msg;t.classList.add("show");
@@ -1695,6 +1734,7 @@ t+=vaRow("對照版本",r.before?"加2000前（對舊薪資單）":"115/7加2000
 t+=vaRow("身分",esc(selText("identity")));
 if(r.isCare){
 t+=vaRow(termBtn("教保員")+"學歷／"+termBtn("助理教保員"),esc(selText("careEdu")));
+if(r.careEdu!=="assistant")t+=vaRow("具合格教師證",r.careCert?"有（116 年另訂新基準表）":"無（一般教保員）");
 t+=vaAmt(termBtn("級別")+"・"+termBtn("月薪"),"第 "+r.careLevel+" 級",r.base,false);
 if(r.careEdu!=="assistant")t+=vaAmt("兼任行政（"+termBtn("職務加給")+"）",esc(selText("careAdminRole")),r.admin,false);
 }else{
@@ -1725,7 +1765,7 @@ t="<table><tbody>";
 t+=clockRow(termBtn("兼代課")+"／超鐘點","本月 "+esc($("subHours").value||"0")+" 節（次） × "+fmt(num("subRate"))+" 元，全年 "+esc(selText("subMonths")),r.subPay);
 t+=clockRow(termBtn("輔導課"),"本月 "+esc($("tutorHours").value||"0")+" 節 × "+fmt(num("tutorRate"))+" 元，全年 "+esc(selText("tutorMonths")),r.tutorPay);
 t+=clockRow(termBtn("社團課"),"本月 "+esc($("clubHours").value||"0")+" 節 × "+fmt(num("clubRate"))+" 元，全年 "+esc(selText("clubMonths")),r.clubPay);
-t+=clockRow(termBtn("課後班"),"本月 "+esc($("afterHours").value||"0")+" 節 × "+fmt(num("afterRate"))+" 元，全年 "+esc(selText("afterMonths")),r.afterPay);
+t+=clockRow(termBtn("課後班")+($("stage").value==="kinder"?"（延長照顧／課後留園）":""),"本月 "+esc($("afterHours").value||"0")+" 節 × "+fmt(num("afterRate"))+" 元，全年 "+esc(selText("afterMonths")),r.afterPay);
 t+='<tr class="total"><td>鐘點費本月合計</td><td class="amt">'+fmt(r.subPay+r.tutorPay+r.clubPay+r.afterPay)+"</td></tr>";
 h+=vaSec("03","鐘點費","h-butter",t+"</tbody></table>");
 
@@ -1786,7 +1826,7 @@ t='<div class="big3" style="margin:0 0 12px">'+
 '<div class="box b-peach"><div class="t">全年差額（含年終、考核）</div><div class="v">'+signed(annual116.net-annual.net)+"</div></div></div>"+
 '<table class="va-cmp"><thead><tr><th>項目</th><th class="amt">目前</th><th class="amt">加薪 '+pctText+'% 後</th><th class="amt">差額</th></tr></thead><tbody>'+
 (r.isCare?
-crow(termBtn("月薪"),r.base,r116.base)+
+crow(termBtn("月薪")+(r116.careExtra116?' <span class="formula">含116額外調增 '+fmt(r116.careExtra116)+"</span>":""),r.base,r116.base)+
 (r.admin?crow(termBtn("職務加給"),r.admin,r116.admin):"")
 :
 crow(termBtn("本薪"),r.base,r116.base)+
@@ -1799,6 +1839,8 @@ crow(termBtn("應發")+"合計（全年）",annual.gross,annual116.gross)+
 crow(termBtn("扣款")+"合計（全年）",annual.ded,annual116.ded)+
 crow(termBtn("實領")+"（全年）",annual.net,annual116.net,true)+
 "</tbody></table>";
+if(r.isCare&&r.careEdu!=="assistant"&&!r.careCert)t+='<p class="hint">一般教保員 116 年額外調增 '+fmt(careRaiseExtraAmt())+' 元已計入預估月薪並重算勞健保與年終；以「加2000後」版本、預設 2,500 元計，大學畢業初任 116/1 後預估為 48,800 元。</p>';
+if(r.isCare&&r.careCert)t+='<p class="hint">具合格教師證：116/1/1 起參考教師薪資表明定新基準表（含通案 4%），大學畢業初任為 50,830 元，待正式各級距新表發布後更新；目前先以百分比試算。</p>';
 h+=vaSec("08","加薪試算對照（加薪 "+pctText+"%）","h-butter",t);
 return h;
 }
@@ -1878,8 +1920,8 @@ var suppressSave=false;
 var SAVE_FIELDS=["identity","stage","salaryPoint","special","adminRole","adminBonus","careEdu","careLevel","careAdminRole",
 "remote","mountain","island","regionYears","regionCustom",
 "subHours","subMonths","subRate","tutorHours","tutorRate","tutorMonths","clubHours","clubRate","clubMonths","afterHours","afterRate","afterMonths",
-"voluntary","laborVoluntary","dependents","healthOverride","yearEndMonths","appraisal","raisePct"];
-var SAVE_CHECKS=["cert","homeroom"];
+"voluntary","laborVoluntary","dependents","healthOverride","yearEndMonths","appraisal","raisePct","careRaiseExtra"];
+var SAVE_CHECKS=["cert","homeroom","careCert"];
 var PROFILES=[];
 var ACTIVE_PROFILE_ID=null;
 function collectCustomRows(listId){
@@ -2141,7 +2183,7 @@ document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false
 });
 })();
 </script>
-<div class="xm-version">standalone24</div>
+<div class="xm-version">standalone25</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
