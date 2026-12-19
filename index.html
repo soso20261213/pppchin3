@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone23">
+<meta name="version" content="standalone24">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -329,14 +329,14 @@ h1{font-size:1.28rem;line-height:1.25;margin:10px 2px 0}
 .profile-bar .cap{font-size:13px;white-space:nowrap}
 .profile-bar select{flex:0 1 220px;min-width:0;height:31px;min-height:31px;padding:0 8px;font-size:13px;border-width:1.5px;border-radius:9px}
 .profile-btn{height:31px;min-height:31px;padding:0 10px;font-size:13px;border-width:1.5px;white-space:nowrap}
-/* 一鍵範例：平常收合，只留一顆迷你膠囊，需要再點開；展開後迷你膠囊 27px，
-   清除全部同列低調小按鈕不獨佔一行 */
-.scenarios-fold{margin:0 0 8px;text-align:center}
-.scenarios-fold>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:4px;height:27px;min-height:27px;padding:2px 12px;font-size:12.5px;font-weight:800;color:#1f5c4e;background:var(--mint-bg);border:1px solid var(--mint);border-radius:99px;line-height:1.2}
-.scenarios-fold>summary::-webkit-details-marker{display:none}
-.scenarios-fold>summary .chev{display:inline-block;transition:transform .2s}
-.scenarios-fold[open]>summary .chev{transform:rotate(180deg)}
-.scenarios{gap:6px;margin:7px 0 0;justify-content:center}
+/* 一鍵範例：平常收合，迷你膠囊併入本月/年度同一列右側，不獨佔一行；
+   點開後範例膠囊群在該列下方展開，清除全部同列低調小按鈕 */
+.mode-row{display:flex;align-items:center;gap:8px;max-width:668px;margin:0 auto 10px}
+.mode-row .mode-toggle{flex:1 1 auto;min-width:0;margin:0}
+.scenarios-toggle{flex:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;height:27px;min-height:27px;padding:2px 12px;font-size:12.5px;font-weight:800;color:#1f5c4e;background:var(--mint-bg);border:1px solid var(--mint);border-radius:99px;line-height:1.2;white-space:nowrap}
+.scenarios-toggle .chev{display:inline-block;transition:transform .2s}
+.scenarios-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.scenarios{gap:6px;margin:0 0 10px;justify-content:center}
 .chip{height:27px;min-height:27px;padding:2px 10px;font-size:12.5px;border-width:1px;line-height:1.2;display:inline-flex;align-items:center}
 .chip:nth-child(2){border-color:var(--pink);background:var(--pink-bg);color:#8f3a5a}
 .chip:nth-child(3){border-color:var(--butter);background:var(--butter-bg);color:#7a580a}
@@ -392,8 +392,8 @@ h1{font-size:1.18rem;margin:8px 2px 0}
 .profile-bar .cap{font-size:12.5px}
 .profile-bar select{flex:1 1 auto}
 .profile-btn{padding:0 8px}
-.scenarios-fold{margin-bottom:7px}
-.mode-toggle{margin-bottom:9px}
+.mode-row{margin-bottom:9px;gap:6px}
+.scenarios{margin-bottom:9px}
 section{margin-bottom:10px}
 .sec-body{padding:9px 10px 11px}
 details.note{top:8px;right:10px}
@@ -437,9 +437,14 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <button type="button" class="profile-btn" id="profileDeleteBtn">刪除</button>
 </div>
 
-<details class="scenarios-fold no-print">
-<summary>一鍵範例 <span class="chev">▾</span></summary>
-<div class="scenarios">
+<div class="mode-row no-print">
+<div class="mode-toggle" role="tablist" aria-label="本月或年度模式">
+<button type="button" id="modeMonth" class="on">本月</button>
+<button type="button" id="modeYear">年度</button>
+</div>
+<button type="button" class="scenarios-toggle" id="scenariosToggle" aria-expanded="false" aria-controls="scenariosPanel">一鍵範例 <span class="chev">▾</span></button>
+</div>
+<div class="scenarios hidden no-print" id="scenariosPanel">
 <button type="button" class="chip" data-scenario="bachelor">新進學士</button>
 <button type="button" class="chip" data-scenario="master">新進碩士</button>
 <button type="button" class="chip" data-scenario="homeroom">導師</button>
@@ -447,12 +452,6 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 <button type="button" class="chip" data-scenario="agent">代理教師</button>
 <button type="button" class="chip" data-scenario="caregiver">教保員</button>
 <button type="button" class="clear" id="clearBtn">清除全部</button>
-</div>
-</details>
-
-<div class="mode-toggle no-print" role="tablist" aria-label="本月或年度模式">
-<button type="button" id="modeMonth" class="on">本月</button>
-<button type="button" id="modeYear">年度</button>
 </div>
 <!-- 01 基本設定 -->
 <section class="form-sec" id="basicSec">
@@ -1324,7 +1323,11 @@ $(listId).appendChild(div);
 $("addCustomAdd").addEventListener("click",function(){addCustomRow("customAddList")});
 $("addCustomDed").addEventListener("click",function(){addCustomRow("customDedList")});
 
-/* scenarios */
+/* scenarios：一鍵範例膠囊併在本月/年度列右側，點開才在下方展開範例群 */
+$("scenariosToggle").addEventListener("click",function(){
+var panel=$("scenariosPanel"),open=panel.classList.toggle("hidden")===false;
+this.setAttribute("aria-expanded",open?"true":"false");
+});
 function resetAll(){
 VERSION="after";syncVersionButtons();
 $("identity").value="formalOld";$("stage").value="junior";$("salaryPoint").value="245";
@@ -2138,7 +2141,7 @@ document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false
 });
 })();
 </script>
-<div class="xm-version">standalone23</div>
+<div class="xm-version">standalone24</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
