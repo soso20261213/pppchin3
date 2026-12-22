@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone29">
+<meta name="version" content="standalone30">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -61,6 +61,12 @@ input:not([type=checkbox]){min-height:44px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 h1{font-size:1.5rem;margin:18px 2px 2px;font-weight:900}
 .tagline{color:var(--muted);font-size:.92rem;margin:0 2px 12px}
+.appnav{display:flex;gap:8px;margin:0 48px 10px 0}
+.appnav>*{min-height:40px;display:flex;align-items:center;padding:4px 18px;border-radius:12px;font-weight:900;text-decoration:none;border:2px solid var(--mint)}
+.appnav span{background:var(--mint);color:#fff}
+.appnav a{background:#fffdf7;color:#1f5c4e}
+.appnav a:hover{background:var(--mint-bg)}
+@media print{.appnav{display:none!important}}
 .scenarios{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
 .scenarios .cap{font-weight:700;font-size:.92rem}
 .chip{border:2px solid var(--mint);background:var(--mint-bg);color:#1f5c4e;border-radius:99px;padding:6px 14px;font-weight:700;cursor:pointer}
@@ -426,7 +432,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 .sec-clear.armed{font-size:.65rem}
 }
 </style>
-<meta name="app-version" content="v1">
+<meta name="app-version" content="v3">
 </head>
 <body>
 <div id="xian-gate" data-html2canvas-ignore="true">
@@ -522,6 +528,8 @@ function xianSha256(input){
 </script>
 
 <div class="wrap">
+
+<nav class="appnav no-print" aria-label="切換 App"><span aria-current="page">薪資</span><a href="timetable/">課表</a></nav>
 
 <div class="sticky" aria-live="polite">
 <div class="row1">
@@ -2297,7 +2305,7 @@ document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false
 });
 })();
 </script>
-<div class="xm-version">standalone29</div>
+<div class="xm-version">standalone30</div>
 <script>
 if('serviceWorker' in navigator){
   var hadController = !!navigator.serviceWorker.controller;
@@ -2315,7 +2323,7 @@ if('serviceWorker' in navigator){
   }).catch(function(){});
 }
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v2</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v3</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 <div id="json-backup-pill" style="position:fixed;left:10px;bottom:10px;z-index:7999;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,'Noto Sans TC',sans-serif"><button type="button" id="jb-exp" style="padding:3px 8px;border-radius:999px;border:1px solid rgba(27,94,60,.35);background:rgba(255,253,248,.92);color:#1b5e3c;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📤 匯出JSON</button><label style="padding:3px 8px;border-radius:999px;border:1px solid rgba(110,95,75,.3);background:rgba(255,253,248,.92);color:#4a3f35;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📥 匯入JSON<input type="file" id="jb-imp" accept=".json,application/json" style="display:none"></label></div>
 <style>@media print{#json-backup-pill,#app-ver-pill{display:none!important}}</style>

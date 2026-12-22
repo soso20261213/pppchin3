@@ -1,4 +1,4 @@
-const CACHE = 'teacher-salary-standalone30';
+const CACHE = 'teacher-salary-standalone31';
 const ASSETS = ['./index.html', './manifest.webmanifest', './icons/icon-v1.svg'];
 self.addEventListener('install', (e) => {
   // cache:'reload' 繞過 HTTP 快取，預快取一定是線上最新版
@@ -8,7 +8,7 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && !k.startsWith('timetable-')).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
