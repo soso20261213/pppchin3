@@ -253,7 +253,7 @@ function xianSha256(input){
 <dialog id="dlg"></dialog>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
-<div id="app-ver-pill" aria-label="版本">v1.1</div>
+<div id="app-ver-pill" aria-label="版本">v1.2</div>
 <script>
 (function(){
 "use strict";
@@ -293,7 +293,7 @@ function clean(j){
    ids[sc.id]={};sc.periods.forEach(function(p){ids[sc.id][p.id]=1;});return sc;
   }).filter(function(s){return s.periods.length;});
   if(!schools.length)return null;
-  return {id:str(t.id,40)||uid(),name:str(t.name,30)||"課表",days:[5,6,7].indexOf(t.days)>=0?t.days:5,showAll:t.showAll===true,schools:schools,
+  return {id:str(t.id,40)||uid(),name:str(t.name,30)||"課表",days:[5,6,7].indexOf(t.days)>=0?t.days:5,hideEmpty:t.hideEmpty===true,schools:schools,
    courses:(Array.isArray(t.courses)?t.courses:[]).filter(function(c){return c&&c.title&&ids[c.school]&&c.day>=0&&c.day<7&&Array.isArray(c.periods);}).map(function(c){
     return {id:str(c.id,40)||uid(),title:str(c.title,40),cls:str(c.cls,30),place:str(c.place,30),school:c.school,day:Math.floor(+c.day),periods:c.periods.filter(function(p){return ids[c.school][p];}),color:COLORS[c.color]?+c.color:7,weeks:c.weeks==="odd"||c.weeks==="even"?c.weeks:"all"};
    }).filter(function(c){return c.periods.length;})};
@@ -326,8 +326,8 @@ function rowsOf(t,all){
   else{var by={};by[s.id]=[p];rows.push({start:p.start,end:p.end,kind:p.kind,main:false,by:by});}
  });});
  rows.sort(function(a,b){return mins(a.start)-mins(b.start)||mins(a.end)-mins(b.end);});
- /* 非主要學校多出來的時段，沒課就先收起來 */
- return rows.filter(function(r){return all||t.showAll||r.main||t.courses.some(function(c){return inRow(c,r);});});
+ /* 預設全部顯示；按「收起空節次」才把非主要學校沒課的時段收起來 */
+ return rows.filter(function(r){return all||!t.hideEmpty||r.main||t.courses.some(function(c){return inRow(c,r);});});
 }
 function inRow(c,r){return (r.by[c.school]||[]).some(function(p){return c.periods.indexOf(p.id)>=0;});}
 function conflicts(t){
@@ -360,8 +360,8 @@ function render(){
  if(!S){renderStart();return;}
  var t=cur();
  $("tabs").innerHTML=S.tables.map(function(x){return '<button type="button" class="tab'+(x.id===t.id?" on":"")+'" data-a="tab" data-id="'+esc(x.id)+'">'+esc(x.name)+'</button>';}).join("")+'<button type="button" class="tab" data-a="newtable" aria-label="新增一份課表">＋</button>';
- var cf=conflicts(t),hid=S.view!=="time"&&(t.showAll?rowsOf(t).length>rowsOf(Object.assign({},t,{showAll:false})).length:rowsOf(t,true).length>rowsOf(t).length);
- app.innerHTML='<div class="tools"><button type="button" class="btn main" data-a="addc">新增課程</button><button type="button" class="btn" data-a="settings">學校與時間</button><button type="button" class="btn" data-a="view">'+(S.view==="time"?"看節次表":"看時間軸")+'</button>'+(hid?'<button type="button" class="btn" data-a="showall">'+(t.showAll?"收起空節次":"顯示空節次")+'</button>':"")+'<button type="button" class="btn" data-a="png">存成圖片</button><button type="button" class="btn" data-a="print">列印</button><button type="button" class="btn" data-a="exp">匯出備份</button><button type="button" class="btn" data-a="imp">匯入</button></div>'+
+ var cf=conflicts(t),hid=S.view!=="time"&&rowsOf(t,true).length>rowsOf(Object.assign({},t,{hideEmpty:true})).length;
+ app.innerHTML='<div class="tools"><button type="button" class="btn main" data-a="addc">新增課程</button><button type="button" class="btn" data-a="settings">學校與時間</button><button type="button" class="btn" data-a="view">'+(S.view==="time"?"看節次表":"看時間軸")+'</button>'+(hid?'<button type="button" class="btn" data-a="showall">'+(t.hideEmpty?"顯示空節次":"收起空節次")+'</button>':"")+'<button type="button" class="btn" data-a="png">存成圖片</button><button type="button" class="btn" data-a="print">列印</button><button type="button" class="btn" data-a="exp">匯出備份</button><button type="button" class="btn" data-a="imp">匯入</button></div>'+
  '<div class="now" id="now">'+nowHTML(t)+'</div>'+(cf.length?'<div class="warn" role="alert">'+cf.map(function(x){return "<div>"+esc(x)+"</div>";}).join("")+'</div>':"")+
  '<div class="ptitle">'+esc(t.name)+'</div><div class="scroll">'+(S.view==="time"?timeHTML(t):gridHTML(t))+'</div>'+sumHTML(t);
 }
@@ -503,12 +503,12 @@ function openSettings(){
  dlg.onclick=function(e){
   var b=e.target.closest("[data-s]");if(!b)return;
   var a=b.dataset.s,box=b.closest(".school"),i=box?+box.dataset.i:-1;pull();
-  if(a==="addp"){var ps=D.schools[i].periods,l=ps[ps.length-1],st=l&&isT(l.end)?mins(l.end)+10:480,ln=l&&isT(l.end)&&isT(l.start)?Math.max(5,mins(l.end)-mins(l.start)):50;if(st+ln>1439){st=1439-ln;}ps.push({id:uid(),label:"第"+(ps.filter(function(p){return p.kind!=="break";}).length+1)+"節",start:hm(st),end:hm(st+ln),kind:"class"});draw();}
+  if(a==="addp"){var ps=D.schools[i].periods,l=ps[ps.length-1],st=l&&isT(l.end)?mins(l.end)+10:480,ln=l&&isT(l.end)&&isT(l.start)?Math.max(5,mins(l.end)-mins(l.start)):50;if(st+ln>1439){st=1439-ln;}ps.push({id:uid(),label:"第"+(ps.filter(function(p){return p.kind!=="break";}).length+1)+"節",start:hm(st),end:hm(st+ln),kind:"class"});D.showAll=true;draw();}
   if(a==="night"){var sc=D.schools[i];nightOf(sc).forEach(function(n){sc.periods.push({id:uid(),label:n[0],start:n[1],end:n[2],kind:"class"});});D.showAll=true;draw();}
   if(a==="delp"){D.schools[i].periods.splice(+b.closest(".pr").dataset.j,1);draw();}
   if(a==="main"){D.schools.unshift(D.schools.splice(i,1)[0]);draw();}
   if(a==="dels"){D.schools.splice(i,1);draw();}
-  if(a==="adds"){D.schools.push(mkSchool("碩博班"));draw();dlg.querySelector(".school:last-of-type").scrollIntoView();}
+  if(a==="adds"){D.schools.push(mkSchool("碩博班"));D.showAll=true;draw();dlg.querySelector(".school:last-of-type").scrollIntoView();}
   if(a==="copy"){var n=clone(t);n.id=uid();n.name=(t.name+" 副本").slice(0,30);S.tables.push(n);S.active=n.id;save();dlg.close();render();toast("已複製，原本那份沒有更動");}
   if(a==="delt"){var u=clone(S);S.tables=S.tables.filter(function(x){return x.id!==t.id;});if(S.tables.length)S.active=S.tables[0].id;else S=null;save();dlg.close();render();toast("已刪除 "+t.name,u);}
  };
@@ -523,7 +523,7 @@ function openSettings(){
   var keep={};D.schools.forEach(function(s){s.periods.forEach(function(p){keep[s.id+p.id]=1;});});
   var u=clone(S),lost=0,hid=0;
   t.courses=t.courses.filter(function(c){var n=c.periods.filter(function(p){return keep[c.school+p];});if(n.length<c.periods.length)lost++;c.periods=n;return n.length;});
-  t.name=D.name.trim()||"課表";t.days=D.days;t.schools=D.schools;if(D.showAll)t.showAll=true;
+  t.name=D.name.trim()||"課表";t.days=D.days;t.schools=D.schools;if(D.showAll)t.hideEmpty=false;
   t.courses.forEach(function(c){if(c.day>=t.days)hid++;});
   save();dlg.close();render();
   if(lost)toast("有 "+lost+" 門課的節次被移除",u);else if(hid)toast("週末有 "+hid+" 門課暫時不顯示",u);
@@ -589,7 +589,7 @@ document.addEventListener("click",function(e){
  if(a==="edit")openCourse(clone(t.courses.filter(function(c){return c.id===b.dataset.id;})[0]),false);
  if(a==="settings")openSettings();
  if(a==="view"){S.view=S.view==="time"?"grid":"time";save();render();}
- if(a==="showall"){t.showAll=!t.showAll;save();render();}
+ if(a==="showall"){t.hideEmpty=!t.hideEmpty;save();render();}
  if(a==="png")png();
  if(a==="print")window.print();
  if(a==="exp")dl(new Blob([JSON.stringify({app:"timetable",exportedAt:ymd(),data:S},null,2)],{type:"application/json;charset=utf-8"}),"課表備份-"+ymd()+".json");
