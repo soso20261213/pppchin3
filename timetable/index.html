@@ -21,7 +21,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6f2e8">
-<meta name="app-version" content="v1.0">
+<meta name="app-version" content="v1.1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -253,7 +253,7 @@ function xianSha256(input){
 <dialog id="dlg"></dialog>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
-<div id="app-ver-pill" aria-label="版本">v1.0</div>
+<div id="app-ver-pill" aria-label="版本">v1.1</div>
 <script>
 (function(){
 "use strict";
@@ -261,7 +261,7 @@ var KEY="pppchin-timetable-v1";
 var DAYS=["一","二","三","四","五","六","日"],EN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 var COLORS=[["橘","#fdebdc","#5b2f10"],["綠","#e0f4e6","#17442a"],["藍","#deebfd","#16375f"],["紫","#eee3fb","#41256a"],["粉","#fce1e8","#6a1f36"],["黃","#fbefb9","#4f3f05"],["青","#d6f0ef","#0f4543"],["灰","#e9e6e0","#38332b"]];
 /* 各學制常見時間：[名稱,開始,結束,類型]；類型省略＝正課 */
-var UNI=[["第1節","08:10","09:00"],["第2節","09:10","10:00"],["第3節","10:20","11:10"],["第4節","11:20","12:10"],["第5節","12:20","13:10"],["第6節","13:20","14:10"],["第7節","14:20","15:10"],["第8節","15:30","16:20"],["第9節","16:30","17:20"],["第10節","17:30","18:20"],["第11節","18:40","19:30"],["第12節","19:35","20:25"],["第13節","20:30","21:20"],["第14節","21:25","22:15"]];
+var UNI=[["第1節","08:10","09:00"],["第2節","09:10","10:00"],["第3節","10:20","11:10"],["第4節","11:20","12:10"],["第5節","12:20","13:10"],["第6節","13:20","14:10"],["第7節","14:20","15:10"],["第8節","15:30","16:20"],["第9節","16:30","17:20"],["第10節","17:30","18:20"],["A節","18:40","19:30"],["B節","19:35","20:25"],["C節","20:30","21:20"],["D節","21:25","22:15"]];
 var PRE={
  "國小":[["第1節","08:40","09:20"],["第2節","09:30","10:10"],["第3節","10:30","11:10"],["第4節","11:20","12:00"],["午休","12:40","13:20","break"],["第5節","13:30","14:10"],["第6節","14:20","15:00"],["第7節","15:20","16:00"]],
  "國中":[["第1節","08:20","09:05"],["第2節","09:15","10:00"],["第3節","10:15","11:00"],["第4節","11:10","11:55"],["午休","12:35","13:20","break"],["第5節","13:20","14:05"],["第6節","14:15","15:00"],["第7節","15:15","16:00"],["第8節","16:10","16:55","extra"]],
@@ -273,6 +273,8 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function mins(t){return +t.slice(0,2)*60+ +t.slice(3,5);}
 function hm(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
+/* 舊版把晚上節次叫第11–14節，改成大學慣用的 A–D */
+var NIGHT=UNI.slice(9),OLD={"第11節18:40":"A節","第12節19:35":"B節","第13節20:30":"C節","第14節21:25":"D節"};
 /* 0820、820、8:20、全形數字都收 */
 function normT(v){var x=String(v).normalize("NFKC").trim(),m=/^(\d{1,2})[:.]?(\d{2})$/.exec(x);return m?m[1].padStart(2,"0")+":"+m[2]:x;}
 function mkPeriods(stage){return PRE[stage].map(function(p){return {id:uid(),label:p[0],start:p[1],end:p[2],kind:p[3]||"class"};});}
@@ -287,11 +289,11 @@ function clean(j){
   var ids={};
   var schools=(Array.isArray(t.schools)?t.schools:[]).map(function(s){
    var sc={id:str(s.id,40)||uid(),name:str(s.name,30)||"學校",periods:(Array.isArray(s.periods)?s.periods:[]).filter(function(p){return p&&isT(p.start)&&isT(p.end)&&p.end>p.start;}).map(function(p){
-    return {id:str(p.id,40)||uid(),label:str(p.label,12),start:p.start,end:p.end,kind:p.kind==="break"||p.kind==="extra"?p.kind:"class"};})};
+    return {id:str(p.id,40)||uid(),label:OLD[p.label+p.start]||str(p.label,12),start:p.start,end:p.end,kind:p.kind==="break"||p.kind==="extra"?p.kind:"class"};})};
    ids[sc.id]={};sc.periods.forEach(function(p){ids[sc.id][p.id]=1;});return sc;
   }).filter(function(s){return s.periods.length;});
   if(!schools.length)return null;
-  return {id:str(t.id,40)||uid(),name:str(t.name,30)||"課表",days:[5,6,7].indexOf(t.days)>=0?t.days:5,schools:schools,
+  return {id:str(t.id,40)||uid(),name:str(t.name,30)||"課表",days:[5,6,7].indexOf(t.days)>=0?t.days:5,showAll:t.showAll===true,schools:schools,
    courses:(Array.isArray(t.courses)?t.courses:[]).filter(function(c){return c&&c.title&&ids[c.school]&&c.day>=0&&c.day<7&&Array.isArray(c.periods);}).map(function(c){
     return {id:str(c.id,40)||uid(),title:str(c.title,40),cls:str(c.cls,30),place:str(c.place,30),school:c.school,day:Math.floor(+c.day),periods:c.periods.filter(function(p){return ids[c.school][p];}),color:COLORS[c.color]?+c.color:7,weeks:c.weeks==="odd"||c.weeks==="even"?c.weeks:"all"};
    }).filter(function(c){return c.periods.length;})};
@@ -315,7 +317,7 @@ function toast(msg,undo){
 }
 
 /* ---------- 多校節次對齊：依時間重疊最多的那一列 ---------- */
-function rowsOf(t){
+function rowsOf(t,all){
  var rows=t.schools[0].periods.map(function(p){var by={};by[t.schools[0].id]=[p];return {start:p.start,end:p.end,kind:p.kind,main:true,by:by};});
  t.schools.slice(1).forEach(function(s){s.periods.forEach(function(p){
   var best=null,bo=0,len=mins(p.end)-mins(p.start);
@@ -325,7 +327,7 @@ function rowsOf(t){
  });});
  rows.sort(function(a,b){return mins(a.start)-mins(b.start)||mins(a.end)-mins(b.end);});
  /* 非主要學校多出來的時段，沒課就先收起來 */
- return rows.filter(function(r){return r.main||t.courses.some(function(c){return inRow(c,r);});});
+ return rows.filter(function(r){return all||t.showAll||r.main||t.courses.some(function(c){return inRow(c,r);});});
 }
 function inRow(c,r){return (r.by[c.school]||[]).some(function(p){return c.periods.indexOf(p.id)>=0;});}
 function conflicts(t){
@@ -358,8 +360,8 @@ function render(){
  if(!S){renderStart();return;}
  var t=cur();
  $("tabs").innerHTML=S.tables.map(function(x){return '<button type="button" class="tab'+(x.id===t.id?" on":"")+'" data-a="tab" data-id="'+esc(x.id)+'">'+esc(x.name)+'</button>';}).join("")+'<button type="button" class="tab" data-a="newtable" aria-label="新增一份課表">＋</button>';
- var cf=conflicts(t);
- app.innerHTML='<div class="tools"><button type="button" class="btn main" data-a="addc">新增課程</button><button type="button" class="btn" data-a="settings">學校與時間</button><button type="button" class="btn" data-a="view">'+(S.view==="time"?"看節次表":"看時間軸")+'</button><button type="button" class="btn" data-a="png">存成圖片</button><button type="button" class="btn" data-a="print">列印</button><button type="button" class="btn" data-a="exp">匯出備份</button><button type="button" class="btn" data-a="imp">匯入</button></div>'+
+ var cf=conflicts(t),hid=S.view!=="time"&&(t.showAll?rowsOf(t).length>rowsOf(Object.assign({},t,{showAll:false})).length:rowsOf(t,true).length>rowsOf(t).length);
+ app.innerHTML='<div class="tools"><button type="button" class="btn main" data-a="addc">新增課程</button><button type="button" class="btn" data-a="settings">學校與時間</button><button type="button" class="btn" data-a="view">'+(S.view==="time"?"看節次表":"看時間軸")+'</button>'+(hid?'<button type="button" class="btn" data-a="showall">'+(t.showAll?"收起空節次":"顯示空節次")+'</button>':"")+'<button type="button" class="btn" data-a="png">存成圖片</button><button type="button" class="btn" data-a="print">列印</button><button type="button" class="btn" data-a="exp">匯出備份</button><button type="button" class="btn" data-a="imp">匯入</button></div>'+
  '<div class="now" id="now">'+nowHTML(t)+'</div>'+(cf.length?'<div class="warn" role="alert">'+cf.map(function(x){return "<div>"+esc(x)+"</div>";}).join("")+'</div>':"")+
  '<div class="ptitle">'+esc(t.name)+'</div><div class="scroll">'+(S.view==="time"?timeHTML(t):gridHTML(t))+'</div>'+sumHTML(t);
 }
@@ -469,6 +471,8 @@ function openCourse(c,isNew){
 function blank(day,sid,ps){return {id:uid(),title:"",cls:"",place:"",school:sid,day:day,periods:ps,color:3,weeks:"all"};}
 
 /* ---------- 學校與時間 ---------- */
+/* 最後一節之後還能補的晚上節次 */
+function nightOf(s){var last=0;s.periods.forEach(function(p){if(isT(p.end))last=Math.max(last,mins(p.end));});return NIGHT.filter(function(n){return mins(n[1])>=last;});}
 function openSettings(){
  var t=cur(),D=clone({name:t.name,days:t.days,schools:t.schools});
  dlg.className="wide";
@@ -484,7 +488,7 @@ function openSettings(){
   '<p class="hint">帶入的是常見時間，請照學校公告調整，時間可直接打 0820。主要學校決定表格的列，其他學校會自動對到時間最接近的那一列。</p>'+
   D.schools.map(function(s,i){return '<div class="school" data-i="'+i+'">'+(i?"":'<span class="badge">主要學校</span>')+'<div class="shead"><input type="text" class="sn" aria-label="學校名稱" maxlength="30" value="'+esc(s.name)+'"><select class="pre" aria-label="帶入常見時間"><option value="">帶入常見時間</option>'+Object.keys(PRE).map(function(k){return "<option>"+k+"</option>";}).join("")+'</select></div>'+
    s.periods.map(function(p,j){return '<div class="pr" data-j="'+j+'"><input type="text" aria-label="節次名稱" maxlength="12" value="'+esc(p.label)+'"><input type="text" class="tm" inputmode="numeric" maxlength="5" placeholder="0820" aria-label="開始時間" value="'+esc(p.start)+'"><input type="text" class="tm" inputmode="numeric" maxlength="5" placeholder="0820" aria-label="結束時間" value="'+esc(p.end)+'"><select aria-label="類型">'+[["class","正課"],["break","午休"],["extra","課後"]].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===p.kind?" selected":"")+'>'+o[1]+'</option>';}).join("")+'</select><button type="button" data-s="delp" aria-label="刪除 '+esc(p.label)+'">×</button></div>';}).join("")+
-   '<div class="sbtns"><button type="button" class="btn" data-s="addp">加一節</button>'+(i?'<button type="button" class="btn" data-s="main">設為主要</button>':"")+(D.schools.length>1?'<button type="button" class="btn danger" data-s="dels">移除學校</button>':"")+'</div></div>';}).join("")+
+   '<div class="sbtns"><button type="button" class="btn" data-s="addp">加一節</button>'+(nightOf(s).length?'<button type="button" class="btn" data-s="night">加晚上節次（10、A–D）</button>':"")+(i?'<button type="button" class="btn" data-s="main">設為主要</button>':"")+(D.schools.length>1?'<button type="button" class="btn danger" data-s="dels">移除學校</button>':"")+'</div></div>';}).join("")+
   '<div class="sbtns"><button type="button" class="btn" data-s="adds">加一間學校</button>'+'<button type="button" class="btn" data-s="copy">複製這份課表</button><button type="button" class="btn danger" data-s="delt">刪除這份課表</button></div><p class="err" role="alert">'+esc(msg||"")+'</p></div><div class="df"><span class="sp"></span><button type="button" class="btn" data-close>取消</button><button type="submit" class="btn main">儲存</button></div></form>';
   dlg.querySelector(".db").scrollTop=y;
   dlg.querySelector("form").onsubmit=submit;
@@ -500,6 +504,7 @@ function openSettings(){
   var b=e.target.closest("[data-s]");if(!b)return;
   var a=b.dataset.s,box=b.closest(".school"),i=box?+box.dataset.i:-1;pull();
   if(a==="addp"){var ps=D.schools[i].periods,l=ps[ps.length-1],st=l&&isT(l.end)?mins(l.end)+10:480,ln=l&&isT(l.end)&&isT(l.start)?Math.max(5,mins(l.end)-mins(l.start)):50;if(st+ln>1439){st=1439-ln;}ps.push({id:uid(),label:"第"+(ps.filter(function(p){return p.kind!=="break";}).length+1)+"節",start:hm(st),end:hm(st+ln),kind:"class"});draw();}
+  if(a==="night"){var sc=D.schools[i];nightOf(sc).forEach(function(n){sc.periods.push({id:uid(),label:n[0],start:n[1],end:n[2],kind:"class"});});D.showAll=true;draw();}
   if(a==="delp"){D.schools[i].periods.splice(+b.closest(".pr").dataset.j,1);draw();}
   if(a==="main"){D.schools.unshift(D.schools.splice(i,1)[0]);draw();}
   if(a==="dels"){D.schools.splice(i,1);draw();}
@@ -518,7 +523,7 @@ function openSettings(){
   var keep={};D.schools.forEach(function(s){s.periods.forEach(function(p){keep[s.id+p.id]=1;});});
   var u=clone(S),lost=0,hid=0;
   t.courses=t.courses.filter(function(c){var n=c.periods.filter(function(p){return keep[c.school+p];});if(n.length<c.periods.length)lost++;c.periods=n;return n.length;});
-  t.name=D.name.trim()||"課表";t.days=D.days;t.schools=D.schools;
+  t.name=D.name.trim()||"課表";t.days=D.days;t.schools=D.schools;if(D.showAll)t.showAll=true;
   t.courses.forEach(function(c){if(c.day>=t.days)hid++;});
   save();dlg.close();render();
   if(lost)toast("有 "+lost+" 門課的節次被移除",u);else if(hid)toast("週末有 "+hid+" 門課暫時不顯示",u);
@@ -584,6 +589,7 @@ document.addEventListener("click",function(e){
  if(a==="edit")openCourse(clone(t.courses.filter(function(c){return c.id===b.dataset.id;})[0]),false);
  if(a==="settings")openSettings();
  if(a==="view"){S.view=S.view==="time"?"grid":"time";save();render();}
+ if(a==="showall"){t.showAll=!t.showAll;save();render();}
  if(a==="png")png();
  if(a==="print")window.print();
  if(a==="exp")dl(new Blob([JSON.stringify({app:"timetable",exportedAt:ymd(),data:S},null,2)],{type:"application/json;charset=utf-8"}),"課表備份-"+ymd()+".json");
