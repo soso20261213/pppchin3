@@ -67,8 +67,12 @@ table.tt{border-collapse:collapse;width:100%;table-layout:fixed}
 .tt tr.cur>th{box-shadow:inset 4px 0 0 #c98a12}
 .cell{height:62px;position:relative}
 .cellin{display:flex;flex-direction:column;min-height:62px;height:100%}
-.add{flex:1;width:100%;min-height:62px;border:0;background:transparent;color:transparent;font-size:1.3rem}
-.add:hover,.add:focus-visible{color:#8d8473;background:rgba(34,56,107,.06)}
+.add{flex:1;width:100%;min-height:62px;border:0;background:transparent;color:#b5a78f;font-size:1.35rem;cursor:pointer}
+.add:hover,.add:focus-visible{color:var(--navy);background:rgba(34,56,107,.1);font-weight:700}
+@media print{.add{color:transparent!important}}
+.reuse{background:var(--navy-soft);border-radius:12px;padding:10px 12px}
+.reuse button{border:1px solid rgba(40,34,26,.25);border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer;text-align:center}
+.reuse button small{display:block;font-weight:500;font-size:.78rem}
 .crs{flex:1 0 auto;width:100%;border:0;padding:5px 2px;min-height:62px;line-height:1.28;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .crs+.crs{border-top:1px dashed #8c8473}
 .crs:hover{filter:brightness(.95)}
@@ -253,7 +257,7 @@ function xianSha256(input){
 <dialog id="dlg"></dialog>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
-<div id="app-ver-pill" aria-label="版本">v1.2</div>
+<div id="app-ver-pill" aria-label="版本">v1.3</div>
 <script>
 (function(){
 "use strict";
@@ -344,6 +348,7 @@ function conflicts(t){
 function today(){return (new Date().getDay()+6)%7;}
 function nowM(){var d=new Date();return d.getHours()*60+d.getMinutes();}
 function nowHTML(t){
+ if(!t.courses.length)return "點表格裡的 <b>＋</b> 就能加課；加好後點那堂課，可以修改或刪除";
  var n=nowM(),list=[];
  t.courses.forEach(function(c){if(c.day===today()&&c.day<t.days)pers(t,c).forEach(function(p){list.push({s:mins(p.start),e:mins(p.end),c:c,p:p});});});
  if(!list.length)return "今天沒有課";
@@ -431,17 +436,29 @@ function guess(title){
  return /國語|國文|中文|作文|閱讀|本土/.test(title)?0:/英|外語|日語/.test(title)?1:/數學|微積分|統計/.test(title)?2:/體育|健康|游泳/.test(title)?4:/美術|音樂|藝術|表演/.test(title)?5:/自然|理化|生物|物理|化學|地科|科技|資訊/.test(title)?6:/導師|班會|週會|自習|早自習/.test(title)?7:3;
 }
 function chip(type,name,val,label,on,cls){return '<label><input type="'+type+'" name="'+name+'" value="'+esc(val)+'"'+(on?" checked":"")+'><span class="'+(cls||"")+'">'+label+'</span></label>';}
+/* 把某間學校的節次換成另一間學校時間最接近的節次 */
+function mapPeriods(t,from,ps,to){
+ if(from===to)return ps.slice();
+ var old=school(t,from).periods.filter(function(p){return ps.indexOf(p.id)>=0;});
+ return school(t,to).periods.filter(function(p){return old.some(function(o){return Math.min(mins(o.end),mins(p.end))-Math.max(mins(o.start),mins(p.start))>=(mins(p.end)-mins(p.start))/2;});}).map(function(p){return p.id;});
+}
+function spanText(t,sid,ps){
+ var l=school(t,sid).periods.filter(function(p){return ps.indexOf(p.id)>=0;});
+ return l.length?l[0].label+(l.length>1?"–"+l[l.length-1].label:"")+" "+l[0].start+"–"+l[l.length-1].end:"";
+}
 function openCourse(c,isNew){
  var t=cur(),touched=!isNew;
  var pc=function(sid,sel){return school(t,sid).periods.map(function(p){return chip("checkbox","p",p.id,esc(p.label)+"<small>"+p.start+"</small>",sel.indexOf(p.id)>=0);}).join("");};
+ var fromCell=isNew&&c.periods.length>0,seen={},reuse=!fromCell?[]:t.courses.filter(function(x){var k=[x.title,x.cls,x.place,x.school,x.weeks].join("|");if(seen[k]||!mapPeriods(t,c.school,c.periods,x.school).length)return false;return seen[k]=1;});
  var titles=t.courses.map(function(x){return x.title;}).filter(function(x,i,a){return a.indexOf(x)===i;});
  dlg.className="";
- dlg.innerHTML='<form novalidate><h2 class="dh2">'+(isNew?"新增課程":"修改課程")+'</h2><div class="db">'+
- '<div class="f"><label for="ct">課名</label><input type="text" id="ct" maxlength="40" list="cl" autocomplete="off" value="'+esc(c.title)+'"><datalist id="cl">'+titles.map(function(x){return '<option value="'+esc(x)+'">';}).join("")+'</datalist></div>'+
- '<div class="two"><div class="f"><label for="cc">班級或組別</label><input type="text" id="cc" maxlength="30" autocomplete="off" value="'+esc(c.cls)+'"></div><div class="f"><label for="cp">教室或老師</label><input type="text" id="cp" maxlength="30" autocomplete="off" value="'+esc(c.place)+'"></div></div>'+
- (t.schools.length>1?'<div class="f"><div class="l">照哪一間的時間上課</div><div class="chips" id="cs">'+t.schools.map(function(s){return chip("radio","s",s.id,esc(s.name),s.id===c.school);}).join("")+'</div></div>':"")+
+ dlg.innerHTML='<form novalidate><h2 class="dh2">'+(isNew?(fromCell?"星期"+DAYS[c.day]+" "+esc(spanText(t,c.school,c.periods))+" 加課":"新增課程"):"修改課程")+'</h2><div class="db">'+
+ (reuse.length?'<div class="f reuse"><div class="l">排過的課，點一下直接排入</div><div class="chips">'+reuse.map(function(x,i){var s=[sub(x),t.schools.length>1?school(t,x.school).name:"",wk(x)].filter(Boolean).join("·");return '<button type="button" class="k'+x.color+'" data-reuse="'+i+'">'+esc(x.title)+(s?'<small>'+esc(s)+'</small>':"")+'</button>';}).join("")+'</div></div>':"")+
+ '<div class="f"><label for="ct">'+(reuse.length?"或輸入新的課名":"課名")+'</label><input type="text" id="ct" maxlength="40" list="cl" autocomplete="off" value="'+esc(c.title)+'"><datalist id="cl">'+titles.map(function(x){return '<option value="'+esc(x)+'">';}).join("")+'</datalist></div>'+
+ (t.schools.length>1?'<div class="f"><div class="l">這堂課在哪一間上</div><div class="chips" id="cs">'+t.schools.map(function(s){var m=fromCell?spanText(t,s.id,mapPeriods(t,c.school,c.periods,s.id)):"";return chip("radio","s",s.id,esc(s.name)+(fromCell?"<small>"+esc(m||"這時段沒有節次")+"</small>":""),s.id===c.school);}).join("")+'</div></div>':"")+
  '<div class="f"><div class="l">星期（可複選）</div><div class="chips">'+DAYS.slice(0,Math.max(t.days,c.day+1)).map(function(d,i){return chip("checkbox","d",i,d,i===c.day);}).join("")+'</div></div>'+
  '<div class="f"><div class="l">節次（連堂可複選）</div><div class="chips" id="ps">'+pc(c.school,c.periods)+'</div></div>'+
+ '<div class="two"><div class="f"><label for="cc">班級或組別</label><input type="text" id="cc" maxlength="30" autocomplete="off" value="'+esc(c.cls)+'"></div><div class="f"><label for="cp">教室或老師</label><input type="text" id="cp" maxlength="30" autocomplete="off" value="'+esc(c.place)+'"></div></div>'+
  '<div class="f"><div class="l">週次</div><div class="chips">'+chip("radio","w","all","每週",c.weeks==="all")+chip("radio","w","odd","單週",c.weeks==="odd")+chip("radio","w","even","雙週",c.weeks==="even")+'</div></div>'+
  '<div class="f"><div class="l">顏色</div><div class="chips" id="ck">'+COLORS.map(function(k,i){return '<label><input type="radio" name="k" value="'+i+'" aria-label="'+k[0]+'"'+(i===c.color?" checked":"")+'><span class="sw k'+i+'"></span></label>';}).join("")+'</div></div>'+
  '<p class="err" role="alert"></p></div><div class="df">'+(isNew?"":'<button type="button" class="btn danger" id="cdel">刪除</button>')+'<span class="sp"></span><button type="button" class="btn" data-close>取消</button><button type="submit" class="btn main">儲存</button></div></form>';
@@ -449,11 +466,15 @@ function openCourse(c,isNew){
  $("ct").addEventListener("input",function(){if(touched)return;var g=guess(this.value.trim());f.querySelector('[name=k][value="'+g+'"]').checked=true;});
  $("ck").addEventListener("change",function(){touched=true;});
  if($("cs"))$("cs").addEventListener("change",function(e){ /* 換學校時，帶到時間最接近的節次 */
-  var old=school(t,c.school).periods.filter(function(p){return q("p").indexOf(p.id)>=0;}),sel=[];
+  var sel=mapPeriods(t,c.school,q("p"),e.target.value);
   c.school=e.target.value;
-  school(t,c.school).periods.forEach(function(p){if(old.some(function(o){return Math.min(mins(o.end),mins(p.end))-Math.max(mins(o.start),mins(p.start))>=(mins(p.end)-mins(p.start))/2;}))sel.push(p.id);});
   $("ps").innerHTML=pc(c.school,sel);
  });
+ dlg.querySelectorAll("[data-reuse]").forEach(function(b){b.onclick=function(){
+  var x=reuse[+b.dataset.reuse],u=clone(S);
+  t.courses.push(Object.assign(clone(x),{id:uid(),day:c.day,periods:mapPeriods(t,c.school,c.periods,x.school)}));
+  save();dlg.close();render();toast("已排入 "+x.title,u);
+ };});
  f.onsubmit=function(e){
   e.preventDefault();
   var title=$("ct").value.trim(),ds=q("d").map(Number),ps=q("p"),er=f.querySelector(".err");
