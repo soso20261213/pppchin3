@@ -1,6 +1,6 @@
 // 同網域的 App 共用快取空間：只清自己前綴的舊快取，不動其他 App
 const PREFIX = 'teacher-salary-';
-const CACHE = 'teacher-salary-standalone33';
+const CACHE = 'teacher-salary-standalone34';
 const ASSETS = ['./index.html', './manifest.webmanifest', './icons/icon-v1.svg'];
 self.addEventListener('install', (e) => {
   // cache:'reload' 繞過 HTTP 快取，預快取一定是線上最新版
