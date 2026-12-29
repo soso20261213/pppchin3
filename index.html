@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone38">
+<meta name="version" content="standalone39">
 <link rel="manifest" href="manifest.webmanifest?v=new3">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v3.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icons/apple-touch-icon-v3.png">
@@ -433,7 +433,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 }
 </style>
 <style>
-/* ===== 左側原／新條款選項（standalone38）===== */
+/* ===== 左側原／新條款選項（standalone39）===== */
 .law-menu-btn{display:none}
 .law-side{background:#fffdf7;border:2px solid #e3cfa8;border-radius:16px;padding:10px 8px;box-shadow:0 4px 16px rgba(120,90,40,.12)}
 .law-side h2{font-size:.92rem;margin:2px 6px 8px;color:#7a4a12;white-space:nowrap}
@@ -1746,7 +1746,7 @@ $("raiseDiffMonth").textContent=signed(r116.net-r.net);
 $("raiseDiffYear").textContent=signed(annual116.net-annual0.net);
 $("raiseBody").innerHTML=
 (r.isCare?
-crow(termBtn("月薪")+(r116.careExtra116?' <span class="formula">含116額外調增 '+fmt(r116.careExtra116)+"</span>":""),r.base,r116.base)+
+crow(termBtn("月薪")+(r116.careExtra116?' <span class="formula">含116額外調增 '+fmt(r116.careExtra116)+'、含新表重編校準</span>':""),r.base,r116.base)+
 (r.admin?crow(termBtn("職務加給"),r.admin,r116.admin):"")
 :
 crow(termBtn("本薪"),r.base,r116.base)+
@@ -2175,7 +2175,7 @@ var h='<div class="va-summary"><div class="lbl">'+termBtn("實領")+"（本月�
 
 /* 01 基本設定 */
 var t="<table><tbody>";
-t+=vaRow("對照版本",r.before?"加2000前（對舊薪資單）":"115/7加2000後（現在）");
+t+=vaRow("對照版本",r.before?"加2000前（對舊薪資單）":"現行基準（已含加2000）");
 t+=vaRow("身分",esc(selText("identity")));
 if(r.isCare){
 t+=vaRow(termBtn("教保員")+"學歷／"+termBtn("助理教保員"),esc(selText("careEdu")));
@@ -2271,7 +2271,7 @@ t='<div class="big3" style="margin:0 0 12px">'+
 '<div class="box b-peach"><div class="t">全年差額（含年終、考核）</div><div class="v">'+signed(annual116.net-annual.net)+"</div></div></div>"+
 '<table class="va-cmp"><thead><tr><th>項目</th><th class="amt">目前</th><th class="amt">加薪 '+pctText+'% 後</th><th class="amt">差額</th></tr></thead><tbody>'+
 (r.isCare?
-crow(termBtn("月薪")+(r116.careExtra116?' <span class="formula">含116額外調增 '+fmt(r116.careExtra116)+"</span>":""),r.base,r116.base)+
+crow(termBtn("月薪")+(r116.careExtra116?' <span class="formula">含116額外調增 '+fmt(r116.careExtra116)+'、含新表重編校準</span>':""),r.base,r116.base)+
 (r.admin?crow(termBtn("職務加給"),r.admin,r116.admin):"")
 :
 crow(termBtn("本薪"),r.base,r116.base)+
@@ -2630,7 +2630,7 @@ document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false
 });
 })();
 </script>
-<div class="xm-version">standalone38</div>
+<div class="xm-version">standalone39</div>
 <script>
 if('serviceWorker' in navigator){
   var hadController = !!navigator.serviceWorker.controller;
@@ -2648,7 +2648,7 @@ if('serviceWorker' in navigator){
   }).catch(function(){});
 }
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v10</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v11</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 <div id="json-backup-pill" style="position:fixed;left:10px;bottom:10px;z-index:7999;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,'Noto Sans TC',sans-serif"><button type="button" id="jb-exp" style="padding:3px 8px;border-radius:999px;border:1px solid #1b5e3c;background:#1b5e3c;color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📤 匯出JSON</button><label style="padding:3px 8px;border-radius:999px;border:1px solid rgba(110,95,75,.3);background:rgba(255,253,248,.92);color:#4a3f35;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📥 匯入JSON<input type="file" id="jb-imp" accept=".json,application/json" style="display:none"></label></div>
 <style>@media print{#json-backup-pill,#app-ver-pill{display:none!important}}</style>
