@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone44">
+<meta name="version" content="standalone47">
 <link rel="manifest" href="manifest.webmanifest?v=new3">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v3.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icons/apple-touch-icon-v3.png">
@@ -284,7 +284,9 @@ details.note .note-body{text-align:left}
 .sec-clear,.toggle-btn{width:78px;padding:2px 0;text-align:center;white-space:nowrap}
 .sec-clear.armed{font-size:.78rem}
 .sec-clear-spacer{width:78px;flex:none}
+.btn:disabled,input:disabled,select:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:640px){
+.sec-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sec-head{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;
 grid-template-areas:"no title clear toggle" "summary summary summary summary";
 column-gap:8px;row-gap:0;padding:10px 12px}
@@ -433,7 +435,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 }
 </style>
 <style>
-/* ===== 左側原／新條款選項（standalone44）===== */
+/* ===== 左側原／新條款選項（standalone47）===== */
 .law-menu-btn{display:none}
 .law-side{background:#fffdf7;border:2px solid #e3cfa8;border-radius:16px;padding:10px 8px;box-shadow:0 4px 16px rgba(120,90,40,.12)}
 .law-side h2{font-size:.92rem;margin:2px 6px 8px;color:#7a4a12;white-space:nowrap}
@@ -640,7 +642,7 @@ function xianSha256(input){
 <li>新制保障：當學年度未具<button type="button" class="term" data-t="休假">休假</button> 3 日資格者，應給予<button type="button" class="term" data-t="休假">休假</button> <b>3 日</b>；留職停薪復職當學年度兼任行政者，按實際兼任月數比例核給<button type="button" class="term" data-t="休假">休假</button>。</li>
 <li><button type="button" class="term" data-t="休假">休假</button>原則與補助：以寒暑假實施為原則（不影響教學及校務得於學期中核給），得以時計。具 10 日以上<button type="button" class="term" data-t="休假">休假</button>資格者每學年至少應休畢 10 日（<button type="button" class="term" data-t="國旅卡">國旅卡</button>補助）；超過 10 日部分按日支給休假補助費 <b>600 元</b>（未休假不予保留，因公務核准無法休假者酌予獎勵）。</li></ul></div>
 <div class="law-pay"><h3>薪資怎麼算</h3>
-<p><button type="button" class="term" data-t="休假">休假</button>期間不得扣薪，<button type="button" class="term" data-t="主管職務加給">主管職務加給</button>與<button type="button" class="term" data-t="行政工作獎金">行政工作獎金</button>照發；不休假加班費或休假補助費可於 04 自訂項目自行加列試算。</p></div>
+<p><button type="button" class="term" data-t="休假">休假</button>期間不得扣薪，<button type="button" class="term" data-t="主管職務加給">主管職務加給</button>與<button type="button" class="term" data-t="行政工作獎金">行政工作獎金</button>照發；不休假加班費或休假補助費可於 11 區試算並一鍵計入本月薪水。</p></div>
 <p class="law-src">依據：<button type="button" class="term" data-t="教師請假規則">教師請假規則</button>第 8、10、11 條；公立中小學兼任行政職務教師休假補助基準。</p>
 </div>
 
@@ -884,7 +886,7 @@ function xianSha256(input){
 </div>
 <div class="field wide"><span class="flabel">本月扣薪事假天數（超額事假試算）</span>
 <input type="number" id="unpaidPersonalDays" inputmode="numeric" min="0" max="30" step="1" value="0">
-<div class="hint">正式教師每學年事假＋家庭照顧假＋身心調適假超過 7 日之部分才按日扣薪；代理／教保員依勞基法事假不給薪。填大於 0 時當月固定薪與鐘點費按天數折算，法定扣款與全年常態估算不變。</div></div>
+<div class="hint" id="unpaidHint">正式教師每學年事假＋家庭照顧假＋身心調適假超過 7 日之部分才按日扣薪；代理／教保員依勞基法事假不給薪。填大於 0 時當月固定薪與鐘點費按天數折算，法定扣款與全年常態估算不變。</div></div>
 <div class="field teacher-only"><span class="flabel">學校階段（<button type="button" class="term" data-t="幼教老師">幼教老師</button>選幼兒園）</span>
 <select id="stage">
 <option value="kinder">幼教老師（幼兒園）</option>
@@ -1115,7 +1117,7 @@ function xianSha256(input){
 <details class="note"><summary aria-label="說明" title="說明">ⓘ</summary><div class="note-body">
 <p>正式教師扣退撫、公保、健保；代理教師與教保員扣勞保、勞退自提（有選才扣）、健保，不扣公保與退撫。切換身分會自動換扣款項目。</p>
 <p>健保投保金額以月固定薪（本薪＋學術研究加給＋導師／特教／主管加給＋地域加給，不含鐘點、行政工作獎金與自訂項目）對照 115 年分級表；若與薪資單不同，可在「手動覆寫」填薪資單上的投保金額。</p>
-<p>所得稅不會自動算，需要的話在自訂扣款自己加一列「所得稅預扣」。</p>
+<p>所得稅不會自動從月薪扣除，預估申報所得請見 09 區；若每月有預扣，可在自訂扣款加列「所得稅預扣」。</p>
 </div></details>
 <div class="grid">
 <div class="field formal-new-only hidden"><span class="flabel"><button type="button" class="term" data-t="自願增提">退撫自願增提</button>（個人專戶制）</span>
@@ -1217,7 +1219,7 @@ function xianSha256(input){
 <div class="raise-row no-print hidden" id="careRaiseExtraRow">
 <span class="rl">116 年額外調增金額</span>
 <span class="pct-wrap"><input type="number" id="careRaiseExtra" inputmode="numeric" min="2500" max="3500" step="100" value="2500" aria-label="116 年額外調增金額"><span class="pct-sign">元</span></span>
-<span class="rhint" id="careRaiseExtraHint">一般教保員：通案調薪 % 之外再加這筆（可自訂 2,500～3,500 元），計入 116 年預估月薪並重算勞健保與年終。以「加2000後」版本、預設 2,500 元計，大學畢業初任 116/1 後預估為 48,800 元。</span>
+<span class="rhint" id="careRaiseExtraHint">一般教保員：通案調薪 % 之外再加這筆（可自訂 2,500～3,500 元），計入 116 年預估月薪並重算勞健保與年終。以「加2000後」版本、預設 2,500 元計，大學畢業初任 116/1 後預估為 48,800 元。校準差額係以預設 4%＋額外 2,500 元方案（學士初任 48,800 元）為基準，調整百分比時僅供參考。</span>
 </div>
 <div class="raise-row no-print hidden" id="careCertRaiseNote">
 <span class="rhint" style="font-size:.95rem;color:var(--ink)">具合格教師證：116/1/1 起參考教師薪資表明定新基準表（含通案 4%），大學畢業初任為 50,830 元，待正式各級距新表發布後更新；目前先以上方百分比試算。</span>
@@ -1235,37 +1237,17 @@ function xianSha256(input){
 </section>
 
 
-<!-- 09 全年所得與報稅預估（預設收合） -->
+<!-- 09 預估申報所得（預設收合） -->
 <section class="closed" id="taxSec">
-<div class="sec-head h-mint collapsible-head" data-toggle="taxSec" data-name="全年所得與報稅預估"><span class="no">09</span><span class="sec-title">全年所得與報稅預估</span><span class="sec-actions"><span class="sec-summary" id="sumTax"></span><button type="button" class="sec-clear" data-clear-section="tax" aria-label="清除全年所得與報稅預估">清除</button><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="taxBody" aria-label="展開全年所得與報稅預估">展開 ▾</button></span></div>
+<div class="sec-head h-mint collapsible-head" data-toggle="taxSec" data-name="預估申報所得"><span class="no">09</span><span class="sec-title">預估申報所得</span><span class="sec-actions"><span class="sec-summary" id="sumTax"></span><span class="sec-clear-spacer" aria-hidden="true"></span><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="taxBody" aria-label="展開預估申報所得">展開 ▾</button></span></div>
 <div class="sec-body" id="taxBody">
 <details class="note"><summary aria-label="說明" title="說明">ⓘ</summary><div class="note-body">
-<p>依財政部 115 年度（116 年 5 月申報）標準估算：<button type="button" class="term" data-t="免稅額">免稅額</button>每人 101,000 元、<button type="button" class="term" data-t="標準扣除額">標準扣除額</button>單身 136,000 元／已婚合併 272,000 元、<button type="button" class="term" data-t="薪資所得特別扣除額">薪資所得特別扣除額</button> 227,000 元。</p>
-<p>免稅項目自動扣除：<button type="button" class="term" data-t="主管職務加給">主管職務加給</button>、<button type="button" class="term" data-t="導師職務加給">導師職務加給</button>（含年終／考核獎金中對應部分）、退撫自願增提或勞退自提；鐘點費勾選後視為免稅加班費扣除。</p>
+<p>自動扣除的免稅項目：<button type="button" class="term" data-t="主管職務加給">主管職務加給</button>（含年終工作獎金與考核獎金中對應部分）、<button type="button" class="term" data-t="導師職務加給">導師職務加給</button>（含考核獎金中對應部分）、退撫自願增提或勞退自提 ×12。鐘點費未預設扣除。</p>
 </div></details>
-<div class="grid">
-<div class="field"><span class="flabel">申報身分（<button type="button" class="term" data-t="標準扣除額">標準扣除額</button>）</span>
-<select id="taxStatus">
-<option value="single" selected>單身（標準扣除額 136,000）</option>
-<option value="married">已婚合併（272,000，僅試算本人薪資所得，配偶所得另計）</option>
-</select></div>
-<div class="field"><span class="flabel">扶養親屬人數（每人<button type="button" class="term" data-t="免稅額">免稅額</button> 101,000，已婚自動計本人＋配偶）</span>
-<input type="number" id="taxDep" inputmode="numeric" min="0" max="20" value="0"></div>
-<div class="field wide"><span class="flabel">鐘點費視為免稅加班費</span>
-<div class="switch-row"><span>課後照顧／第八節等下班時間鐘點費於每月 70 小時內免稅；兼行政寒暑假上班時間鐘點費仍應課稅</span>
-<span class="switch"><input type="checkbox" id="taxClockExempt" checked aria-label="鐘點費視為免稅加班費"><span class="track"></span></span>
-</div></div>
-</div>
-<div class="big3" style="margin:12px 0">
-<div class="box b-mint"><div class="t">預估全年<button type="button" class="term" data-t="課稅所得">課稅所得</button></div><div class="v" id="taxIncome">0</div></div>
-<div class="box b-butter"><div class="t">預估<button type="button" class="term" data-t="綜合所得淨額">綜合所得淨額</button></div><div class="v" id="taxNet">0</div></div>
-<div class="box b-peach"><div class="t" id="taxAmtLabel">預估應納稅額</div><div class="v" id="taxAmt">0</div></div>
-</div>
-<table aria-label="報稅預估明細"><tbody id="taxDetail"></tbody></table>
-<p class="hint">僅以個人薪資所得與 115 年度標準扣除額估算，未含股利、利息、列舉扣除、配偶所得或幼兒學前／長照等特別扣除額，實際以國稅局核定為準。</p>
+<div class="law-pay" style="font-size:1.08rem;line-height:1.7"><p id="taxSentence" style="margin:0"></p></div>
+<p class="hint">僅提醒免稅加給（主管職務加給、導師費及其對應獎金，與退撫／勞退自提）可減報所得；行政工作獎金仍應課稅。鐘點費未預設扣除（僅下班時間且每月 70 小時內免稅），實際申報金額與契約教保員職務加給免稅認定，請以扣繳憑單為準。</p>
 </div>
 </section>
-
 
 <!-- 10 公教生活津貼速算（預設收合） -->
 <section class="closed" id="allowanceSec">
@@ -1301,7 +1283,7 @@ function xianSha256(input){
 <input type="number" id="eduCount" inputmode="numeric" min="0" max="10" value="1"></div>
 </div>
 <table aria-label="公教生活津貼明細"><tbody id="allowanceDetail"></tbody></table>
-<div class="btn-row no-print"><button type="button" class="btn peach" id="allowanceAddBtn">＋一鍵加入 04 自訂應發</button></div>
+<div class="btn-row no-print"><button type="button" class="btn peach" id="allowanceAddBtn">＋ 算進本月薪水</button></div>
 </div>
 </section>
 
@@ -1310,8 +1292,9 @@ function xianSha256(input){
 <div class="sec-head h-lav collapsible-head" data-toggle="leaveSec" data-name="兼行政休假補助試算"><span class="no">11</span><span class="sec-title">兼行政<button type="button" class="term" data-t="休假">休假</button>補助試算</span><span class="sec-actions"><span class="sec-summary" id="sumLeave"></span><button type="button" class="sec-clear" data-clear-section="leave" aria-label="清除兼行政休假補助試算">清除</button><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="leaveBody" aria-label="展開兼行政休假補助試算">展開 ▾</button></span></div>
 <div class="sec-body" id="leaveBody">
 <details class="note"><summary aria-label="說明" title="說明">ⓘ</summary><div class="note-body">
-<p>僅適用兼任行政職務教師。<button type="button" class="term" data-t="休假">休假</button>日數依服務年資：未滿 1 年保障 3 日、滿 1 年 7 日、滿 3 年 14 日、滿 6 年 21 日、滿 9 年 28 日、滿 14 年 30 日。<button type="button" class="term" data-t="國旅卡">國旅卡</button>補助 10 日內每日 1,600 元（最高 16,000 元），超過 10 日休假補助費每日 600 元。</p>
+<p>僅適用兼任行政職務教師。<button type="button" class="term" data-t="休假">休假</button>日數依服務年資：未滿 1 年保障 3 日、滿 1 年 7 日、滿 3 年 14 日、滿 6 年 21 日、滿 9 年 28 日、滿 14 年 30 日。<button type="button" class="term" data-t="國旅卡">國旅卡</button>補助 10 日內每日 1,600 元（最高 16,000 元），超過 10 日休假補助費每日 600 元。實務上通常須先休畢強制休假 10 日，超過 10 日之未休天數始得請領不休假加班費。</p>
 </div></details>
+<p class="hint hidden" id="leaveAdminHint">目前 01 區未選兼行政職務，以下金額僅供試算參考。</p>
 <div class="grid">
 <div class="field"><span class="flabel">服務年資（年）</span>
 <input type="number" id="leaveYears" inputmode="decimal" min="0" max="50" step="0.5" value="1">
@@ -1323,7 +1306,7 @@ function xianSha256(input){
 <div class="hint" id="leaveOvertimeHint"></div></div>
 </div>
 <table aria-label="休假補助明細"><tbody id="leaveDetail"></tbody></table>
-<div class="btn-row no-print"><button type="button" class="btn peach" id="leaveAddBtn">＋一鍵加入 04 自訂應發</button></div>
+<div class="btn-row no-print"><button type="button" class="btn peach" id="leaveAddBtn">＋ 算進本月薪水</button></div>
 <p class="hint">僅適用兼任行政職務教師；不休假加班費以（本薪＋學術研究加給＋主管職務加給）/30×核准未休天數估算。</p>
 </div>
 </section>
@@ -1333,7 +1316,7 @@ function xianSha256(input){
 <section class="no-print" id="sourceSec">
 <div class="sec-head h-lav"><span class="no">§</span><span class="sec-title">計算基準</span></div>
 <div class="basis-body">
-<p class="basis-summary">本試算以 116/1/1 施行新制為主：產前假 8 日未請完可併娩假、正式教師娩假 72 日（第 43～72 日可申請提前銷假）、勞工產假 14 星期、陪產檢及陪產假 14 日、育兒假 60 日（8 歲以下、按日扣薪、併入育兒留停月數）、育兒留停至滿 9 歲止（總長不逾 3 年）、就保育兒留停津貼 6+3（年資放寬合計滿 6 個月；投保薪資上限 50,600 元為草案待核定，正式發布前以現行 45,800 元試算）。薪資基準已併入 115/7/1 學術研究與主管加給各 +2,000 元、公幼教保員 115/8/1 +2,000 元。公教人員保險法俸給總額 80% 待三讀／待公布、116 年軍公教通案調薪 +4% 待總預算通過，均不寫死進主數字（08 可試算）；所得稅見 09 區預估，未計入二代健保補充保費，實際金額以人事室核定為準。</p>
+<p class="basis-summary">本試算以 116/1/1 施行新制為主：產前假 8 日未請完可併娩假、正式教師娩假 72 日（第 43～72 日可申請提前銷假）、勞工產假 14 星期、陪產檢及陪產假 14 日、育兒假 60 日（8 歲以下、按日扣薪、併入育兒留停月數）、育兒留停至滿 9 歲止（總長不逾 3 年）、就保育兒留停津貼 6+3（年資放寬合計滿 6 個月；投保薪資上限 50,600 元為草案待核定，正式發布前以現行 45,800 元試算）。薪資基準已併入 115/7/1 學術研究與主管加給各 +2,000 元、公幼教保員 115/8/1 +2,000 元。公教人員保險法俸給總額 80% 待三讀／待公布、116 年軍公教通案調薪 +4% 待總預算通過，均不寫死進主數字（08 可試算）；免稅減報與預估申報所得見 09 區、二代健保補充保費提醒見 06 區、公教生活津貼見 10 區、兼行政休假補助與不休假加班費見 11 區；未計入健保減免補助，實際金額以人事室核定為準。</p>
 <details class="basis-details" id="basisDetails">
 <summary>查看完整計算基準與規則 <span class="chev" aria-hidden="true">▾</span></summary>
 <div class="basis-full">
@@ -1360,7 +1343,7 @@ function xianSha256(input){
 <h3>【四、調薪預估與未計入】</h3>
 <ul>
 <li>・依教育部 115/12/18 公布方案：公幼教保員 115/8/1 起每月 +2,000 元；116/1/1 起具教師證者另訂新表（學士初任 50,830 元）、其他教保員通案 +4% 再加 2,500～3,500 元（學士初任 48,800 元），實際各級距以正式核定表為準。116 年軍公教 +4% 待總預算通過，均不併入主數字。</li>
-<li>・09 區提供 115 年度個人薪資所得稅預估（免稅額、標準扣除額、薪資所得特別扣除額與累進稅率）；未計入二代健保補充保費、不休假加班費（可自訂）及健保減免補助。</li>
+<li>・免稅減報與預估申報所得見 09 區、二代健保補充保費提醒見 06 區、公教生活津貼見 10 區、兼行政休假補助與不休假加班費見 11 區；未計入健保減免補助，實際金額以人事室核定為準。</li>
 </ul>
 </div>
 </details>
@@ -1510,7 +1493,7 @@ var TERMS={
 "就業保險":"代理教師與教保員參加的保險，育兒留停津貼由此給付，116/1/1 起 6+3 個月。",
 "就業保險法":"規範就業保險與育兒留職停薪津貼的法律，115/11/13 三讀修正、116/1/1 施行。",
 "投保薪資":"雇主申報的保險級距金額，不是實領薪水；育兒留停津貼以留停前 6 個月平均投保薪資計算。",
-"流產假":"懷孕流產時可請的假，正式教師依懷孕週數給 42／21／14 日，不得扣薪。","事假":"因私事請的假，每學年7日，超過規定日數按日扣薪。","病假":"因疾病或安胎休養請的假，每學年28日內不扣薪。","生理假":"女性教師每月得請1日，全學年未逾3日不併入病假。","休假":"兼任行政職務教師依服務年資核給的年假，寒暑假實施為原則。","公假":"因公務或經核准進修等事由請的假，期間薪資照給。","國旅卡":"休假補助用的國民旅遊卡，具10日以上休假資格者至少休畢10日。","身心調適假":"每學年3日、併入事假計算，不用附證明，學校不得拒絕。","家庭照顧假":"照顧家庭成員的假，每學年7日併入事假，不計入考核事病假。","延長病假":"重病或安胎經核准的長期病假，2年內合併不得超過1年。","在職進修":"任教期間再進修學位或知能，分公餘、部分辦公時間與全時三種。","學歷改敘":"進修取得較高學歷後，依新學歷重新核定薪級。","課稅所得":"扣繳憑單上的薪資所得，扣除免稅項目後要報稅的金額。","綜合所得淨額":"課稅所得再扣免稅額與扣除額後，真正套稅率計算的金額。","免稅額":"每人101,000元，本人與扶養親屬都可扣除。","標準扣除額":"不用列舉單據就可扣的金額，單身136,000元、已婚合併272,000元。","薪資所得特別扣除額":"有薪資收入就可再扣227,000元。","婚假":"結婚給的假，14日，登記日前10日起3個月內請畢。","喪假":"親屬死亡給的假，依親等5至15日，百日內請畢。","二代健保補充保費":"獎金超過投保金額4倍的部分，要扣2.11%補充保費。","公教生活津貼":"正式公教人員的結婚、生育、喪葬與子女教育補助。","不休假加班費":"兼行政因公務核准沒休完的休假，改領的加班費。"
+"流產假":"懷孕流產時可請的假，正式教師依懷孕週數給 42／21／14 日，不得扣薪。","事假":"因私事請的假，每學年7日，超過規定日數按日扣薪。","病假":"因疾病或安胎休養請的假，每學年28日內不扣薪。","生理假":"女性教師每月得請1日，全學年未逾3日不併入病假。","休假":"兼任行政職務教師依服務年資核給的年假，寒暑假實施為原則。","公假":"因公務或經核准進修等事由請的假，期間薪資照給。","國旅卡":"休假補助用的國民旅遊卡，具10日以上休假資格者至少休畢10日。","身心調適假":"每學年3日、併入事假計算，不用附證明，學校不得拒絕。","家庭照顧假":"照顧家庭成員的假，每學年7日併入事假，不計入考核事病假。","延長病假":"重病或安胎經核准的長期病假，2年內合併不得超過1年。","在職進修":"任教期間再進修學位或知能，分公餘、部分辦公時間與全時三種。","學歷改敘":"進修取得較高學歷後，依新學歷重新核定薪級。","婚假":"結婚給的假，14日，登記日前10日起3個月內請畢。","喪假":"親屬死亡給的假，依親等5至15日，百日內請畢。","二代健保補充保費":"獎金超過投保金額4倍的部分，要扣2.11%補充保費。","公教生活津貼":"正式公教人員的結婚、生育、喪葬與子女教育補助。","不休假加班費":"兼行政因公務核准沒休完的休假，改領的加班費。"
 };
 
 /* salary point options */
@@ -1746,9 +1729,10 @@ return "<tr><td>"+termBtn(it.name)+(it.sub?' <span class="formula">'+it.sub+"</s
 
 /* 精簡一頁明細：匯出PDF預覽、匯出圖檔、列印共用同一份，與主畫面同一套計算。
    檢視全部不看這份，改看網頁全盤（viewAllHTML）。 */
+function leaveStatusText(r){return (r.maternity?("・產假中 "+r.matDays+" 日"):"")+(r.childLeave?("・育兒假／留停 "+r.childDays+" 日"):"")+(r.unpaidDays>0?("・扣薪事假 "+r.unpaidDays+" 日"):"")}
 function sheetHTML(r,bonus,annual){
 var h='<div class="sheet"><h2>教師薪資試算明細</h2>'+
-'<p class="sheet-sub">'+(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"")+"</p><table><tbody>";
+'<p class="sheet-sub">'+(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"")+leaveStatusText(r)+"</p><table><tbody>";
 h+='<tr class="subhead"><td>應發項目</td><td class="amt"></td></tr>';
 r.addItems.forEach(function(it){h+=itemRow(it,false)});
 h+='<tr class="total"><td>'+termBtn("應發")+'合計</td><td class="amt">'+fmt(r.gross)+"</td></tr>";
@@ -1785,18 +1769,17 @@ function taxCalc(r,bonus,annual){
  var homeroomExempt=Math.round(r.homeroomOrig*12+r.homeroomOrig*appraisalMonths);
  var volItem=r.dedItems.filter(function(i){return i.name==="退撫自願增提"||i.name==="勞退自提"})[0];
  var volExempt=(volItem?volItem.amount:0)*12;
- var clockYear=r.subPayOrig*(parseInt($("subMonths").value,10)||10)+r.tutorPayOrig*(parseInt($("tutorMonths").value,10)||10)+r.clubPayOrig*(parseInt($("clubMonths").value,10)||10)+r.afterPayOrig*(parseInt($("afterMonths").value,10)||10);
- var clockExempt=$("taxClockExempt").checked?clockYear:0;
- var income=Math.max(0,annual.gross-adminExempt-homeroomExempt-volExempt-clockExempt);
- var dep=Math.max(0,parseInt($("taxDep").value,10)||0);
- var married=$("taxStatus").value==="married";
- var exemption=((married?2:1)+dep)*101000;
- var standard=married?272000:136000;
- var net=Math.max(0,income-exemption-standard-227000);
- var rate=5,diff=0;
- if(net>5190000){rate=40;diff=949100}else if(net>2770000){rate=30;diff=430100}else if(net>1380000){rate=20;diff=153100}else if(net>610000){rate=12;diff=42700}
- var tax=Math.max(0,Math.round(net*rate/100-diff));
- return{married:married,gross:annual.gross,adminExempt:adminExempt,homeroomExempt:homeroomExempt,volExempt:volExempt,clockYear:clockYear,clockExempt:clockExempt,income:income,dep:dep,exemption:exemption,standard:standard,net:net,rate:rate,diff:diff,tax:tax};
+ var volName=r.identity==="formalNew"?"退撫自願增提":"勞退自提";
+ var income=Math.max(0,annual.gross-adminExempt-homeroomExempt-volExempt);
+ return{isCare:r.isCare,gross:annual.gross,adminExempt:adminExempt,homeroomExempt:homeroomExempt,volExempt:volExempt,volName:volName,income:income};
+}
+function taxSentenceHTML(tax){
+ var parts=[];
+ if(tax.adminExempt>0)parts.push(termBtn(tax.isCare?"職務加給":"主管職務加給")+" <b>"+fmt(tax.adminExempt)+"</b> 元");
+ if(tax.homeroomExempt>0)parts.push(termBtn("導師職務加給")+" <b>"+fmt(tax.homeroomExempt)+"</b> 元");
+ if(tax.volExempt>0)parts.push(esc(tax.volName)+" <b>"+fmt(tax.volExempt)+"</b> 元");
+ if(parts.length)return "全年領 <b>"+fmt(tax.gross)+"</b> 元，扣除 "+parts.join("、")+"（免稅），預估申報所得 <b>"+fmt(tax.income)+"</b> 元。";
+ return "全年領 <b>"+fmt(tax.gross)+"</b> 元，目前沒有自動扣除的免稅項目，預估申報所得 <b>"+fmt(tax.gross)+"</b> 元。";
 }
 var EDU_AMT={none:0,elem:500,junior:500,pubHigh:3800,privHigh:13500,pubVoc:3200,privVoc:18900,fivePub1:7700,fivePriv1:20800,fivePub2:10000,fivePriv2:28000,pubUni:13600,privUni:35800};
 function allowanceCalc(r){
@@ -1810,8 +1793,8 @@ function leaveCalc(r){
  var years=Math.max(0,num("leaveYears"));
  var entitled=years>=14?30:years>=9?28:years>=6?21:years>=3?14:years>=1?7:3;
  var planRaw=$("leavePlanDays").value.trim();
- var plan=planRaw===""?entitled:Math.min(30,Math.max(0,num("leavePlanDays")));
- var overtimeCap=Math.max(0,entitled-10-plan>0?entitled-10-Math.max(0,plan-10):0);
+ var plan=planRaw===""?entitled:Math.min(entitled,Math.max(0,num("leavePlanDays")));
+ var overtimeCap=Math.max(0,entitled-10-Math.max(0,plan-10));
  var overtimeDays=Math.min(overtimeCap,Math.max(0,num("leaveOvertimeDays")));
  var card=Math.min(plan,10)*1600;
  var extra=Math.max(0,plan-10)*600;
@@ -1848,6 +1831,9 @@ $("maternityDutyRow").classList.toggle("hidden",!(r.identity==="formalOld"||r.id
 $("maternityAmt").textContent=r.maternity?("・"+r.matDays+" 日"):("勾選試算金額");
 $("maternityHint").textContent=!r.maternity?"":r.isCare?(r.matRate===1?"教保員到職滿 6 個月：固定薪照給，鐘點費按產假天數停發；勞健保扣款不變。":"教保員到職未滿 6 個月：產假期間固定薪減半，鐘點費按產假天數停發；勞健保扣款不變，契約有更優約定請以契約為準。"):(r.identity==="agent"?"代理教師產假期間固定薪照給，鐘點費按產假天數停發；勞健保扣款不變。":r.matDutyStop?"正式教師娩假不得扣薪：本薪、學術研究、特教、地域照給；導師／主管職務加給與行政工作獎金已勾選按產假天數停發，鐘點費按天數停發；退撫、公保、健保扣款不變。":"正式教師娩假不得扣薪：本薪、學術研究、導師／特教／主管職務加給照給，鐘點費按產假天數停發；退撫、公保、健保扣款不變。若免兼或由代理人領職務加給，請勾上方停發開關。");
 $("childOpts").classList.toggle("hidden",!r.childLeave);
+var unpaidDisabled=$("maternity").checked||$("childLeave").checked;
+$("unpaidPersonalDays").disabled=unpaidDisabled;
+$("unpaidHint").textContent=unpaidDisabled?"已勾選產假／育兒假，扣薪事假暫不併算":"正式教師每學年事假＋家庭照顧假＋身心調適假超過 7 日之部分才按日扣薪；代理／教保員依勞基法事假不給薪。填大於 0 時當月固定薪與鐘點費按天數折算，法定扣款與全年常態估算不變。";
 $("childAmt").textContent=r.childLeave?("・"+r.childDays+" 日"):("勾選試算金額");
 $("childHint").textContent=!r.childLeave?"":(r.identity==="formalOld"||r.identity==="formalNew")?"正式教師育兒假按日扣除薪給、鐘點費按天數停發；津貼以公保現行前6個月本薪8成預估，116新制俸給總額8成待公保法三讀通過後更新。扣款照扣，整月留停的保費繳納方式請向人事室確認。":"育兒假／留停期間固定薪按天數扣除、鐘點費停發；津貼以就保平均月投保薪資8成預估（上限45,800元，50,600元草案待核定）。扣款照扣，整月留停的保費繳納方式請向人事室確認。";
 $("identityHint").textContent=r.identity==="formalOld"?"公保 7.22%・退撫基金，扣退撫、公保、健保":r.identity==="formalNew"?"公保 16.33%・個人專戶制退撫儲金，可自願增提":r.isCare?"扣勞保、勞退自提、健保，不扣公保退撫；無考核獎金，甲等晉一級":"扣勞保、勞退自提、健保；地域加給不計年資，無考核獎金";
@@ -1869,7 +1855,7 @@ $("careHint").textContent=r.isCare?((r.careEdu==="assistant"?"助理教保員":C
 $("careAdminHint").textContent=(r.isCare&&r.admin)?("目前職務加給 "+fmt(r.admin0)+" 元"+(r.before?"（加2000前）":"")+(r.careAdminRole==="leader"?"（組長依第 "+r.careLevel+" 級自動帶）":"")):"";
 $("appraisal").disabled=!formal;
 $("appraisalNa").classList.toggle("hidden",formal||r.isCare);
-$("identityTop").textContent=(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"")+(r.maternity?("・產假中 "+r.matDays+" 日"):"")+(r.childLeave?("・育兒假／留停 "+r.childDays+" 日"):"")+(r.unpaidDays?("・扣薪事假 "+r.unpaidDays+" 日"):"");
+$("identityTop").textContent=(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"")+leaveStatusText(r);
 var islandOn=parseInt($("island").value,10)>0;
 $("remote").disabled=islandOn;$("mountain").disabled=islandOn;
 
@@ -1904,7 +1890,7 @@ $("bonusBody").innerHTML=
 '<tr><td>'+termBtn("年終工作獎金")+' <span class="formula">基準 '+fmt(yearEndBase)+" × 1.5 個月 × "+months+"/12</span></td><td class=\"amt\">"+fmt(yearEnd)+"</td></tr>"+
 '<tr><td>'+termBtn("考核獎金")+' <span class="formula">'+(r.isCare?"教保員無考核獎金，甲等晉一級":formal?("基準 "+fmt(appraisalBase)):"代理教師不適用")+'</span></td><td class="amt">'+fmt(appraisal)+"</td></tr>";
 var nhi2Base=bonusTotal-r.healthGrade*4;
-var nhi2=nhi2Base>0?Math.min(10000000,Math.round(nhi2Base*0.0211)):0;
+var nhi2=nhi2Base>0?Math.round(Math.min(nhi2Base,10000000)*0.0211):0;
 window.__nhi2={amt:nhi2,base:nhi2Base};
 $("bonusBody").innerHTML+='<tr><td>預估'+termBtn("二代健保補充保費")+'（2.11%） <span class="formula">'+(nhi2>0?("（獎金合計 "+fmt(bonusTotal)+" − 投保金額 "+fmt(r.healthGrade)+"×4）×2.11%"):"未達 4 倍投保額門檻")+'；僅提醒，不從全年估算淨額重複扣除，實際以學校發放獎金當月累計核扣為準</span></td><td class="amt">'+fmt(nhi2)+"</td></tr>";
 $("bonusTotalLabel").textContent=r.isCare?"年終合計":"年終＋考核合計";
@@ -1921,7 +1907,7 @@ r.dedItems.forEach(function(it){html+=itemRow(it,true)});
 html+='<tr class="total"><td>'+termBtn("扣款")+'合計</td><td class="amt neg">−'+fmt(r.ded)+"</td></tr>";
 html+='<tr class="net"><td>'+termBtn("實領")+'</td><td class="amt">'+fmt(r.net)+"</td></tr>";
 $("detailBody").innerHTML=html;
-$("printTitle").textContent="教師薪資試算明細（"+(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"")+"）僅供試算，實際以人事室核定為準。";
+$("printTitle").textContent="教師薪資試算明細（"+(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"")+leaveStatusText(r)+"）僅供試算，實際以人事室核定為準。";
 var sheet=sheetHTML(r,bonus0,annual0);
 $("printSheet").innerHTML=sheet;
 
@@ -1967,27 +1953,12 @@ $("sumCustom").textContent=custParts.join("・");
 $("sumBonus").textContent=bonusTotal?((r.isCare?"年終 ":"年終＋考核 ")+fmt(bonusTotal)):"";
 $("sumRaise").textContent=raisePct?("加薪 "+pctText+"%・每月 "+signed(r116.net-r.net)):"";
 var tax=taxCalc(r,bonus0,annual0);
-$("sumTax").textContent="預估稅額 "+fmt(tax.tax);
-$("taxIncome").textContent=fmt(tax.income);
-$("taxNet").textContent=fmt(tax.net);
-$("taxAmt").textContent=fmt(tax.tax);
-$("taxAmtLabel").textContent="預估應納稅額（適用稅率 "+tax.rate+"%）";
+$("sumTax").textContent="申報所得 "+fmt(tax.income);
+$("taxSentence").innerHTML=taxSentenceHTML(tax);
 function taxRow(label,formula,amt,neg,total){return "<tr"+(total?' class="total"':"")+"><td>"+label+(formula?' <span class="formula">'+formula+"</span>":"")+'</td><td class="amt'+(neg?" neg":"")+'">'+(neg?"−":"")+fmt(amt)+"</td></tr>"}
-$("taxDetail").innerHTML=
-taxRow("全年薪資總額（未扣免稅）","固定薪×12＋全年鐘點＋年終＋考核",tax.gross)+
-(tax.adminExempt?taxRow(termBtn("主管職務加給")+"（免稅）","×12＋年終／考核對應部分",tax.adminExempt,true):"")+
-(tax.homeroomExempt?taxRow(termBtn("導師職務加給")+"（免稅）","×12＋考核對應部分",tax.homeroomExempt,true):"")+
-(tax.volExempt?taxRow((r.identity==="formalNew"?"退撫自願增提":"勞退自提")+"（免稅）","×12",tax.volExempt,true):"")+
-(tax.clockExempt?taxRow("鐘點費（免稅加班費）","全年鐘點",tax.clockExempt,true):"")+
-taxRow("預估全年"+termBtn("課稅所得"),"扣繳憑單薪資所得預估",tax.income,false,true)+
-taxRow(termBtn("免稅額"),"("+(tax.married?"2":"1")+"＋扶養 "+tax.dep+" 人) × 101,000",tax.exemption,true)+
-taxRow(termBtn("標準扣除額"),$("taxStatus").value==="married"?"已婚合併":"單身",tax.standard,true)+
-taxRow(termBtn("薪資所得特別扣除額"),"",227000,true)+
-taxRow("預估"+termBtn("綜合所得淨額"),"",tax.net,false,true)+
-taxRow("預估應納稅額","淨額 × "+tax.rate+"%"+(tax.diff?" − "+fmt(tax.diff):""),tax.tax,false,true);
 window.__tax=tax;
 var allow=allowanceCalc(r);window.__allow=allow;
-$("sumAllowance").textContent=allow.total?("合計 "+fmt(allow.total)):"";
+$("sumAllowance").textContent=(formal&&allow.total)?("合計 "+fmt(allow.total)):"";
 $("allowanceIdentityHint").classList.toggle("hidden",formal);
 $("allowMarriageAmt").textContent="2 個月本薪 "+fmt(r.baseOrig*2);
 $("allowBirthAmt").textContent="2 個月本薪 "+fmt(r.baseOrig*2);
@@ -1997,8 +1968,12 @@ $("allowanceDetail").innerHTML=
 (allow.funeral?taxRow("喪葬補助",$("allowFuneral").value==="child"?"子女 3 個月本薪":"父母或配偶 5 個月本薪",allow.funeral):"")+
 (allow.edu?taxRow("子女教育補助",esc(selText("eduStage"))+" × "+Math.max(0,parseInt($("eduCount").value,10)||0)+" 人",allow.edu):"")+
 taxRow("津貼合計","",allow.total,false,true);
+$("allowanceAddBtn").textContent=allow.total>0?("＋ 把這筆 "+fmt(allow.total)+" 元算進本月薪水"):"＋ 算進本月薪水";
+$("allowanceAddBtn").disabled=!formal||allow.total<=0;
 var leave=leaveCalc(r);window.__leave=leave;
-$("sumLeave").textContent=leave.total?("合計 "+fmt(leave.total)):"";
+var leaveModified=$("leaveYears").value!=="1"||$("leavePlanDays").value.trim()!==""||num("leaveOvertimeDays")>0;
+$("sumLeave").textContent=(leave.total&&(r.admin>0||leaveModified))?("合計 "+fmt(leave.total)):"";
+$("leaveAdminHint").classList.toggle("hidden",r.admin>0);
 $("leaveEntitledHint").textContent="核給休假 "+leave.entitled+" 日";
 $("leaveOvertimeHint").textContent="上限為超過 10 日之未休天數，目前最多 "+leave.overtimeCap+" 日";
 $("leaveDetail").innerHTML=
@@ -2006,6 +1981,8 @@ taxRow(termBtn("國旅卡")+"補助","min(預計休假 "+leave.plan+" 日, 10) �
 taxRow("超過 10 日休假補助費","max(0, "+leave.plan+" − 10) × 600",leave.extra)+
 taxRow("預估"+termBtn("不休假加班費"),"(本薪＋學術研究＋主管加給)/30 × "+leave.overtimeDays+" 日",leave.overtime)+
 taxRow("休假補助與加班費合計","",leave.total,false,true);
+$("leaveAddBtn").textContent=leave.total>0?("＋ 把這筆 "+fmt(leave.total)+" 元算進本月薪水"):"＋ 算進本月薪水";
+$("leaveAddBtn").disabled=leave.total<=0;
 $("sumBasic").textContent=(r.isCare?careSubtitle(r):((r.identity==="agent"?"代理教師":"正式教師")+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"");
 $("sumDeduct").textContent="本月扣款 "+fmt(r.ded);
 $("sumDetail").textContent="本月實領 "+fmt(r.net);
@@ -2027,8 +2004,8 @@ div.querySelectorAll("input").forEach(function(i){i.addEventListener("input",ren
 $(listId).appendChild(div);
 }
 $("addCustomAdd").addEventListener("click",function(){addCustomRow("customAddList")});
-$("allowanceAddBtn").addEventListener("click",function(){if(window.__allow&&window.__allow.total>0){addCustomRow("customAddList","公教生活津貼",window.__allow.total);render();toast("已加入 04 自訂應發：公教生活津貼 "+fmt(window.__allow.total))}});
-$("leaveAddBtn").addEventListener("click",function(){if(window.__leave&&window.__leave.total>0){addCustomRow("customAddList","休假補助與不休假加班費",window.__leave.total);render();toast("已加入 04 自訂應發：休假補助 "+fmt(window.__leave.total))}});
+$("allowanceAddBtn").addEventListener("click",function(){if(window.__allow&&window.__allow.total>0){addCustomRow("customAddList","公教生活津貼",window.__allow.total);render();toast("已把 "+fmt(window.__allow.total)+" 元算進本月薪水（要修改或刪除可到 04 自訂項目）")}});
+$("leaveAddBtn").addEventListener("click",function(){if(window.__leave&&window.__leave.total>0){addCustomRow("customAddList","休假補助與不休假加班費",window.__leave.total);render();toast("已把 "+fmt(window.__leave.total)+" 元算進本月薪水（要修改或刪除可到 04 自訂項目）")}});
 $("addCustomDed").addEventListener("click",function(){addCustomRow("customDedList")});
 
 /* scenarios：一鍵範例膠囊併在本月/年度列右側，點開才在下方展開範例群 */
@@ -2049,7 +2026,7 @@ $("subHours").value="0";$("subMonths").value="10";$("tutorMonths").value="10";$(
 $("customAddList").innerHTML="";$("customDedList").innerHTML="";
 $("voluntary").value="0";$("laborVoluntary").value="0";
 $("dependents").value="0";$("healthOverride").value="";
-$("yearEndMonths").value="12";$("appraisal").value="1";$("raisePct").value="4";$("careRaiseExtra").value="2500";$("taxStatus").value="single";$("taxDep").value="0";$("taxClockExempt").checked=true;$("unpaidPersonalDays").value="0";$("allowMarriage").checked=false;$("allowBirth").checked=false;$("allowFuneral").value="none";$("eduStage").value="none";$("eduCount").value="1";$("leaveYears").value="1";$("leavePlanDays").value="";$("leaveOvertimeDays").value="0";
+$("yearEndMonths").value="12";$("appraisal").value="1";$("raisePct").value="4";$("careRaiseExtra").value="2500";$("allowMarriage").checked=false;$("allowBirth").checked=false;$("allowFuneral").value="none";$("eduStage").value="none";$("eduCount").value="1";$("leaveYears").value="1";$("leavePlanDays").value="";$("leaveOvertimeDays").value="0";
 }
 var SCENARIOS={
 bachelor:function(){$("identity").value="formalNew";$("salaryPoint").value="190";$("teacherEdu").value="bachelor"},
@@ -2090,7 +2067,7 @@ VERSION="after";syncVersionButtons();
 $("identity").value="formalOld";$("stage").value="junior";$("salaryPoint").value="245";$("teacherEdu").value="master";
 $("careEdu").value="bachelor";updateCareLevelOptions();$("careLevel").value="1";$("careAdminRole").value="none";
 $("cert").checked=true;$("careCert").checked=false;$("homeroom").checked=false;$("special").value="0";$("maternity").checked=false;$("maternityDays").value="30";$("maternitySix").checked=true;$("childLeave").checked=false;$("childDays").value="30";$("childAllowanceOn").checked=true;$("maternityDutyStop").checked=false;
-$("adminRole").value="none";$("adminBonus").value="0";
+$("adminRole").value="none";$("adminBonus").value="0";$("unpaidPersonalDays").value="0";
 }},
 region:{name:"地域加給",fn:function(){
 $("remote").value="0";$("mountain").value="0";$("island").value="0";
@@ -2116,9 +2093,6 @@ $("yearEndMonths").value="12";$("appraisal").value="1";
 }},
 raise:{name:"加薪試算對照",fn:function(){
 $("raisePct").value="4";$("careRaiseExtra").value="2500";
-}},
-tax:{name:"全年所得與報稅預估",fn:function(){
-$("taxStatus").value="single";$("taxDep").value="0";$("taxClockExempt").checked=true;
 }},
 allowance:{name:"公教生活津貼速算",fn:function(){
 $("allowMarriage").checked=false;$("allowBirth").checked=false;$("allowFuneral").value="none";$("eduStage").value="none";$("eduCount").value="1";
@@ -2180,7 +2154,7 @@ if(!silent){toast("已下載圖檔：教師薪資明細.png");setDownloadHint("�
 function buildSheetCanvas(onCanvas){
 if(!window.__last)render();
 var s=window.__last,r=s.r,bonus=s.bonus,annual=s.annual;
-var subtitle=(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"");
+var subtitle=(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"")+leaveStatusText(r);
 function draw(){
 var W=720,SCALE=3,X=72,RIGHT=648,CW=RIGHT-X;
 var canvas=document.createElement("canvas");
@@ -2491,7 +2465,7 @@ else if(formal)t+=vaRow(termBtn("考核獎金"),esc(selText("appraisal")));
 else t+=vaRow(termBtn("考核獎金"),"代理教師不適用");
 t+=vaAmt(termBtn("年終工作獎金"),"基準 "+fmt(bonus.yearEndBase)+" × 1.5 個月 × "+bonus.months+"/12",bonus.yearEnd,false);
 t+=vaAmt(termBtn("考核獎金"),r.isCare?"教保員無考核獎金，甲等晉一級":formal?("基準 "+fmt(bonus.appraisalBase)):"代理教師不適用",bonus.appraisal,false);
-var nhi2Base=bonus.total-r.healthGrade*4;var nhi2=nhi2Base>0?Math.min(10000000,Math.round(nhi2Base*0.0211)):0;
+var nhi2Base=bonus.total-r.healthGrade*4;var nhi2=nhi2Base>0?Math.round(Math.min(nhi2Base,10000000)*0.0211):0;
 t+=vaAmt("預估"+termBtn("二代健保補充保費")+"（2.11%）",nhi2>0?("（獎金合計 "+fmt(bonus.total)+" − 投保金額 "+fmt(r.healthGrade)+"×4）×2.11%"):"未達 4 倍投保額門檻",nhi2,false);
 t+="</tbody></table>"+
 '<div class="big3">'+
@@ -2535,40 +2509,25 @@ crow(termBtn("應發")+"合計（全年）",annual.gross,annual116.gross)+
 crow(termBtn("扣款")+"合計（全年）",annual.ded,annual116.ded)+
 crow(termBtn("實領")+"（全年）",annual.net,annual116.net,true)+
 "</tbody></table>";
-if(r.isCare&&r.careEdu!=="assistant"&&!r.careCert)t+='<p class="hint">一般教保員 116 年額外調增 '+fmt(careRaiseExtraAmt())+' 元已計入預估月薪並重算勞健保與年終；以「加2000後」版本、預設 2,500 元計，大學畢業初任 116/1 後預估為 48,800 元。</p>';
+if(r.isCare&&r.careEdu!=="assistant"&&!r.careCert)t+='<p class="hint">一般教保員 116 年額外調增 '+fmt(careRaiseExtraAmt())+' 元已計入預估月薪並重算勞健保與年終；以「加2000後」版本、預設 2,500 元計，大學畢業初任 116/1 後預估為 48,800 元。校準差額係以預設 4%＋額外 2,500 元方案（學士初任 48,800 元）為基準，調整百分比時僅供參考。</p>';
 if(r.isCare&&r.careCert)t+='<p class="hint">具合格教師證：116/1/1 起參考教師薪資表明定新基準表（含通案 4%），大學畢業初任為 50,830 元，待正式各級距新表發布後更新；目前先以百分比試算。</p>';
 h+=vaSec("08","加薪試算對照（加薪 "+pctText+"%）","h-butter",t);
 var tax=taxCalc(r,bonus,annual);
-t='<div class="big3" style="margin:0 0 12px">'+
-'<div class="box b-mint"><div class="t">預估全年'+termBtn("課稅所得")+'</div><div class="v">'+fmt(tax.income)+"</div></div>"+
-'<div class="box b-butter"><div class="t">預估'+termBtn("綜合所得淨額")+'</div><div class="v">'+fmt(tax.net)+"</div></div>"+
-'<div class="box b-peach"><div class="t">預估應納稅額（適用稅率 '+tax.rate+'%）</div><div class="v">'+fmt(tax.tax)+"</div></div></div>"+
-'<table><tbody>'+
-vaRow("申報身分",esc(selText("taxStatus")))+
-vaRow("扶養親屬人數",tax.dep+" 人")+
-vaAmt("全年薪資總額（未扣免稅）","固定薪×12＋全年鐘點＋年終＋考核",tax.gross,false)+
-(tax.adminExempt?vaAmt(termBtn("主管職務加給")+"（免稅）","",tax.adminExempt,true):"")+
-(tax.homeroomExempt?vaAmt(termBtn("導師職務加給")+"（免稅）","",tax.homeroomExempt,true):"")+
-(tax.volExempt?vaAmt((r.identity==="formalNew"?"退撫自願增提":"勞退自提")+"（免稅）","",tax.volExempt,true):"")+
-(tax.clockExempt?vaAmt("鐘點費（免稅加班費）","",tax.clockExempt,true):"")+
-vaAmt(termBtn("免稅額"),"("+(tax.married?"2":"1")+"＋扶養 "+tax.dep+" 人) × 101,000",tax.exemption,true)+
-vaAmt(termBtn("標準扣除額"),"",tax.standard,true)+
-vaAmt(termBtn("薪資所得特別扣除額"),"",227000,true)+
-"</tbody></table>"+
-'<p class="hint">僅以個人薪資所得與 115 年度標準扣除額估算，未含股利、利息、列舉扣除、配偶所得或幼兒學前／長照等特別扣除額，實際以國稅局核定為準。</p>';
-h+=vaSec("09","全年所得與報稅預估","h-mint",t);
+t='<div class="law-pay" style="font-size:1.08rem;line-height:1.7"><p style="margin:0">'+taxSentenceHTML(tax)+"</p></div>"+
+'<p class="hint">僅提醒免稅加給可減報所得；行政工作獎金仍應課稅。鐘點費未預設扣除（僅下班時間且每月 70 小時內免稅），實際申報金額與契約教保員職務加給免稅認定，請以扣繳憑單為準。</p>';
+h+=vaSec("09","預估申報所得","h-mint",t);
 var allow=allowanceCalc(r);
-if(allow.total>0){
+if(formal&&allow.total>0){
 t="<table><tbody>"+
 (allow.marriage?vaAmt("結婚補助","2 個月本薪",allow.marriage,false):"")+
 (allow.birth?vaAmt("生育補助","2 個月本薪",allow.birth,false):"")+
-(allow.funeral?vaAmt("喪葬補助","",allow.funeral,false):"")+
-(allow.edu?vaAmt("子女教育補助",esc(selText("eduStage")),allow.edu,false):"")+
+(allow.funeral?vaAmt("喪葬補助",$("allowFuneral").value==="child"?"子女 3 個月本薪":"父母或配偶 5 個月本薪",allow.funeral,false):"")+
+(allow.edu?vaAmt("子女教育補助",esc(selText("eduStage"))+" × "+Math.max(0,parseInt($("eduCount").value,10)||0)+" 人",allow.edu,false):"")+
 '<tr class="total"><td>津貼合計</td><td class="amt">'+fmt(allow.total)+"</td></tr></tbody></table>";
 h+=vaSec("10","公教生活津貼速算","h-pink",t);
 }
 var leave=leaveCalc(r);
-if(leave.total>0||leave.overtimeDays>0){
+if((r.admin>0||$("leaveYears").value!=="1"||$("leavePlanDays").value.trim()!==""||num("leaveOvertimeDays")>0)&&leave.total>0){
 t="<table><tbody>"+
 vaRow("服務年資／核給休假",leave.years+" 年／"+leave.entitled+" 日")+
 vaRow("預計休假日數",leave.plan+" 日")+
@@ -2658,8 +2617,8 @@ var suppressSave=false;
 var SAVE_FIELDS=["identity","stage","salaryPoint","teacherEdu","special","adminRole","adminBonus","careEdu","careLevel","careAdminRole",
 "remote","mountain","island","regionYears","regionCustom",
 "subHours","subMonths","subRate","tutorHours","tutorRate","tutorMonths","clubHours","clubRate","clubMonths","afterHours","afterRate","afterMonths",
-"voluntary","laborVoluntary","dependents","healthOverride","yearEndMonths","appraisal","raisePct","careRaiseExtra","maternityDays","childDays","taxStatus","taxDep","unpaidPersonalDays","allowFuneral","eduStage","eduCount","leaveYears","leavePlanDays","leaveOvertimeDays"];
-var SAVE_CHECKS=["taxClockExempt","allowMarriage","allowBirth","cert","homeroom","careCert","maternity","maternitySix","childLeave","childAllowanceOn","maternityDutyStop"];
+"voluntary","laborVoluntary","dependents","healthOverride","yearEndMonths","appraisal","raisePct","careRaiseExtra","maternityDays","childDays","unpaidPersonalDays","allowFuneral","eduStage","eduCount","leaveYears","leavePlanDays","leaveOvertimeDays"];
+var SAVE_CHECKS=["allowMarriage","allowBirth","cert","homeroom","careCert","maternity","maternitySix","childLeave","childAllowanceOn","maternityDutyStop"];
 var PROFILES=[];
 var ACTIVE_PROFILE_ID=null;
 function collectCustomRows(listId){
@@ -2921,14 +2880,14 @@ document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false
 });
 })();
 </script>
-<div class="xm-version">standalone44</div>
+<div class="xm-version">standalone47</div>
 <script>
 if('serviceWorker' in navigator){
   var hadController = !!navigator.serviceWorker.controller;
   var reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', function(){
     if(!hadController || reloaded) return;
-    try{ if(sessionStorage.getItem('sw-reloaded-44')) return; sessionStorage.setItem('sw-reloaded-44','1'); }catch(e){}
+    try{ if(sessionStorage.getItem('sw-reloaded-47')) return; sessionStorage.setItem('sw-reloaded-47','1'); }catch(e){}
     reloaded = true; location.reload();
   });
   navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(function(reg){
@@ -2939,7 +2898,7 @@ if('serviceWorker' in navigator){
   }).catch(function(){});
 }
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v16</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v19</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 <div id="json-backup-pill" style="position:fixed;left:10px;bottom:10px;z-index:7999;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,'Noto Sans TC',sans-serif"><button type="button" id="jb-exp" style="padding:3px 8px;border-radius:999px;border:1px solid #1b5e3c;background:#1b5e3c;color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📤 匯出JSON</button><label style="padding:3px 8px;border-radius:999px;border:1px solid rgba(110,95,75,.3);background:rgba(255,253,248,.92);color:#4a3f35;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📥 匯入JSON<input type="file" id="jb-imp" accept=".json,application/json" style="display:none"></label></div>
 <style>@media print{#json-backup-pill,#app-ver-pill{display:none!important}}</style>
