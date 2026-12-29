@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone35">
+<meta name="version" content="standalone36">
 <link rel="manifest" href="manifest.webmanifest?v=new3">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v3.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icons/apple-touch-icon-v3.png">
@@ -433,7 +433,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 }
 </style>
 <style>
-/* ===== 左側原／新條款選項（standalone35）===== */
+/* ===== 左側原／新條款選項（standalone36）===== */
 .law-menu-btn{display:none}
 .law-side{background:#fffdf7;border:2px solid #e3cfa8;border-radius:16px;padding:10px 8px;box-shadow:0 4px 16px rgba(120,90,40,.12)}
 .law-side h2{font-size:.92rem;margin:2px 6px 8px;color:#7a4a12;white-space:nowrap}
@@ -465,6 +465,10 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 .law-src{font-size:.82rem;color:var(--muted);margin:8px 0 2px}
 .law-src a{color:#43719e}
 .law-topic[hidden]{display:none}
+.mat-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:8px}
+.mat-row input[type=number]{width:76px}
+.mat-row label{display:inline-flex;align-items:center;gap:7px;font-weight:700}
+
 @media(min-width:900px){
 .wrap{max-width:1320px;display:grid;grid-template-columns:176px minmax(0,1fr);gap:14px;align-items:start}
 .law-side{position:sticky;top:10px}
@@ -612,7 +616,7 @@ function xianSha256(input){
 </div>
 <div class="law-pay"><h3>薪資怎麼算</h3>
 <p>正式教師<button type="button" class="term" data-t="產前假">產前假</button>、<button type="button" class="term" data-t="娩假">娩假</button>期間<b>不得扣薪</b>；兼任導師／行政的<button type="button" class="term" data-t="職務加給">職務加給</button>是否照發，依實際兼任與免兼規定，請人事室確認。</p>
-<p>代理教師、<button type="button" class="term" data-t="教保員">教保員</button>依<button type="button" class="term" data-t="性別平等工作法">性別平等工作法</button>與契約：產假工資依<button type="button" class="term" data-t="勞動基準法">勞動基準法</button>，到職滿 6 個月照給、未滿 6 個月減半（契約有更優約定從其約定）。</p></div>
+<p>代理教師產假期間固定薪照給；<button type="button" class="term" data-t="教保員">教保員</button>依<button type="button" class="term" data-t="勞動基準法">勞動基準法</button>，到職滿 6 個月照給、未滿 6 個月減半（契約有更優約定從其約定）。薪資試算 01 基本設定勾「產假中」即可試算金額。</p></div>
 <p class="law-src">依據：<button type="button" class="term" data-t="教師請假規則">教師請假規則</button>第 3 條（115/11/20 修正發布、116/1/1 施行）；<button type="button" class="term" data-t="性別平等工作法">性別平等工作法</button>第 15 條（115/11/13 <button type="button" class="term" data-t="三讀">三讀</button>、116/1/1 施行）。</p>
 </div>
 
@@ -812,6 +816,18 @@ function xianSha256(input){
 <option value="caregiver">教保員（公幼契約進用）</option>
 </select>
 <div class="hint" id="identityHint"></div>
+</div>
+<div class="field wide" id="maternityField"><span class="flabel"><button type="button" class="term" data-t="娩假">產假中</button></span>
+<div class="switch-row"><span>本月在產假中 <span class="amt" id="maternityAmt"></span></span>
+<span class="switch"><input type="checkbox" id="maternity" aria-label="本月在產假中"><span class="track"></span></span>
+</div>
+<div id="maternityOpts" class="hidden">
+<div class="mat-row">
+<label>本月產假天數 <input type="number" id="maternityDays" value="30" min="0" max="30" step="1" inputmode="numeric"> 日（30＝整月）</label>
+<label id="maternitySixWrap" class="hidden"><span class="switch"><input type="checkbox" id="maternitySix" checked aria-label="到職滿六個月"><span class="track"></span></span> 到職滿 6 個月</label>
+</div>
+<div class="hint" id="maternityHint"></div>
+</div>
 </div>
 <div class="field teacher-only"><span class="flabel">學校階段（<button type="button" class="term" data-t="幼教老師">幼教老師</button>選幼兒園）</span>
 <select id="stage">
@@ -1454,6 +1470,19 @@ var clubHours=Math.max(0,num("clubHours")),clubRate=Math.max(0,num("clubRate"));
 var clubPay=Math.round(clubHours*clubRate);
 var afterHours=Math.max(0,num("afterHours")),afterRate=Math.max(0,num("afterRate"));
 var afterPay=Math.round(afterHours*afterRate);
+var maternity=$("maternity").checked;
+var matDays=maternity?Math.min(30,Math.max(0,num("maternityDays"))):0;
+var matRate=(isCare&&!$("maternitySix").checked)?0.5:1;
+var matFixedF=maternity?((30-matDays)+matDays*matRate)/30:1;
+var matClockF=maternity?(30-matDays)/30:1;
+var baseOrig=base,academicOrig=academic,adminOrig=admin,homeroomOrig=homeroom,specialOrig=special,adminBonusOrig=adminBonus,regionOrig=region.total;
+var subPayOrig=subPay,tutorPayOrig=tutorPay,clubPayOrig=clubPay,afterPayOrig=afterPay;
+base=Math.round(base*matFixedF);academic=Math.round(academic*matFixedF);admin=Math.round(admin*matFixedF);
+homeroom=Math.round(homeroom*matFixedF);special=Math.round(special*matFixedF);adminBonus=Math.round(adminBonus*matFixedF);
+region={total:Math.round(region.total*matFixedF),custom:region.custom,note:region.note};
+subPay=Math.round(subPay*matClockF);tutorPay=Math.round(tutorPay*matClockF);
+clubPay=Math.round(clubPay*matClockF);afterPay=Math.round(afterPay*matClockF);
+var matNote=maternity?("產假中 "+matDays+" 日"):"";
 var addItems=[],dedItems=[];
 if(isCare){
 addItems.push({name:"月薪",sub:(careEdu==="assistant"?"助理教保員":CARE_EDU_NAME[careEdu])+"・第 "+careLevel+" 級"+(careEdu==="assistant"?"":before?"・加2000前（未含115/8 +2,000）":"・含115/8 +2,000")+(careCert?"・具教師證":""),amount:base});
@@ -1473,7 +1502,7 @@ if(clubPay)addItems.push({name:"社團課",sub:clubHours+" 節 × "+fmt(clubRate
 if(afterPay)addItems.push({name:"課後班",sub:afterHours+" 節 × "+fmt(afterRate),amount:afterPay});
 customItems("customAddList").forEach(function(c){addItems.push({name:c.name,sub:"自訂",amount:c.amount})});
 
-var fixed=base+academic+homeroom+special+admin+region.total;
+var fixed=baseOrig+academicOrig+homeroomOrig+specialOrig+adminOrig+regionOrig;
 var identity=$("identity").value;
 var healthGrade,healthPer,healthTotal,dep=Math.min(3,parseInt($("dependents").value,10)||0);
 var override=num("healthOverride");
@@ -1483,12 +1512,12 @@ healthPer=Math.round(healthGrade*0.0517*0.30);
 healthTotal=healthPer*(1+dep);
 
 if(identity==="formalOld"||identity==="formalNew"){
-var pension=Math.round(Math.round(base*2*0.15)*0.35);
+var pension=Math.round(Math.round(baseOrig*2*0.15)*0.35);
 dedItems.push({name:identity==="formalNew"?"退撫儲金":"退撫基金",sub:"本薪×2×15%×自付35%",amount:pension});
 var vol=identity==="formalNew"?Math.min(5.25,Math.max(0,num("voluntary"))):0;
-if(vol>0)dedItems.push({name:"退撫自願增提",sub:"本薪×2×"+vol+"%",amount:Math.round(base*2*vol/100)});
+if(vol>0)dedItems.push({name:"退撫自願增提",sub:"本薪×2×"+vol+"%",amount:Math.round(baseOrig*2*vol/100)});
 var rate=identity==="formalNew"?16.33:7.22;
-dedItems.push({name:"公保",sub:"本薪×"+rate+"%×自付35%",amount:Math.round(base*rate/100*0.35)});
+dedItems.push({name:"公保",sub:"本薪×"+rate+"%×自付35%",amount:Math.round(baseOrig*rate/100*0.35)});
 }else{
 var laborGrade=gradeOf(LABOR,fixed);
 var labor=Math.round(laborGrade*0.115*0.20)+Math.round(laborGrade*0.01*0.20);
@@ -1507,7 +1536,7 @@ var ded=dedItems.reduce(function(s,i){return s+i.amount},0);
 return{point:point,base:base,academic:academic,acadFull:acadFull,cert:cert,admin:admin,
 homeroom:homeroom,special:special,adminBonus:adminBonus,region:region,fixed:fixed,
 addItems:addItems,dedItems:dedItems,gross:gross,ded:ded,net:gross-ded,
-healthGrade:healthGrade,healthPer:healthPer,subPay:subPay,tutorPay:tutorPay,clubPay:clubPay,afterPay:afterPay,identity:identity,admin0:admin0,subHours:subHours,isCare:isCare,careEdu:careEdu,careLevel:careLevel,careAdminRole:careAdminRole,before:before,careCert:careCert,careExtra116:careExtra116};
+healthGrade:healthGrade,healthPer:healthPer,subPay:subPay,tutorPay:tutorPay,clubPay:clubPay,afterPay:afterPay,identity:identity,admin0:admin0,subHours:subHours,isCare:isCare,careEdu:careEdu,careLevel:careLevel,careAdminRole:careAdminRole,before:before,careCert:careCert,careExtra116:careExtra116,maternity:maternity,matDays:matDays,matRate:matRate,baseOrig:baseOrig,academicOrig:academicOrig,adminOrig:adminOrig,homeroomOrig:homeroomOrig,specialOrig:specialOrig,regionOrig:regionOrig,subPayOrig:subPayOrig,tutorPayOrig:tutorPayOrig,clubPayOrig:clubPayOrig,afterPayOrig:afterPayOrig,grossOrig:gross+(baseOrig-base)+(academicOrig-academic)+(adminOrig-admin)+(homeroomOrig-homeroom)+(specialOrig-special)+(adminBonusOrig-adminBonus)+(regionOrig-region.total)+(subPayOrig-subPay)+(tutorPayOrig-tutorPay)+(clubPayOrig-clubPay)+(afterPayOrig-afterPay)};
 }
 
 function termBtn(name){
@@ -1542,15 +1571,15 @@ return h;
 }
 function bonusCalc(r){
  var months=Math.min(12,Math.max(0,num("yearEndMonths")));
- var yearEndBase=r.isCare?(r.base+r.admin):(r.base+r.academic+r.admin);
+ var yearEndBase=r.isCare?(r.baseOrig+r.adminOrig):(r.baseOrig+r.academicOrig+r.adminOrig);
  var yearEnd=Math.round(yearEndBase*1.5*months/12);
- var appraisalBase=r.isCare?0:(r.base+r.academic+r.admin+r.homeroom+r.special+r.region.total);
+ var appraisalBase=r.isCare?0:(r.baseOrig+r.academicOrig+r.adminOrig+r.homeroomOrig+r.specialOrig+r.regionOrig);
  var appraisal=(r.identity==="formalOld"||r.identity==="formalNew")?Math.round(appraisalBase*(parseFloat($("appraisal").value)||0)):0;
  return{months:months,yearEndBase:yearEndBase,yearEnd:yearEnd,appraisalBase:appraisalBase,appraisal:appraisal,total:yearEnd+appraisal};
 }
 function annualCalc(r,bonus){
- var fixedMonthly=r.gross-r.subPay-r.tutorPay-r.clubPay-r.afterPay;
- var grossYear=fixedMonthly*12+r.subPay*(parseInt($("subMonths").value,10)||10)+r.tutorPay*(parseInt($("tutorMonths").value,10)||10)+r.clubPay*(parseInt($("clubMonths").value,10)||10)+r.afterPay*(parseInt($("afterMonths").value,10)||10)+bonus.total;
+ var fixedMonthly=r.grossOrig-r.subPayOrig-r.tutorPayOrig-r.clubPayOrig-r.afterPayOrig;
+ var grossYear=fixedMonthly*12+r.subPayOrig*(parseInt($("subMonths").value,10)||10)+r.tutorPayOrig*(parseInt($("tutorMonths").value,10)||10)+r.clubPayOrig*(parseInt($("clubMonths").value,10)||10)+r.afterPayOrig*(parseInt($("afterMonths").value,10)||10)+bonus.total;
  var dedYear=r.ded*12;
  return{gross:grossYear,ded:dedYear,net:grossYear-dedYear};
 }
@@ -1578,6 +1607,10 @@ $("stageHint").textContent=isKinder?"幼教老師（幼兒園正式／代理教�
 $("subRateLabel").textContent=isKinder?"每節單價（幼教老師／幼兒園自訂，依園所核發）":"每節單價（依階段自動帶，可改）";
 $("careRaiseExtraRow").classList.toggle("hidden",!(r.isCare&&r.careEdu!=="assistant"&&!r.careCert));
 $("careCertRaiseNote").classList.toggle("hidden",!(r.isCare&&r.careCert));
+$("maternityOpts").classList.toggle("hidden",!r.maternity);
+$("maternitySixWrap").classList.toggle("hidden",!r.isCare);
+$("maternityAmt").textContent=r.maternity?("・"+r.matDays+" 日"):("勾選後試算產假金額");
+$("maternityHint").textContent=!r.maternity?"":r.isCare?(r.matRate===1?"教保員到職滿 6 個月：固定薪照給，鐘點費按產假天數停發；勞健保扣款不變。":"教保員到職未滿 6 個月：產假期間固定薪減半，鐘點費按產假天數停發；勞健保扣款不變，契約有更優約定請以契約為準。"):(r.identity==="agent"?"代理教師產假期間固定薪照給，鐘點費按產假天數停發；勞健保扣款不變。":"正式教師娩假不得扣薪：本薪、學術研究、導師／特教／主管職務加給照給，鐘點費按產假天數停發；退撫、公保、健保扣款不變。");
 $("identityHint").textContent=r.identity==="formalOld"?"公保 7.22%・退撫基金，扣退撫、公保、健保":r.identity==="formalNew"?"公保 16.33%・個人專戶制退撫儲金，可自願增提":r.isCare?"扣勞保、勞退自提、健保，不扣公保退撫；無考核獎金，甲等晉一級":"扣勞保、勞退自提、健保；地域加給不計年資，無考核獎金";
 $("bothHint").classList.toggle("hidden",r.isCare||!($("homeroom").checked&&r.admin>0));
 $("tagline").textContent=r.before?"目前以「加2000前」對照舊薪資單：學術研究加給、主管／教保職務加給各少 2,000 元，公幼教保員月薪未含 115/8/1 定額 +2,000 元（未具證八折以減後金額計），健保級距與獎金跟著重算，退撫公保不變。":"115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；幼教老師（幼兒園正式／代理教師）沿用教師標準；公幼教保員 115/8/1 起每月定額調增 2,000 元）。";
@@ -1593,11 +1626,11 @@ setOpt("careAdminRole","leader","組長（依級別自動帶 "+(r.before?"4,320�
 setOpt("careAdminRole","director","主任　"+(r.before?"5,930":"7,930"));
 setOpt("careAdminRole","principal","園長　"+(r.before?"7,750":"9,750"));
 $("adminHint").textContent=r.admin?("目前主管職務加給 "+fmt(r.admin0)+" 元"+(r.before?"（加2000前）":"")+($("adminRole").value==="leader"?"（組長依 "+r.point+" 薪點自動帶）":"")):"";
-$("careHint").textContent=r.isCare?((r.careEdu==="assistant"?"助理教保員":CARE_EDU_NAME[r.careEdu])+"第 "+r.careLevel+" 級，月薪 "+fmt(r.base)+" 元"+(r.careEdu==="assistant"?"":r.before?"（114 級別表，未含 115/8 +2,000）":"（含 115/8/1 定額 +2,000）")):"";
+$("careHint").textContent=r.isCare?((r.careEdu==="assistant"?"助理教保員":CARE_EDU_NAME[r.careEdu])+"第 "+r.careLevel+" 級，月薪 "+fmt(r.baseOrig)+" 元"+(r.careEdu==="assistant"?"":r.before?"（114 級別表，未含 115/8 +2,000）":"（含 115/8/1 定額 +2,000）")):"";
 $("careAdminHint").textContent=(r.isCare&&r.admin)?("目前職務加給 "+fmt(r.admin0)+" 元"+(r.before?"（加2000前）":"")+(r.careAdminRole==="leader"?"（組長依第 "+r.careLevel+" 級自動帶）":"")):"";
 $("appraisal").disabled=!formal;
 $("appraisalNa").classList.toggle("hidden",formal||r.isCare);
-$("identityTop").textContent=(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"");
+$("identityTop").textContent=(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"")+(r.maternity?("・產假中 "+r.matDays+" 日"):"");
 var islandOn=parseInt($("island").value,10)>0;
 $("remote").disabled=islandOn;$("mountain").disabled=islandOn;
 
@@ -1722,7 +1755,7 @@ function resetAll(){
 VERSION="after";syncVersionButtons();
 $("identity").value="formalOld";$("stage").value="junior";$("salaryPoint").value="245";
 $("careEdu").value="bachelor";updateCareLevelOptions();$("careLevel").value="1";$("careAdminRole").value="none";
-$("cert").checked=true;$("careCert").checked=false;$("homeroom").checked=false;$("special").value="0";
+$("cert").checked=true;$("careCert").checked=false;$("homeroom").checked=false;$("special").value="0";$("maternity").checked=false;$("maternityDays").value="30";$("maternitySix").checked=true;
 $("adminRole").value="none";$("adminBonus").value="0";
 $("remote").value="0";$("mountain").value="0";$("island").value="0";
 $("regionYears").value="0";$("regionCustom").value="";
@@ -1770,7 +1803,7 @@ basic:{name:"基本設定",fn:function(){
 VERSION="after";syncVersionButtons();
 $("identity").value="formalOld";$("stage").value="junior";$("salaryPoint").value="245";
 $("careEdu").value="bachelor";updateCareLevelOptions();$("careLevel").value="1";$("careAdminRole").value="none";
-$("cert").checked=true;$("careCert").checked=false;$("homeroom").checked=false;$("special").value="0";
+$("cert").checked=true;$("careCert").checked=false;$("homeroom").checked=false;$("special").value="0";$("maternity").checked=false;$("maternityDays").value="30";$("maternitySix").checked=true;
 $("adminRole").value="none";$("adminBonus").value="0";
 }},
 region:{name:"地域加給",fn:function(){
@@ -2275,8 +2308,8 @@ var suppressSave=false;
 var SAVE_FIELDS=["identity","stage","salaryPoint","special","adminRole","adminBonus","careEdu","careLevel","careAdminRole",
 "remote","mountain","island","regionYears","regionCustom",
 "subHours","subMonths","subRate","tutorHours","tutorRate","tutorMonths","clubHours","clubRate","clubMonths","afterHours","afterRate","afterMonths",
-"voluntary","laborVoluntary","dependents","healthOverride","yearEndMonths","appraisal","raisePct","careRaiseExtra"];
-var SAVE_CHECKS=["cert","homeroom","careCert"];
+"voluntary","laborVoluntary","dependents","healthOverride","yearEndMonths","appraisal","raisePct","careRaiseExtra","maternityDays"];
+var SAVE_CHECKS=["cert","homeroom","careCert","maternity","maternitySix"];
 var PROFILES=[];
 var ACTIVE_PROFILE_ID=null;
 function collectCustomRows(listId){
@@ -2538,7 +2571,7 @@ document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false
 });
 })();
 </script>
-<div class="xm-version">standalone35</div>
+<div class="xm-version">standalone36</div>
 <script>
 if('serviceWorker' in navigator){
   var hadController = !!navigator.serviceWorker.controller;
@@ -2556,7 +2589,7 @@ if('serviceWorker' in navigator){
   }).catch(function(){});
 }
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v7</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v8</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 <div id="json-backup-pill" style="position:fixed;left:10px;bottom:10px;z-index:7999;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,'Noto Sans TC',sans-serif"><button type="button" id="jb-exp" style="padding:3px 8px;border-radius:999px;border:1px solid #1b5e3c;background:#1b5e3c;color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📤 匯出JSON</button><label style="padding:3px 8px;border-radius:999px;border:1px solid rgba(110,95,75,.3);background:rgba(255,253,248,.92);color:#4a3f35;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📥 匯入JSON<input type="file" id="jb-imp" accept=".json,application/json" style="display:none"></label></div>
 <style>@media print{#json-backup-pill,#app-ver-pill{display:none!important}}</style>
