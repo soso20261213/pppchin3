@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone34">
+<meta name="version" content="standalone35">
 <link rel="manifest" href="manifest.webmanifest?v=new3">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v3.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icons/apple-touch-icon-v3.png">
@@ -432,6 +432,55 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 .sec-clear.armed{font-size:.65rem}
 }
 </style>
+<style>
+/* ===== 左側原／新條款選項（standalone35）===== */
+.law-menu-btn{display:none}
+.law-side{background:#fffdf7;border:2px solid #e3cfa8;border-radius:16px;padding:10px 8px;box-shadow:0 4px 16px rgba(120,90,40,.12)}
+.law-side h2{font-size:.92rem;margin:2px 6px 8px;color:#7a4a12;white-space:nowrap}
+.law-group{font-size:.78rem;font-weight:900;color:#8a6a45;margin:10px 6px 4px;white-space:nowrap}
+.law-opt{display:block;width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1.5px solid #e8d9c3;background:#fff8ec;color:var(--ink);border-radius:10px;padding:7px 9px;margin:4px 0;font-size:.92rem;font-weight:700;cursor:pointer;min-height:38px}
+.law-opt:hover{background:#fdf0cd}
+.law-opt.on{background:#2e7d6b;border-color:#2e7d6b;color:#fff}
+.law-opt .tag{font-size:.72rem;font-weight:900;border-radius:999px;padding:1px 6px;margin-right:5px;background:#fbe4ec;color:#9c3d5e;vertical-align:1px}
+.law-opt.on .tag{background:#fff;color:#1f5c4e}
+.law-opt .tag.wait{background:#fdf0cd;color:#8a5a00}
+.law-backdrop{display:none}
+.maincol{min-width:0}
+.law-panel{background:#fffdf7;border:2px solid #e3cfa8;border-radius:18px;padding:16px 16px 12px;box-shadow:0 6px 20px rgba(120,90,40,.14);margin-bottom:14px}
+.law-panel h2{margin:0 0 6px;font-size:1.35rem;line-height:1.3}
+.law-status{display:inline-block;font-size:.82rem;font-weight:900;border-radius:999px;padding:3px 10px;background:#dff2ea;color:#1f5c4e;margin:0 0 10px}
+.law-status.wait{background:#fdf0cd;color:#8a5a00}
+.law-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.law-card{border:1.5px solid #e8d9c3;border-left:6px solid #b8a58c;border-radius:12px;padding:10px 12px;background:#fffaf0}
+.law-card.new{border-left-color:#2e7d6b;background:#f2faf6}
+.law-card h3{margin:0 0 6px;font-size:1rem;color:#6b4a1f}
+.law-card.new h3{color:#1f5c4e}
+.law-card ul{margin:0;padding-left:1.15em}
+.law-card li{margin:4px 0}
+.law-card b{color:#b03a2e}
+.law-card.new b{color:#1f7a4d}
+.law-pay{border:1.5px solid #e6c36a;background:#fff8e1;border-radius:12px;padding:10px 12px;margin:10px 0}
+.law-pay h3{margin:0 0 5px;font-size:1rem;color:#8d4e00}
+.law-pay p{margin:4px 0}
+.law-src{font-size:.82rem;color:var(--muted);margin:8px 0 2px}
+.law-src a{color:#43719e}
+.law-topic[hidden]{display:none}
+@media(min-width:900px){
+.wrap{max-width:1320px;display:grid;grid-template-columns:176px minmax(0,1fr);gap:14px;align-items:start}
+.law-side{position:sticky;top:10px}
+}
+@media(max-width:899px){
+.law-menu-btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:2px solid var(--mint);background:#fffdf7;color:#1f5c4e;border-radius:12px;padding:6px 14px;font-size:1rem;font-weight:900;min-height:44px;margin:0 8px 10px 0;cursor:pointer;vertical-align:top}
+.appnav{display:inline-flex;vertical-align:top}
+.law-side{position:fixed;left:0;top:0;bottom:0;width:176px;z-index:9000;border-radius:0 16px 16px 0;overflow-y:auto;transform:translateX(-105%);transition:transform .22s ease;padding-top:max(12px,env(safe-area-inset-top,0px))}
+.law-side.open{transform:none}
+.law-backdrop{display:block;position:fixed;inset:0;background:rgba(59,45,35,.45);z-index:8999;opacity:0;pointer-events:none;transition:opacity .22s}
+.law-backdrop.open{opacity:1;pointer-events:auto}
+.law-cols{grid-template-columns:1fr}
+.law-panel{padding:13px 12px 10px}
+}
+@media print{.law-side,.law-menu-btn,.law-backdrop,.law-panel{display:none!important}.wrap{display:block!important}}
+</style>
 <meta name="app-version" content="v3">
 </head>
 <body>
@@ -528,6 +577,169 @@ function xianSha256(input){
 </script>
 
 <div class="wrap">
+
+<aside class="law-side no-print" id="lawSide" aria-label="原來與更新條款選項">
+<h2>原／新條款</h2>
+<button type="button" class="law-opt on" data-law="home">薪資試算</button>
+<div class="law-group">116/1/1 更新</div>
+<button type="button" class="law-opt" data-law="birth"><span class="tag">新</span>產假・產前假</button>
+<button type="button" class="law-opt" data-law="partner"><span class="tag">新</span>陪產檢陪產假</button>
+<button type="button" class="law-opt" data-law="childcare"><span class="tag">新</span>育兒假60日</button>
+<button type="button" class="law-opt" data-law="leave"><span class="tag">新</span>育兒留職停薪</button>
+<button type="button" class="law-opt" data-law="allowance"><span class="tag">新</span>留停津貼6+3</button>
+<button type="button" class="law-opt" data-law="miscarriage"><span class="tag">新</span>流產假</button>
+<button type="button" class="law-opt" data-law="raise"><span class="tag">新</span>調薪・教保員</button>
+<div class="law-group">還沒三讀</div>
+<button type="button" class="law-opt" data-law="pending"><span class="tag wait">待</span>公保法待三讀</button>
+</aside>
+<div class="law-backdrop no-print" id="lawBackdrop"></div>
+<div class="maincol">
+<button type="button" class="law-menu-btn no-print" id="lawMenuBtn" aria-expanded="false" aria-controls="lawSide">☰ 條款</button>
+<section class="law-panel no-print" id="lawPanel" hidden aria-live="polite">
+
+<div class="law-topic" data-topic="birth" hidden>
+<h2>產假・<button type="button" class="term" data-t="產前假">產前假</button></h2>
+<span class="law-status">已修正發布・116/1/1 施行</span>
+<div class="law-cols">
+<div class="law-card"><h3>原來的（115 年底前）</h3><ul>
+<li><button type="button" class="term" data-t="產前假">產前假</button> <b>8 日</b>，得分次請，<b>不得保留到分娩後</b>。</li>
+<li>正式教師<button type="button" class="term" data-t="娩假">娩假</button>（產假）<b>42 日</b>，一次請畢，不得扣除寒暑假日數。</li>
+<li>勞工產假 <b>8 星期</b>。</li></ul></div>
+<div class="law-card new"><h3>更新的（116/1/1 起）</h3><ul>
+<li><button type="button" class="term" data-t="產前假">產前假</button>仍 <b>8 日</b>，沒請完的<b>可於分娩後併<button type="button" class="term" data-t="娩假">娩假</button>請</b>。</li>
+<li>正式教師<button type="button" class="term" data-t="娩假">娩假</button> <b>72 日</b>（多 30 日）；第 43～72 日有工作意願可申請提前<button type="button" class="term" data-t="銷假">銷假</button>，學校應同意。</li>
+<li>勞工產假 <b>14 星期</b>，第 9～14 星期可申請提前<button type="button" class="term" data-t="銷假">銷假</button>。</li></ul></div>
+</div>
+<div class="law-pay"><h3>薪資怎麼算</h3>
+<p>正式教師<button type="button" class="term" data-t="產前假">產前假</button>、<button type="button" class="term" data-t="娩假">娩假</button>期間<b>不得扣薪</b>；兼任導師／行政的<button type="button" class="term" data-t="職務加給">職務加給</button>是否照發，依實際兼任與免兼規定，請人事室確認。</p>
+<p>代理教師、<button type="button" class="term" data-t="教保員">教保員</button>依<button type="button" class="term" data-t="性別平等工作法">性別平等工作法</button>與契約：產假工資依<button type="button" class="term" data-t="勞動基準法">勞動基準法</button>，到職滿 6 個月照給、未滿 6 個月減半（契約有更優約定從其約定）。</p></div>
+<p class="law-src">依據：<button type="button" class="term" data-t="教師請假規則">教師請假規則</button>第 3 條（115/11/20 修正發布、116/1/1 施行）；<button type="button" class="term" data-t="性別平等工作法">性別平等工作法</button>第 15 條（115/11/13 <button type="button" class="term" data-t="三讀">三讀</button>、116/1/1 施行）。</p>
+</div>
+
+<div class="law-topic" data-topic="partner" hidden>
+<h2><button type="button" class="term" data-t="陪產檢及陪產假">陪產檢及陪產假</button></h2>
+<span class="law-status">已三讀／已修正發布・116/1/1 施行</span>
+<div class="law-cols">
+<div class="law-card"><h3>原來的</h3><ul>
+<li>陪伴配偶產檢、分娩：<b>7 日</b>，得分次請。</li>
+<li>陪產應於分娩日或流產當日及其前後合計 15 日內請。</li></ul></div>
+<div class="law-card new"><h3>更新的（116/1/1 起）</h3><ul>
+<li>增為 <b>14 日</b>，得分次請、可按時計。</li>
+<li>陪產檢於配偶懷孕期間請；陪產於<button type="button" class="term" data-t="性別平等工作法">性別平等工作法</button>施行細則所定期間內請。</li>
+<li>116/1/1 當天還在可請期間、7 日還沒請完的，總日數可增加到 14 日。</li></ul></div>
+</div>
+<div class="law-pay"><h3>薪資怎麼算</h3>
+<p>正式教師期間<b>不得扣薪</b>；勞工身分（代理、<button type="button" class="term" data-t="教保員">教保員</button>）<button type="button" class="term" data-t="陪產檢及陪產假">陪產檢及陪產假</button>期間<b>薪資照給</b>。</p></div>
+<p class="law-src">依據：<button type="button" class="term" data-t="教師請假規則">教師請假規則</button>第 3 條；<button type="button" class="term" data-t="性別平等工作法">性別平等工作法</button>第 15 條。</p>
+</div>
+
+<div class="law-topic" data-topic="childcare" hidden>
+<h2><button type="button" class="term" data-t="育兒假">育兒假</button> 60 日</h2>
+<span class="law-status">新增・116/1/1 施行</span>
+<div class="law-cols">
+<div class="law-card"><h3>原來的</h3><ul>
+<li>沒有「<button type="button" class="term" data-t="育兒假">育兒假</button>」這個假別。</li>
+<li>勞工子女滿 3 歲前，可按日請<button type="button" class="term" data-t="育嬰留職停薪">育嬰留職停薪</button>，合計 <b>30 日</b>。</li>
+<li>正式教師零星照顧需求多用事假／家庭照顧假（併入事假 7 日，超過按日扣薪）。</li></ul></div>
+<div class="law-card new"><h3>更新的（116/1/1 起）</h3><ul>
+<li>8 歲以下子女（含收養先行共同生活），每名子女 <b>60 日</b>，以日計。</li>
+<li>子女生病、停托、停課、預防接種、親職活動，或其他須親自照顧事由可請；學校／雇主不得拒絕、不得不利處分。</li>
+<li>日數<b>併入<button type="button" class="term" data-t="育兒留職停薪">育兒留職停薪</button>期間</b>計算，不是額外再加 60 日；滿 3 歲前先以 30 日為限，未請完可於滿 9 歲前請（勞工子法）。</li></ul></div>
+</div>
+<div class="law-pay"><h3>薪資怎麼算</h3>
+<p><b>按日扣除薪給</b>（雇主不給薪），但符合資格可依法請領<button type="button" class="term" data-t="育兒留職停薪津貼">育兒留職停薪津貼</button>，按日比例領；津貼月數領滿後再請<button type="button" class="term" data-t="育兒假">育兒假</button>，就沒有津貼。</p>
+<p>正式教師津貼走<button type="button" class="term" data-t="公教人員保險法">公教人員保險法</button>，該法 12/29 協商通過、<b>待院會<button type="button" class="term" data-t="三讀">三讀</button></b>（見左側「待」）；代理、<button type="button" class="term" data-t="教保員">教保員</button>走<button type="button" class="term" data-t="就業保險">就業保險</button>，已<button type="button" class="term" data-t="三讀">三讀</button>。</p></div>
+<p class="law-src">依據：<button type="button" class="term" data-t="教師請假規則">教師請假規則</button>第 3 條第 1 項第 6 款；<button type="button" class="term" data-t="性別平等工作法">性別平等工作法</button>第 16-1 條。</p>
+</div>
+
+<div class="law-topic" data-topic="leave" hidden>
+<h2><button type="button" class="term" data-t="育兒留職停薪">育兒留職停薪</button></h2>
+<span class="law-status">已修正發布／已三讀・116/1/1 施行</span>
+<div class="law-cols">
+<div class="law-card"><h3>原來的</h3><ul>
+<li>正式教師：養育<b>3 足歲以下</b>子女（或照顧 3 足歲以下孫子女）可申請，學校不得拒絕；最長至滿 3 足歲止。</li>
+<li>勞工：子女滿 <b>3 歲前</b>，每名子女最長 <b>2 年</b>。</li></ul></div>
+<div class="law-card new"><h3>更新的（116/1/1 起）</h3><ul>
+<li>正式教師：撫育<b>8 歲以下子女或孫子女</b>可申請，可請到<b>滿 9 歲止，但總長不逾 3 年</b>；同時撫育 2 人以上合併計算，以最幼者 3 年為限。</li>
+<li>勞工：撫育 8 歲以下子女，至滿 9 歲止，每名子女最長仍 <b>2 年</b>。</li>
+<li>「<button type="button" class="term" data-t="育嬰留職停薪">育嬰留職停薪</button>」改名「<button type="button" class="term" data-t="育兒留職停薪">育兒留職停薪</button>」；教育人員另新增照護重大傷病兄弟姊妹留停，最長 1 年。</li></ul></div>
+</div>
+<div class="law-pay"><h3>薪資怎麼算</h3>
+<p>留停期間學校／雇主<b>不支薪</b>，收入靠<button type="button" class="term" data-t="育兒留職停薪津貼">育兒留職停薪津貼</button>（下一項）。兼行政教師留停 3 個月以上未滿 6 個月得免兼行政、6 個月以上應免兼行政。</p></div>
+<p class="law-src">依據：<button type="button" class="term" data-t="教育人員留職停薪辦法">教育人員留職停薪辦法</button>第 4、5 條（115/11/20 修正發布、116/1/1 施行）；<button type="button" class="term" data-t="性別平等工作法">性別平等工作法</button>第 16 條。</p>
+</div>
+
+<div class="law-topic" data-topic="allowance" hidden>
+<h2><button type="button" class="term" data-t="育兒留職停薪津貼">育兒留職停薪津貼</button> 6+3</h2>
+<span class="law-status">就業保險已三讀・公保法待三讀</span>
+<div class="law-cols">
+<div class="law-card"><h3>原來的</h3><ul>
+<li>每人每名子女最長 <b>6 個月</b>，雙親合計 12 個月。</li>
+<li>正式教師（<button type="button" class="term" data-t="公保">公保</button>）：前 6 個月平均保險俸額（只看<button type="button" class="term" data-t="本薪">本薪</button>）× <b>80%</b>（法定 60%＋加發 20%）。例：190 薪點<button type="button" class="term" data-t="本薪">本薪</button> 25,050 元 → 每月約 <b>20,040 元</b>。</li>
+<li>代理、<button type="button" class="term" data-t="教保員">教保員</button>（<button type="button" class="term" data-t="就業保險">就業保險</button>）：平均月<button type="button" class="term" data-t="投保薪資">投保薪資</button> × 80%，上限 45,800 元 → 每月最高 <b>36,640 元</b>；<button type="button" class="term" data-t="就業保險">就業保險</button>年資須滿 1 年。</li></ul></div>
+<div class="law-card new"><h3>更新的（116/1/1 起）</h3><ul>
+<li><b>6+3</b>：雙親都領滿 6 個月後，各可再領 <b>3 個月</b>，每人最長 9 個月、合計 18 個月；一方有特殊事由無法共同撫育者，另一方領滿 6 個月可直接再領 3 個月。</li>
+<li><button type="button" class="term" data-t="就業保險">就業保險</button>：年資放寬為合計滿 <b>6 個月</b>；<button type="button" class="term" data-t="投保薪資">投保薪資</button>上限預告草案調高至 50,600 元（每月最高 40,480 元），正式分級表發布後為準。</li>
+<li>正式教師：<button type="button" class="term" data-t="公教人員保險法">公教人員保險法</button> 12/29 協商通過改以<button type="button" class="term" data-t="俸給總額">俸給總額</button> 80% 計算、對齊 6+3 與滿 9 歲前、追溯 116/1/1，<b>待院會<button type="button" class="term" data-t="三讀">三讀</button>公布</b>，三讀前先不要當已確定金額。</li></ul></div>
+</div>
+<div class="law-pay"><h3>提醒</h3>
+<p>正式教師要領津貼，留停期間須<b>選擇繼續加保</b><button type="button" class="term" data-t="公保">公保</button>，選退保就領不到；<button type="button" class="term" data-t="育兒假">育兒假</button>按日請領也併入津貼月數。</p></div>
+<p class="law-src">依據：<button type="button" class="term" data-t="就業保險法">就業保險法</button>第 19-2、19-3 條（115/11/13 <button type="button" class="term" data-t="三讀">三讀</button>、116/1/1 施行）；<button type="button" class="term" data-t="公教人員保險法">公教人員保險法</button>修正草案 115/12/29 朝野協商通過。</p>
+</div>
+
+<div class="law-topic" data-topic="miscarriage" hidden>
+<h2><button type="button" class="term" data-t="流產假">流產假</button></h2>
+<span class="law-status">教師維持・勞工延長・116/1/1 施行</span>
+<div class="law-cols">
+<div class="law-card"><h3>原來的</h3><ul>
+<li>正式教師：懷孕滿 20 週以上 <b>42 日</b>；12 週以上未滿 20 週 <b>21 日</b>；未滿 12 週 <b>14 日</b>。</li>
+<li>勞工：妊娠 3 個月以上 4 星期；2 個月以上未滿 3 個月 1 星期；未滿 2 個月 5 日。</li></ul></div>
+<div class="law-card new"><h3>更新的（116/1/1 起）</h3><ul>
+<li>正式教師天數<b>不變</b>（42／21／14 日），一次請畢、不得扣除寒暑假；先請的<button type="button" class="term" data-t="娩假">娩假</button>日數要扣除。</li>
+<li>勞工：3 個月以上維持 4 星期；2 個月以上未滿 3 個月增為 <b>2 星期</b>；未滿 2 個月增為 <b>10 日</b>。</li></ul></div>
+</div>
+<div class="law-pay"><h3>薪資怎麼算</h3>
+<p>正式教師期間<b>不得扣薪</b>；勞工身分依<button type="button" class="term" data-t="勞動基準法">勞動基準法</button>產假工資規定（滿 6 個月照給、未滿減半），新增天數薪資雇主可向政府申請補助。</p></div>
+<p class="law-src">依據：<button type="button" class="term" data-t="教師請假規則">教師請假規則</button>第 3 條；<button type="button" class="term" data-t="性別平等工作法">性別平等工作法</button>第 15 條。</p>
+</div>
+
+<div class="law-topic" data-topic="raise" hidden>
+<h2>調薪・<button type="button" class="term" data-t="教保員">教保員</button></h2>
+<span class="law-status">115 已實施・116 待預算通過</span>
+<div class="law-cols">
+<div class="law-card"><h3>原來的（已併入試算）</h3><ul>
+<li>115/7/1 起<button type="button" class="term" data-t="學術研究加給">學術研究加給</button>、<button type="button" class="term" data-t="主管職務加給">主管職務加給</button>各定額 <b>+2,000 元</b>（追加預算已<button type="button" class="term" data-t="三讀">三讀</button>，12 月起補發、追溯 7/1）。</li>
+<li>公幼<button type="button" class="term" data-t="教保員">教保員</button> 115/8/1 起每月 <b>+2,000 元</b>。</li>
+<li>主畫面「加2000前／後」就是對照這一筆。</li></ul></div>
+<div class="law-card new"><h3>更新的（116/1/1 預計）</h3><ul>
+<li>軍公教<button type="button" class="term" data-t="通案調薪">通案調薪</button> <b>+4%</b>：行政院已核定、經費納入 116 年度總預算案，<b>待立法院審議通過</b>才實施，所以主數字先不併入，08 區可試算。</li>
+<li>公幼<button type="button" class="term" data-t="教保員">教保員</button>：具教師證者另訂新基準表（學士初任 50,830 元）；其他<button type="button" class="term" data-t="教保員">教保員</button>通案 +4% 再加 2,500～3,500 元（學士初任 48,800 元），08 區已可試算。</li>
+<li>準公共幼兒園每月最低薪資提高 6,000 元；一般私幼每人每月政府支持金 2,000 元（教育部 116 新制）。</li></ul></div>
+</div>
+<div class="law-pay"><h3>薪資怎麼算</h3>
+<p>116 年 4% 正式實施後，會拿掉「加2000前」切換、把 4% 併入主數字；現在先用 08「加薪試算對照」看差額。</p></div>
+<p class="law-src">依據：行政院人事行政總處 115/12/24 待遇提升方案；教育部 115/12/18 學前教保方案、12/24 新制說明。</p>
+</div>
+
+<div class="law-topic" data-topic="pending" hidden>
+<h2>還沒<button type="button" class="term" data-t="三讀">三讀</button>的</h2>
+<span class="law-status wait">協商／初審通過・不要當已確定</span>
+<div class="law-cols">
+<div class="law-card"><h3><button type="button" class="term" data-t="公教人員保險法">公教人員保險法</button></h3><ul>
+<li>115/12/29 下午朝野<b>協商通過</b>：<button type="button" class="term" data-t="育兒留職停薪津貼">育兒留職停薪津貼</button>改以<button type="button" class="term" data-t="俸給總額">俸給總額</button> 80% 計算、6+3、適用至子女滿 9 歲前、追溯 116/1/1。</li>
+<li>育孫留停津貼未納入，改附帶決議：通過後 3 個月內研議。</li>
+<li><b>還差院會<button type="button" class="term" data-t="三讀">三讀</button>與總統公布</b>，公布後這頁再改成已確定。</li></ul></div>
+<div class="law-card"><h3>其他待通過</h3><ul>
+<li>116 年軍公教 +4%：待 116 年度總預算審議通過。</li>
+<li>教師待遇條例修正（專任輔導教師納入<button type="button" class="term" data-t="職務加給">職務加給</button>、回復聘任補發<button type="button" class="term" data-t="學術研究加給">學術研究加給</button>）：115/12/16 <b>初審通過</b>，待<button type="button" class="term" data-t="三讀">三讀</button>。</li>
+<li><button type="button" class="term" data-t="就業保險">就業保險</button><button type="button" class="term" data-t="投保薪資">投保薪資</button>上限 50,600 元：勞動部預告草案，待正式發布。</li></ul></div>
+</div>
+<div class="law-pay"><h3>怎麼看這頁</h3>
+<p>左側標「新」的，是已<button type="button" class="term" data-t="三讀">三讀</button>或已修正發布、116/1/1 施行的；標「待」的還沒完成立法，先知道方向就好，金額不要先算進薪水。</p></div>
+<p class="law-src">查核日期：115/12/29 晚間。法條以全國法規資料庫與主管機關公布為準。</p>
+</div>
+</section>
+<div id="salaryView">
 
 <nav class="appnav no-print" aria-label="切換 App"><span aria-current="page">薪資</span><a href="timetable/">課表</a></nav>
 
@@ -986,6 +1198,8 @@ function xianSha256(input){
 <p>免登入、不送出資料；所有計算都在這台裝置的瀏覽器裡完成。存檔只存本機、不上傳，下次打開自動帶回目前這份；按「清除全部」只清目前這份存檔，其他存檔不動。</p>
 </div>
 </div>
+</div>
+</div>
 
 <div id="printSheet" aria-hidden="true"></div>
 
@@ -1104,7 +1318,26 @@ var TERMS={
 "契約進用":"依勞動基準法簽勞動契約進用，不是編制內教師，參加勞保與勞退。",
 "延長照顧":"幼兒園放學後延長照顧幼兒的時段，鐘點費依園所核發單價自訂填。",
 "課後留園":"幼兒園課後留園照顧，鐘點費依園所核發單價自訂填。",
-"幼教老師":"幼兒園正式／代理教師，薪資沿用教師標準（本薪看薪點）；跟契約進用、月薪看學歷級別的教保員是兩種身分。"
+"幼教老師":"幼兒園正式／代理教師，薪資沿用教師標準（本薪看薪點）；跟契約進用、月薪看學歷級別的教保員是兩種身分。",
+"產前假":"分娩前可請的假，8 日；116/1/1 起沒請完可於分娩後併娩假請。",
+"娩假":"正式教師分娩後的產假，116/1/1 起由 42 日增為 72 日，不得扣薪。",
+"銷假":"假期還沒請完就申請提前回來上班；娩假第 43～72 日可申請，學校應同意。",
+"陪產檢及陪產假":"陪伴配偶產檢與分娩的假，116/1/1 起由 7 日增為 14 日，薪資照給。",
+"育兒假":"116/1/1 新增，8 歲以下子女每名 60 日，按日扣薪，可依法請領育兒留職停薪津貼。",
+"育嬰留職停薪":"舊名稱，116/1/1 起改稱育兒留職停薪，適用年齡由滿 3 歲前放寬到滿 9 歲前。",
+"育兒留職停薪":"為撫育 8 歲以下子女暫時離開工作、保留職位的制度，期間不支薪，可領津貼。",
+"育兒留職停薪津貼":"留停或請育兒假期間領的補助，合計為計算基準的 80%（法定 60%＋政府加發 20%）。",
+"俸給總額":"本薪加各項經常性加給的總額；公保法協商版擬以此為育兒留停津貼計算基礎，待三讀。",
+"三讀":"法案在立法院院會完成第三次審議表決通過，之後送總統公布才生效。",
+"性別平等工作法":"保障工作性別平等與產假、陪產假、育兒假等假別的法律，115/11/13 三讀修正。",
+"勞動基準法":"規範勞工工資、工時、產假工資等基本勞動條件的法律，代理教師與教保員適用。",
+"教師請假規則":"教育部訂的正式教師請假規定，115/11/20 修正產假、陪產假並新增育兒假，116/1/1 施行。",
+"教育人員留職停薪辦法":"教育部訂的教育人員留職停薪規定，116/1/1 起撫育 8 歲以下子女可留停至滿 9 歲、總長不逾 3 年。",
+"公教人員保險法":"正式教師與公務員的保險法律，育兒留停津貼由此給付；修正案 115/12/29 協商通過、待三讀。",
+"就業保險":"代理教師與教保員參加的保險，育兒留停津貼由此給付，116/1/1 起 6+3 個月。",
+"就業保險法":"規範就業保險與育兒留職停薪津貼的法律，115/11/13 三讀修正、116/1/1 施行。",
+"投保薪資":"雇主申報的保險級距金額，不是實領薪水；育兒留停津貼以留停前 6 個月平均投保薪資計算。",
+"流產假":"懷孕流產時可請的假，正式教師依懷孕週數給 42／21／14 日，不得扣薪。"
 };
 
 /* salary point options */
@@ -2305,7 +2538,7 @@ document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false
 });
 })();
 </script>
-<div class="xm-version">standalone34</div>
+<div class="xm-version">standalone35</div>
 <script>
 if('serviceWorker' in navigator){
   var hadController = !!navigator.serviceWorker.controller;
@@ -2323,10 +2556,37 @@ if('serviceWorker' in navigator){
   }).catch(function(){});
 }
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v6</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v7</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 <div id="json-backup-pill" style="position:fixed;left:10px;bottom:10px;z-index:7999;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,'Noto Sans TC',sans-serif"><button type="button" id="jb-exp" style="padding:3px 8px;border-radius:999px;border:1px solid #1b5e3c;background:#1b5e3c;color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📤 匯出JSON</button><label style="padding:3px 8px;border-radius:999px;border:1px solid rgba(110,95,75,.3);background:rgba(255,253,248,.92);color:#4a3f35;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📥 匯入JSON<input type="file" id="jb-imp" accept=".json,application/json" style="display:none"></label></div>
 <style>@media print{#json-backup-pill,#app-ver-pill{display:none!important}}</style>
 <script>(function(){var APP="pppchin3",NAME="教師薪資試算";var skip=function(k){return /gate|xian-apps-gate|xian-apps-share/i.test(k);};var eb=document.getElementById("jb-exp"),ib=document.getElementById("jb-imp");if(eb)eb.addEventListener("click",function(){try{var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&!skip(k))d[k]=localStorage.getItem(k);}var t=new Date(),ymd=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");var blob=new Blob([JSON.stringify({app:APP,exportedAt:ymd,storage:d},null,2)],{type:"application/json;charset=utf-8"});var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=NAME+"備份-"+ymd+".json";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u);},1000);}catch(ex){alert("匯出失敗，請稍後再試。");}});if(ib)ib.addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(String(r.result||""));if(!j||typeof j!=="object"||!j.storage||typeof j.storage!=="object"){alert("這不是有效的 "+NAME+" JSON 備份檔。");return;}var cnt=0;Object.keys(j.storage).forEach(function(k){if(!skip(k)&&j.storage[k]!=null){localStorage.setItem(k,String(j.storage[k]));cnt++;}});alert("已匯入 "+cnt+" 項備份資料，頁面將自動重新整理！");location.reload();}catch(ex){alert("讀取 JSON 檔失敗，請確認檔案格式。");}e.target.value="";};r.readAsText(f,"utf-8");});})();</script>
+
+<script>
+(function(){
+var side=document.getElementById("lawSide"),bd=document.getElementById("lawBackdrop"),
+btn=document.getElementById("lawMenuBtn"),panel=document.getElementById("lawPanel"),
+salary=document.getElementById("salaryView");
+var nav=document.querySelector(".appnav");if(nav)btn.after(nav);
+function closeDrawer(){side.classList.remove("open");bd.classList.remove("open");btn.setAttribute("aria-expanded","false");}
+btn.addEventListener("click",function(){
+ var open=side.classList.toggle("open");bd.classList.toggle("open",open);
+ btn.setAttribute("aria-expanded",open?"true":"false");
+});
+bd.addEventListener("click",closeDrawer);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer();});
+side.addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest(".law-opt"):null;if(!b)return;
+ var key=b.getAttribute("data-law");
+ side.querySelectorAll(".law-opt").forEach(function(o){o.classList.toggle("on",o===b);});
+ if(key==="home"){panel.hidden=true;salary.hidden=false;}
+ else{
+  panel.hidden=false;salary.hidden=true;
+  panel.querySelectorAll(".law-topic").forEach(function(t){t.hidden=t.getAttribute("data-topic")!==key;});
+ }
+ closeDrawer();window.scrollTo(0,0);
+});
+})();
+</script>
 </body>
 </html>
