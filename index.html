@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone37">
+<meta name="version" content="standalone38">
 <link rel="manifest" href="manifest.webmanifest?v=new3">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v3.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icons/apple-touch-icon-v3.png">
@@ -433,7 +433,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 }
 </style>
 <style>
-/* ===== 左側原／新條款選項（standalone37）===== */
+/* ===== 左側原／新條款選項（standalone38）===== */
 .law-menu-btn{display:none}
 .law-side{background:#fffdf7;border:2px solid #e3cfa8;border-radius:16px;padding:10px 8px;box-shadow:0 4px 16px rgba(120,90,40,.12)}
 .law-side h2{font-size:.92rem;margin:2px 6px 8px;color:#7a4a12;white-space:nowrap}
@@ -683,7 +683,7 @@ function xianSha256(input){
 <li>代理、<button type="button" class="term" data-t="教保員">教保員</button>（<button type="button" class="term" data-t="就業保險">就業保險</button>）：平均月<button type="button" class="term" data-t="投保薪資">投保薪資</button> × 80%，上限 45,800 元 → 每月最高 <b>36,640 元</b>；<button type="button" class="term" data-t="就業保險">就業保險</button>年資須滿 1 年。</li></ul></div>
 <div class="law-card new"><h3>更新的（116/1/1 起）</h3><ul>
 <li><b>6+3</b>：雙親都領滿 6 個月後，各可再領 <b>3 個月</b>，每人最長 9 個月、合計 18 個月；一方有特殊事由無法共同撫育者，另一方領滿 6 個月可直接再領 3 個月。</li>
-<li><button type="button" class="term" data-t="就業保險">就業保險</button>：年資放寬為合計滿 <b>6 個月</b>；<button type="button" class="term" data-t="投保薪資">投保薪資</button>上限預告草案調高至 50,600 元（每月最高 40,480 元），正式分級表發布後為準。</li>
+<li><button type="button" class="term" data-t="就業保險">就業保險</button>：年資放寬為合計滿 <b>6 個月</b>；<button type="button" class="term" data-t="投保薪資">投保薪資</button>上限 50,600 元為預告草案待核定（每月最高 40,480 元），正式分級表發布後為準，發布前以現行 45,800 元試算。</li>
 <li>正式教師：<button type="button" class="term" data-t="公教人員保險法">公教人員保險法</button> 12/29 協商通過改以<button type="button" class="term" data-t="俸給總額">俸給總額</button> 80% 計算、對齊 6+3 與滿 9 歲前、追溯 116/1/1，<b>待院會<button type="button" class="term" data-t="三讀">三讀</button>公布</b>，三讀前先不要當已確定金額。</li></ul></div>
 </div>
 <div class="law-pay"><h3>提醒</h3>
@@ -736,7 +736,7 @@ function xianSha256(input){
 <div class="law-card"><h3>其他待通過</h3><ul>
 <li>116 年軍公教 +4%：待 116 年度總預算審議通過。</li>
 <li>教師待遇條例修正（專任輔導教師納入<button type="button" class="term" data-t="職務加給">職務加給</button>、回復聘任補發<button type="button" class="term" data-t="學術研究加給">學術研究加給</button>）：115/12/16 <b>初審通過</b>，待<button type="button" class="term" data-t="三讀">三讀</button>。</li>
-<li><button type="button" class="term" data-t="就業保險">就業保險</button><button type="button" class="term" data-t="投保薪資">投保薪資</button>上限 50,600 元：勞動部預告草案，待正式發布。</li></ul></div>
+<li><button type="button" class="term" data-t="就業保險">就業保險</button><button type="button" class="term" data-t="投保薪資">投保薪資</button>上限 50,600 元：勞動部預告草案待核定，正式發布前以現行 45,800 元試算。</li></ul></div>
 </div>
 <div class="law-pay"><h3>怎麼看這頁</h3>
 <p>左側標「新」的，是已<button type="button" class="term" data-t="三讀">三讀</button>或已修正發布、116/1/1 施行的；標「待」的還沒完成立法，先知道方向就好，金額不要先算進薪水。</p></div>
@@ -762,7 +762,7 @@ function xianSha256(input){
 </div>
 
 <h1>教師薪資試算</h1>
-<p class="tagline" id="tagline">115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；幼教老師（幼兒園正式／代理教師）沿用教師標準，與契約進用教保員不同；公幼教保員 115/8/1 起每月 +2,000 元，具合格教師證開關在身分選教保員時出現）。</p>
+<p class="tagline" id="tagline">116/1/1 新制：產前假 8 日（未請完可併娩假）、正式教師娩假 72 日（第 43～72 日可申請提前銷假）、勞工產假 14 星期、陪產檢及陪產假 14 日、育兒假 60 日（8 歲以下、按日扣薪、併入育兒留停月數）、育兒留停至滿 9 歲止（總長不逾 3 年）。薪資已含 115/7/1 學術研究與主管加給各 +2,000 元、公幼教保員 115/8/1 +2,000 元；公保法俸給總額 80% 待三讀、116 年調薪 +4% 待總預算通過，不寫死進主數字（左側條款看原／新對照，08 可試算）。</p>
 
 <div class="profile-bar no-print">
 <span class="cap">存檔：</span>
@@ -803,10 +803,10 @@ function xianSha256(input){
 <div class="grid">
 <div class="field wide"><span class="flabel">對照版本</span>
 <div class="mode-toggle version-toggle" role="tablist" aria-label="加2000後或加2000前">
-<button type="button" id="verAfter" class="on" aria-pressed="true">115/7加2000後（現在）</button>
+<button type="button" id="verAfter" class="on" aria-pressed="true">現行基準（已含加2000）</button>
 <button type="button" id="verBefore" aria-pressed="false">加2000前（對舊薪資單）</button>
 </div>
-<div class="hint">對115/7以前或還沒補發的薪資單用；116年4%正式實施後會拿掉切換、4%併入主數字。公幼教保員自 115/8/1 起每月定額調增 2,000 元（加2000後版本已含、加2000前不含）</div>
+<div class="hint">「加2000前」只是對舊薪資單的次要對照；現行基準已併入 115/7/1 與教保員 115/8/1 各 +2,000 元。116 年 4% 待總預算通過，正式實施後會拿掉切換、4% 併入主數字。</div>
 </div>
 <div class="field"><span class="flabel">身分</span>
 <select id="identity">
@@ -826,6 +826,7 @@ function xianSha256(input){
 <label>本月產假天數 <input type="number" id="maternityDays" value="30" min="0" max="30" step="1" inputmode="numeric"> 日（30＝整月）</label>
 <label id="maternitySixWrap" class="hidden">到職滿 6 個月 <span class="switch"><input type="checkbox" id="maternitySix" checked aria-label="到職滿六個月"><span class="track"></span></span></label>
 </div>
+<div class="mat-row" id="maternityDutyRow"><label>導師／主管職務加給按產假天數停發（免兼或由代理人領） <span class="switch"><input type="checkbox" id="maternityDutyStop" aria-label="導師主管職務加給按產假天數停發"><span class="track"></span></span></label></div>
 <div class="hint" id="maternityHint"></div>
 </div>
 </div>
@@ -1086,7 +1087,7 @@ function xianSha256(input){
 </div>
 <div class="field"><span class="flabel"><button type="button" class="term" data-t="投保金額">健保投保金額</button>手動覆寫</span>
 <input type="number" id="healthOverride" inputmode="numeric" min="0" value="" placeholder="留空自動對照，例：60800">
-<div class="hint">填薪資單上的投保金額就以它為準</div>
+<div class="hint">填薪資單上的投保金額就以它為準；已手動覆寫時，加薪對照同基準計算</div>
 </div>
 </div>
 </div>
@@ -1154,7 +1155,7 @@ function xianSha256(input){
 <details class="note"><summary aria-label="說明" title="說明">ⓘ</summary><div class="note-body">
 <p>預設 4% 是 116 年<button type="button" class="term" data-t="通案調薪">通案調薪</button>預估，預計 116/1/1 生效，待 116 年度中央政府總預算通過後實施，尚未確定。可以自己改百分比試算（可填小數，如 3、3.5、5、10）。</p>
 <p>教保員調升：月薪與職務加給，扣款同步重算。依教育部 115/12/18 公布方案，一般教保員 116 年除通案調薪外再加額外調增 2,500～3,500 元（下方欄位可調，預設 2,500 元），一併計入預估月薪並重算勞健保與年終；以「加2000後」版本計，學士畢業初任 116/1 後預估為 48,800 元，試算以此公布初任金額為錨點校準各級距。具合格教師證者 116/1/1 起另訂新基準表，目前先以百分比試算。</p>
-<p>教師調升：本薪、學術研究加給、主管職務加給。導師、特教、行政工作獎金、鐘點費（含輔導課、社團課、課後班）、地域加給基本數額不調；地域年資加成隨本薪重算。扣款（退撫、公保、健保級距、自提）同步重算，健保以調薪後固定薪重新對照級距（手動覆寫不套用）。</p>
+<p>教師調升：本薪、學術研究加給、主管職務加給。導師、特教、行政工作獎金、鐘點費（含輔導課、社團課、課後班）、地域加給基本數額不調；地域年資加成隨本薪重算。扣款（退撫、公保、健保級距、自提）同步重算，健保以調薪後固定薪重新對照級距（已手動覆寫投保金額時，加薪對照同基準計算）。</p>
 <p>預估金額以現行金額乘上加薪百分比後四捨五入到元；實際實施時薪額表會重編，金額可能差幾十元，以新待遇表為準。</p>
 </div></details>
 <div class="raise-row no-print">
@@ -1188,7 +1189,7 @@ function xianSha256(input){
 <section class="no-print" id="sourceSec">
 <div class="sec-head h-lav"><span class="no">§</span><span class="sec-title">計算基準</span></div>
 <div class="basis-body">
-<p class="basis-summary">本試算依 114–115 年現行公教與教保員待遇標準計算（已含 115/7/1 學術研究與主管加給定額調增 2,000 元、公幼教保員 115/8/1 起每月定額調增 2,000 元、115/2/1 特教加給 2,800 元及 115/1/1 勞健保分級表）。116 年調薪與學前教保新表不併入主數字（08 可試算）；未計入所得稅、二代健保補充保費、不休假加班費（可自訂加入）及健保減免補助，實際金額以人事室核定為準。</p>
+<p class="basis-summary">本試算以 116/1/1 施行新制為主：產前假 8 日未請完可併娩假、正式教師娩假 72 日（第 43～72 日可申請提前銷假）、勞工產假 14 星期、陪產檢及陪產假 14 日、育兒假 60 日（8 歲以下、按日扣薪、併入育兒留停月數）、育兒留停至滿 9 歲止（總長不逾 3 年）、就保育兒留停津貼 6+3（年資放寬合計滿 6 個月；投保薪資上限 50,600 元為草案待核定，正式發布前以現行 45,800 元試算）。薪資基準已併入 115/7/1 學術研究與主管加給各 +2,000 元、公幼教保員 115/8/1 +2,000 元。公教人員保險法俸給總額 80% 待三讀／待公布、116 年軍公教通案調薪 +4% 待總預算通過，均不寫死進主數字（08 可試算）；未計入所得稅、二代健保補充保費，實際金額以人事室核定為準。</p>
 <details class="basis-details" id="basisDetails">
 <summary>查看完整計算基準與規則 <span class="chev" aria-hidden="true">▾</span></summary>
 <div class="basis-full">
@@ -1489,9 +1490,18 @@ var matFixedF=maternity?((30-matDays)+matDays*matRate)/30:1;
 var matClockF=maternity?(30-matDays)/30:1;
 var baseOrig=base,academicOrig=academic,adminOrig=admin,homeroomOrig=homeroom,specialOrig=special,adminBonusOrig=adminBonus,regionOrig=region.total;
 var subPayOrig=subPay,tutorPayOrig=tutorPay,clubPayOrig=clubPay,afterPayOrig=afterPay;
+var isFormalMat=identity0==="formalOld"||identity0==="formalNew";
+var matDutyStop=maternity&&isFormalMat&&$("maternityDutyStop").checked;
+var matDutyF=matDutyStop?(30-matDays)/30:1;
+if(isFormalMat){
+/* 正式教師娩假不得扣薪：本薪、學術研究、特教、地域一律不折算；
+   導師／主管職務加給與行政工作獎金預設照發，勾選停發才按天數折算 */
+admin=Math.round(admin*matDutyF);homeroom=Math.round(homeroom*matDutyF);adminBonus=Math.round(adminBonus*matDutyF);
+}else{
 base=Math.round(base*matFixedF);academic=Math.round(academic*matFixedF);admin=Math.round(admin*matFixedF);
 homeroom=Math.round(homeroom*matFixedF);special=Math.round(special*matFixedF);adminBonus=Math.round(adminBonus*matFixedF);
 region={total:Math.round(region.total*matFixedF),custom:region.custom,note:region.note};
+}
 subPay=Math.round(subPay*matClockF);tutorPay=Math.round(tutorPay*matClockF);
 clubPay=Math.round(clubPay*matClockF);afterPay=Math.round(afterPay*matClockF);
 var matNote=maternity?("產假中 "+matDays+" 日"):"";
@@ -1541,7 +1551,7 @@ var fixed=baseOrig+academicOrig+homeroomOrig+specialOrig+adminOrig+regionOrig;
 var identity=$("identity").value;
 var healthGrade,healthPer,healthTotal,dep=Math.min(3,parseInt($("dependents").value,10)||0);
 var override=num("healthOverride");
-if(override>0&&!isScenario){healthGrade=Math.round(override)}
+if(override>0){healthGrade=Math.round(override)}
 else{healthGrade=gradeOf(HEALTH,fixed)}
 healthPer=Math.round(healthGrade*0.0517*0.30);
 healthTotal=healthPer*(1+dep);
@@ -1571,7 +1581,7 @@ var ded=dedItems.reduce(function(s,i){return s+i.amount},0);
 return{point:point,base:base,academic:academic,acadFull:acadFull,cert:cert,admin:admin,
 homeroom:homeroom,special:special,adminBonus:adminBonus,region:region,fixed:fixed,
 addItems:addItems,dedItems:dedItems,gross:gross,ded:ded,net:gross-ded,
-healthGrade:healthGrade,healthPer:healthPer,subPay:subPay,tutorPay:tutorPay,clubPay:clubPay,afterPay:afterPay,identity:identity,admin0:admin0,subHours:subHours,isCare:isCare,careEdu:careEdu,careLevel:careLevel,careAdminRole:careAdminRole,before:before,careCert:careCert,careExtra116:careExtra116,maternity:maternity,matDays:matDays,matRate:matRate,childLeave:childLeave,childDays:childDays,childAllowance:childAllowance,baseOrig:baseOrig,academicOrig:academicOrig,adminOrig:adminOrig,homeroomOrig:homeroomOrig,specialOrig:specialOrig,regionOrig:regionOrig,subPayOrig:subPayOrig,tutorPayOrig:tutorPayOrig,clubPayOrig:clubPayOrig,afterPayOrig:afterPayOrig,grossOrig:gross-childAllowance+(baseOrig-base)+(academicOrig-academic)+(adminOrig-admin)+(homeroomOrig-homeroom)+(specialOrig-special)+(adminBonusOrig-adminBonus)+(regionOrig-region.total)+(subPayOrig-subPay)+(tutorPayOrig-tutorPay)+(clubPayOrig-clubPay)+(afterPayOrig-afterPay)};
+healthGrade:healthGrade,healthPer:healthPer,subPay:subPay,tutorPay:tutorPay,clubPay:clubPay,afterPay:afterPay,identity:identity,admin0:admin0,subHours:subHours,isCare:isCare,careEdu:careEdu,careLevel:careLevel,careAdminRole:careAdminRole,before:before,careCert:careCert,careExtra116:careExtra116,maternity:maternity,matDays:matDays,matRate:matRate,childLeave:childLeave,childDays:childDays,matDutyStop:matDutyStop,childAllowance:childAllowance,baseOrig:baseOrig,academicOrig:academicOrig,adminOrig:adminOrig,homeroomOrig:homeroomOrig,specialOrig:specialOrig,adminBonusOrig:adminBonusOrig,regionOrig:regionOrig,subPayOrig:subPayOrig,tutorPayOrig:tutorPayOrig,clubPayOrig:clubPayOrig,afterPayOrig:afterPayOrig,grossOrig:gross-childAllowance+(baseOrig-base)+(academicOrig-academic)+(adminOrig-admin)+(homeroomOrig-homeroom)+(specialOrig-special)+(adminBonusOrig-adminBonus)+(regionOrig-region.total)+(subPayOrig-subPay)+(tutorPayOrig-tutorPay)+(clubPayOrig-clubPay)+(afterPayOrig-afterPay)};
 }
 
 function termBtn(name){
@@ -1613,7 +1623,7 @@ function bonusCalc(r){
  return{months:months,yearEndBase:yearEndBase,yearEnd:yearEnd,appraisalBase:appraisalBase,appraisal:appraisal,total:yearEnd+appraisal};
 }
 function annualCalc(r,bonus){
- var fixedMonthly=r.grossOrig-r.subPayOrig-r.tutorPayOrig-r.clubPayOrig-r.afterPayOrig;
+ var fixedMonthly=r.baseOrig+r.academicOrig+r.homeroomOrig+r.specialOrig+r.adminOrig+r.adminBonusOrig+r.regionOrig;
  var grossYear=fixedMonthly*12+r.subPayOrig*(parseInt($("subMonths").value,10)||10)+r.tutorPayOrig*(parseInt($("tutorMonths").value,10)||10)+r.clubPayOrig*(parseInt($("clubMonths").value,10)||10)+r.afterPayOrig*(parseInt($("afterMonths").value,10)||10)+bonus.total;
  var dedYear=r.ded*12;
  return{gross:grossYear,ded:dedYear,net:grossYear-dedYear};
@@ -1644,14 +1654,15 @@ $("careRaiseExtraRow").classList.toggle("hidden",!(r.isCare&&r.careEdu!=="assist
 $("careCertRaiseNote").classList.toggle("hidden",!(r.isCare&&r.careCert));
 $("maternityOpts").classList.toggle("hidden",!r.maternity);
 $("maternitySixWrap").classList.toggle("hidden",!r.isCare);
+$("maternityDutyRow").classList.toggle("hidden",!(r.identity==="formalOld"||r.identity==="formalNew"));
 $("maternityAmt").textContent=r.maternity?("・"+r.matDays+" 日"):("勾選試算金額");
-$("maternityHint").textContent=!r.maternity?"":r.isCare?(r.matRate===1?"教保員到職滿 6 個月：固定薪照給，鐘點費按產假天數停發；勞健保扣款不變。":"教保員到職未滿 6 個月：產假期間固定薪減半，鐘點費按產假天數停發；勞健保扣款不變，契約有更優約定請以契約為準。"):(r.identity==="agent"?"代理教師產假期間固定薪照給，鐘點費按產假天數停發；勞健保扣款不變。":"正式教師娩假不得扣薪：本薪、學術研究、導師／特教／主管職務加給照給，鐘點費按產假天數停發；退撫、公保、健保扣款不變。");
+$("maternityHint").textContent=!r.maternity?"":r.isCare?(r.matRate===1?"教保員到職滿 6 個月：固定薪照給，鐘點費按產假天數停發；勞健保扣款不變。":"教保員到職未滿 6 個月：產假期間固定薪減半，鐘點費按產假天數停發；勞健保扣款不變，契約有更優約定請以契約為準。"):(r.identity==="agent"?"代理教師產假期間固定薪照給，鐘點費按產假天數停發；勞健保扣款不變。":r.matDutyStop?"正式教師娩假不得扣薪：本薪、學術研究、特教、地域照給；導師／主管職務加給與行政工作獎金已勾選按產假天數停發，鐘點費按天數停發；退撫、公保、健保扣款不變。":"正式教師娩假不得扣薪：本薪、學術研究、導師／特教／主管職務加給照給，鐘點費按產假天數停發；退撫、公保、健保扣款不變。若免兼或由代理人領職務加給，請勾上方停發開關。");
 $("childOpts").classList.toggle("hidden",!r.childLeave);
 $("childAmt").textContent=r.childLeave?("・"+r.childDays+" 日"):("勾選試算金額");
-$("childHint").textContent=!r.childLeave?"":(r.identity==="formalOld"||r.identity==="formalNew")?"正式教師育兒假按日扣除薪給、鐘點費按天數停發；津貼以公保現行前6個月本薪8成預估，116新制俸給總額8成待公保法三讀通過後更新。扣款照扣，整月留停的保費繳納方式請向人事室確認。":"育兒假／留停期間固定薪按天數扣除、鐘點費停發；津貼以就保平均月投保薪資8成預估（上限45,800元，50,600元草案尚未正式發布）。扣款照扣，整月留停的保費繳納方式請向人事室確認。";
+$("childHint").textContent=!r.childLeave?"":(r.identity==="formalOld"||r.identity==="formalNew")?"正式教師育兒假按日扣除薪給、鐘點費按天數停發；津貼以公保現行前6個月本薪8成預估，116新制俸給總額8成待公保法三讀通過後更新。扣款照扣，整月留停的保費繳納方式請向人事室確認。":"育兒假／留停期間固定薪按天數扣除、鐘點費停發；津貼以就保平均月投保薪資8成預估（上限45,800元，50,600元草案待核定）。扣款照扣，整月留停的保費繳納方式請向人事室確認。";
 $("identityHint").textContent=r.identity==="formalOld"?"公保 7.22%・退撫基金，扣退撫、公保、健保":r.identity==="formalNew"?"公保 16.33%・個人專戶制退撫儲金，可自願增提":r.isCare?"扣勞保、勞退自提、健保，不扣公保退撫；無考核獎金，甲等晉一級":"扣勞保、勞退自提、健保；地域加給不計年資，無考核獎金";
 $("bothHint").classList.toggle("hidden",r.isCare||!($("homeroom").checked&&r.admin>0));
-$("tagline").textContent=r.before?"目前以「加2000前」對照舊薪資單：學術研究加給、主管／教保職務加給各少 2,000 元，公幼教保員月薪未含 115/8/1 定額 +2,000 元（未具證八折以減後金額計），健保級距與獎金跟著重算，退撫公保不變。":"115 年度現行標準（含 115/7/1 學術研究加給、主管職務加給各定額調增 2,000 元；幼教老師（幼兒園正式／代理教師）沿用教師標準；公幼教保員 115/8/1 起每月定額調增 2,000 元）。";
+$("tagline").textContent=r.before?"目前以「加2000前」對照舊薪資單：學術研究加給、主管／教保職務加給各少 2,000 元，公幼教保員月薪未含 115/8/1 定額 +2,000 元（未具證八折以減後金額計），健保級距與獎金跟著重算，退撫公保不變。":"116/1/1 新制：產前假 8 日（未請完可併娩假）、正式教師娩假 72 日（第 43～72 日可申請提前銷假）、勞工產假 14 星期、陪產檢及陪產假 14 日、育兒假 60 日（8 歲以下、按日扣薪、併入育兒留停月數）、育兒留停至滿 9 歲止（總長不逾 3 年）。薪資已含 115/7/1 學術研究與主管加給各 +2,000 元、公幼教保員 115/8/1 +2,000 元；公保法俸給總額 80% 待三讀、116 年調薪 +4% 待總預算通過，不寫死進主數字（左側條款看原／新對照，08 可試算）。";
 $("adminRoleSuffix").textContent=r.before?"，加2000前":"，已含 115/7 定額 +2,000";
 $("careAdminSuffix").textContent=r.before?"，加2000前":"，已含 115/7 定額 +2,000";
 function setOpt(selId,val,text){var s=$(selId);for(var i=0;i<s.options.length;i++){if(s.options[i].value===val){s.options[i].textContent=text;break}}}
@@ -1790,10 +1801,11 @@ var panel=$("scenariosPanel"),open=panel.classList.toggle("hidden")===false;
 this.setAttribute("aria-expanded",open?"true":"false");
 });
 function resetAll(){
+MODE="month";$("modeMonth").classList.add("on");$("modeYear").classList.remove("on");
 VERSION="after";syncVersionButtons();
 $("identity").value="formalOld";$("stage").value="junior";$("salaryPoint").value="245";
 $("careEdu").value="bachelor";updateCareLevelOptions();$("careLevel").value="1";$("careAdminRole").value="none";
-$("cert").checked=true;$("careCert").checked=false;$("homeroom").checked=false;$("special").value="0";$("maternity").checked=false;$("maternityDays").value="30";$("maternitySix").checked=true;$("childLeave").checked=false;$("childDays").value="30";$("childAllowanceOn").checked=true;
+$("cert").checked=true;$("careCert").checked=false;$("homeroom").checked=false;$("special").value="0";$("maternity").checked=false;$("maternityDays").value="30";$("maternitySix").checked=true;$("childLeave").checked=false;$("childDays").value="30";$("childAllowanceOn").checked=true;$("maternityDutyStop").checked=false;
 $("adminRole").value="none";$("adminBonus").value="0";
 $("remote").value="0";$("mountain").value="0";$("island").value="0";
 $("regionYears").value="0";$("regionCustom").value="";
@@ -1809,7 +1821,7 @@ master:function(){$("identity").value="formalNew";$("salaryPoint").value="245"},
 homeroom:function(){$("salaryPoint").value="245";$("homeroom").checked=true},
 director:function(){$("salaryPoint").value="350";$("adminRole").value="director1";$("adminBonus").value="1000"},
 agent:function(){$("identity").value="agent";$("salaryPoint").value="190";$("cert").checked=false;$("appraisal").value="0"},
-kinder:function(){$("identity").value="formalNew";$("stage").value="kinder";$("salaryPoint").value="190";$("homeroom").checked=true;$("subRate").value=""},
+kinder:function(){$("identity").value="formalNew";$("stage").value="kinder";$("salaryPoint").value="190";$("homeroom").checked=true;$("subRate").value="0"},
 caregiver:function(){$("identity").value="caregiver";$("careEdu").value="bachelor";updateCareLevelOptions();$("careLevel").value="1";$("careAdminRole").value="none";$("appraisal").value="0"}
 };
 document.querySelectorAll("[data-scenario]").forEach(function(btn){
@@ -1841,7 +1853,7 @@ basic:{name:"基本設定",fn:function(){
 VERSION="after";syncVersionButtons();
 $("identity").value="formalOld";$("stage").value="junior";$("salaryPoint").value="245";
 $("careEdu").value="bachelor";updateCareLevelOptions();$("careLevel").value="1";$("careAdminRole").value="none";
-$("cert").checked=true;$("careCert").checked=false;$("homeroom").checked=false;$("special").value="0";$("maternity").checked=false;$("maternityDays").value="30";$("maternitySix").checked=true;$("childLeave").checked=false;$("childDays").value="30";$("childAllowanceOn").checked=true;
+$("cert").checked=true;$("careCert").checked=false;$("homeroom").checked=false;$("special").value="0";$("maternity").checked=false;$("maternityDays").value="30";$("maternitySix").checked=true;$("childLeave").checked=false;$("childDays").value="30";$("childAllowanceOn").checked=true;$("maternityDutyStop").checked=false;
 $("adminRole").value="none";$("adminBonus").value="0";
 }},
 region:{name:"地域加給",fn:function(){
@@ -1961,7 +1973,7 @@ head("獎金與全年估算");
 item("年終工作獎金","基準 "+fmt(bonus.yearEndBase)+" × 1.5 個月 × "+bonus.months+"/12",bonus.yearEnd,false);
 item("考核獎金",r.isCare?"教保員無考核獎金，甲等晉一級":r.identity==="agent"?"代理教師不適用":("基準 "+fmt(bonus.appraisalBase)),bonus.appraisal,false);
 total(r.isCare?"年終合計":"年終＋考核合計",bonus.total,false);
-item("全年估算","固定薪×12＋全年鐘點＋獎金－扣款×12",annual.net,false);
+item("全年估算","固定薪×12＋鐘點＋獎金－扣款×12",annual.net,false);
 item("平均每月","",annual.net/12,false);
 rows.push({kind:"foot",name:"僅供試算，實際以人事室核定為準。",h:52});
 var H=28+40+34;
@@ -2116,11 +2128,18 @@ $("exportImageBtn").addEventListener("click",function(){saveImage(this,"preview"
 $("imageDownloadBtn").addEventListener("click",function(){
 if(imageHref)downloadHref(imageHref);
 });
+function releaseImagePreview(){
+if(imageObjectUrl){URL.revokeObjectURL(imageObjectUrl);imageObjectUrl=null}
+imageHref=null;imageBlob=null;
+var img=$("imagePreviewImg");if(img)img.removeAttribute("src");
+}
 function closeImagePreview(){
 var d=$("imageDialog");
 if(d.close)d.close();else d.removeAttribute("open");
+releaseImagePreview();
 if(lastImageBtn)lastImageBtn.focus();
 }
+$("imageDialog").addEventListener("close",releaseImagePreview);
 $("imageCloseBtn").addEventListener("click",closeImagePreview);
 $("imageDialog").addEventListener("click",function(e){
 if(e.target===this)closeImagePreview();
@@ -2349,7 +2368,7 @@ var SAVE_FIELDS=["identity","stage","salaryPoint","special","adminRole","adminBo
 "remote","mountain","island","regionYears","regionCustom",
 "subHours","subMonths","subRate","tutorHours","tutorRate","tutorMonths","clubHours","clubRate","clubMonths","afterHours","afterRate","afterMonths",
 "voluntary","laborVoluntary","dependents","healthOverride","yearEndMonths","appraisal","raisePct","careRaiseExtra","maternityDays","childDays"];
-var SAVE_CHECKS=["cert","homeroom","careCert","maternity","maternitySix","childLeave","childAllowanceOn"];
+var SAVE_CHECKS=["cert","homeroom","careCert","maternity","maternitySix","childLeave","childAllowanceOn","maternityDutyStop"];
 var PROFILES=[];
 var ACTIVE_PROFILE_ID=null;
 function collectCustomRows(listId){
@@ -2611,14 +2630,14 @@ document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false
 });
 })();
 </script>
-<div class="xm-version">standalone37</div>
+<div class="xm-version">standalone38</div>
 <script>
 if('serviceWorker' in navigator){
   var hadController = !!navigator.serviceWorker.controller;
   var reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', function(){
     if(!hadController || reloaded) return;
-    try{ if(sessionStorage.getItem('sw-reloaded-27')) return; sessionStorage.setItem('sw-reloaded-27','1'); }catch(e){}
+    try{ if(sessionStorage.getItem('sw-reloaded-37')) return; sessionStorage.setItem('sw-reloaded-37','1'); }catch(e){}
     reloaded = true; location.reload();
   });
   navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(function(reg){
@@ -2629,7 +2648,7 @@ if('serviceWorker' in navigator){
   }).catch(function(){});
 }
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v9</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v10</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 <div id="json-backup-pill" style="position:fixed;left:10px;bottom:10px;z-index:7999;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,'Noto Sans TC',sans-serif"><button type="button" id="jb-exp" style="padding:3px 8px;border-radius:999px;border:1px solid #1b5e3c;background:#1b5e3c;color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📤 匯出JSON</button><label style="padding:3px 8px;border-radius:999px;border:1px solid rgba(110,95,75,.3);background:rgba(255,253,248,.92);color:#4a3f35;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📥 匯入JSON<input type="file" id="jb-imp" accept=".json,application/json" style="display:none"></label></div>
 <style>@media print{#json-backup-pill,#app-ver-pill{display:none!important}}</style>
