@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone40">
+<meta name="version" content="standalone41">
 <link rel="manifest" href="manifest.webmanifest?v=new3">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v3.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icons/apple-touch-icon-v3.png">
@@ -433,7 +433,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 }
 </style>
 <style>
-/* ===== 左側原／新條款選項（standalone40）===== */
+/* ===== 左側原／新條款選項（standalone41）===== */
 .law-menu-btn{display:none}
 .law-side{background:#fffdf7;border:2px solid #e3cfa8;border-radius:16px;padding:10px 8px;box-shadow:0 4px 16px rgba(120,90,40,.12)}
 .law-side h2{font-size:.92rem;margin:2px 6px 8px;color:#7a4a12;white-space:nowrap}
@@ -450,7 +450,7 @@ details.note summary{width:24px;height:24px;min-height:24px;padding:0;font-size:
 .law-panel h2{margin:0 0 6px;font-size:1.35rem;line-height:1.3}
 .law-status{display:inline-block;font-size:.82rem;font-weight:900;border-radius:999px;padding:3px 10px;background:#dff2ea;color:#1f5c4e;margin:0 0 10px}
 .law-status.wait{background:#fdf0cd;color:#8a5a00}
-.law-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.law-cols{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0}
 .law-card{border:1.5px solid #e8d9c3;border-left:6px solid #b8a58c;border-radius:12px;padding:10px 12px;background:#fffaf0}
 .law-card.new{border-left-color:#2e7d6b;background:#f2faf6}
 .law-card h3{margin:0 0 6px;font-size:1rem;color:#6b4a1f}
@@ -582,18 +582,23 @@ function xianSha256(input){
 
 <div class="wrap">
 
-<aside class="law-side no-print" id="lawSide" aria-label="原來與更新條款選項">
-<h2>原／新條款</h2>
+<aside class="law-side no-print" id="lawSide" aria-label="假別與條款選項">
+<h2>假別・條款</h2>
 <button type="button" class="law-opt on" data-law="home">薪資試算</button>
-<div class="law-group">116/1/1 更新</div>
-<button type="button" class="law-opt" data-law="birth"><span class="tag">新</span>產假・產前假</button>
-<button type="button" class="law-opt" data-law="partner"><span class="tag">新</span>陪產檢陪產假</button>
-<button type="button" class="law-opt" data-law="childcare"><span class="tag">新</span>育兒假60日</button>
-<button type="button" class="law-opt" data-law="leave"><span class="tag">新</span>育兒留職停薪</button>
-<button type="button" class="law-opt" data-law="allowance"><span class="tag">新</span>留停津貼6+3</button>
-<button type="button" class="law-opt" data-law="miscarriage"><span class="tag">新</span>流產假</button>
-<button type="button" class="law-opt" data-law="raise"><span class="tag">新</span>調薪・教保員</button>
-<div class="law-group">還沒三讀</div>
+<div class="law-group">日常・行政・進修</div>
+<button type="button" class="law-opt" data-law="personal">事假・身心調適假</button>
+<button type="button" class="law-opt" data-law="sick">病假・生理假</button>
+<button type="button" class="law-opt" data-law="adminleave">行政事病・休假</button>
+<button type="button" class="law-opt" data-law="study">在職進修</button>
+<div class="law-group">產假・育兒（116新制）</div>
+<button type="button" class="law-opt" data-law="birth">產假・產前假</button>
+<button type="button" class="law-opt" data-law="partner">陪產檢陪產假</button>
+<button type="button" class="law-opt" data-law="childcare">育兒假60日</button>
+<button type="button" class="law-opt" data-law="leave">育兒留職停薪</button>
+<button type="button" class="law-opt" data-law="allowance">留停津貼6+3</button>
+<button type="button" class="law-opt" data-law="miscarriage">流產假</button>
+<div class="law-group">調薪與待三讀</div>
+<button type="button" class="law-opt" data-law="raise">調薪・教保員</button>
 <button type="button" class="law-opt" data-law="pending"><span class="tag wait">待</span>公保法待三讀</button>
 </aside>
 <div class="law-backdrop no-print" id="lawBackdrop"></div>
@@ -601,19 +606,66 @@ function xianSha256(input){
 <button type="button" class="law-menu-btn no-print" id="lawMenuBtn" aria-expanded="false" aria-controls="lawSide">☰ 條款</button>
 <section class="law-panel no-print" id="lawPanel" hidden aria-live="polite">
 
+<div class="law-topic" data-topic="personal" hidden>
+<h2><button type="button" class="term" data-t="事假">事假</button>・<button type="button" class="term" data-t="身心調適假">身心調適假</button></h2>
+<span class="law-status">現行規定・116 適用</span>
+<div class="law-card new"><h3>最新規定</h3><ul>
+<li><button type="button" class="term" data-t="事假">事假</button>：每學年准給 <b>7 日</b>（學年度開始一個月後到職／復職者，按在職月數比例計算）；得以時計。</li>
+<li><button type="button" class="term" data-t="家庭照顧假">家庭照顧假</button>：每學年准給 <b>7 日</b>，併入<button type="button" class="term" data-t="事假">事假</button>計算；學校不得拒絕、不得為不利處分，且不計入考核事病假日數。</li>
+<li><button type="button" class="term" data-t="身心調適假">身心調適假</button>：每學年准給 <b>3 日</b>，得以時計，併入<button type="button" class="term" data-t="事假">事假</button>計算；毋須檢附證明文件，學校不得拒絕、不得為不利處分。</li></ul></div>
+<div class="law-pay"><h3>薪資怎麼算</h3>
+<p><button type="button" class="term" data-t="事假">事假</button>、<button type="button" class="term" data-t="家庭照顧假">家庭照顧假</button>與<button type="button" class="term" data-t="身心調適假">身心調適假</button>合計超過 <b>7 日</b>者，按日扣除薪給，所遺課務代理費用由學校支付（7 日內之課務處理依學校規定）。</p></div>
+<p class="law-src">依據：<button type="button" class="term" data-t="教師請假規則">教師請假規則</button>第 3 條。</p>
+</div>
+
+<div class="law-topic" data-topic="sick" hidden>
+<h2><button type="button" class="term" data-t="病假">病假</button>・<button type="button" class="term" data-t="生理假">生理假</button></h2>
+<span class="law-status">現行規定・116 適用</span>
+<div class="law-card new"><h3>最新規定</h3><ul>
+<li><button type="button" class="term" data-t="病假">病假</button>：每學年准給 <b>28 日</b>（含經醫師診斷需安胎休養者）；超過 28 日者以<button type="button" class="term" data-t="事假">事假</button>抵銷；得以時計。請 2 日以上<button type="button" class="term" data-t="病假">病假</button>應檢具合法醫療機構證明書或其他證明文件（如就診收據）。</li>
+<li><button type="button" class="term" data-t="生理假">生理假</button>：女性教師每月得請 <b>1 日</b>，全學年未逾 3 日不併入<button type="button" class="term" data-t="病假">病假</button>計算，其餘日數併入<button type="button" class="term" data-t="病假">病假</button>計算；學校不得拒絕。</li>
+<li><button type="button" class="term" data-t="延長病假">延長病假</button>：患重病非短時間能治癒或安胎確有需要，於<button type="button" class="term" data-t="病假">病假</button>、<button type="button" class="term" data-t="事假">事假</button>及<button type="button" class="term" data-t="休假">休假</button>（兼行政）均請畢後，經學校核准得請<button type="button" class="term" data-t="延長病假">延長病假</button>，2 年內合併不得超過 <b>1 年</b>（不扣除例假日）。</li></ul></div>
+<div class="law-pay"><h3>薪資怎麼算</h3>
+<p>28 日內<button type="button" class="term" data-t="病假">病假</button>不得扣薪；考核提醒：事病假併計 14 日以下可列甲等（<button type="button" class="term" data-t="家庭照顧假">家庭照顧假</button>、<button type="button" class="term" data-t="生理假">生理假</button>、安胎休養請假日數不計入考核事病假）。</p></div>
+<p class="law-src">依據：<button type="button" class="term" data-t="教師請假規則">教師請假規則</button>第 3、7、13、16 條；公立高級中等以下學校教師成績考核辦法第 4 條。</p>
+</div>
+
+<div class="law-topic" data-topic="adminleave" hidden>
+<h2>行政事病・<button type="button" class="term" data-t="休假">休假</button></h2>
+<span class="law-status">現行規定・兼任行政適用</span>
+<div class="law-card new"><h3>最新規定</h3><ul>
+<li>事病假規定：兼任行政職務教師的<button type="button" class="term" data-t="事假">事假</button>（7 日）、<button type="button" class="term" data-t="家庭照顧假">家庭照顧假</button>（7 日，併入<button type="button" class="term" data-t="事假">事假</button>）、<button type="button" class="term" data-t="身心調適假">身心調適假</button>（3 日，併入<button type="button" class="term" data-t="事假">事假</button>）與<button type="button" class="term" data-t="病假">病假</button>（28 日）均與一般正式教師相同。</li>
+<li><button type="button" class="term" data-t="休假">休假</button>日數（依服務年資）：服務滿 1 年，第 2 學年起 <b>7 日</b>；滿 3 年，第 4 學年起 <b>14 日</b>；滿 6 年，第 7 學年起 <b>21 日</b>；滿 9 年，第 10 學年起 <b>28 日</b>；滿 14 年，第 15 學年起 <b>30 日</b>。</li>
+<li>新制保障：當學年度未具<button type="button" class="term" data-t="休假">休假</button> 3 日資格者，應給予<button type="button" class="term" data-t="休假">休假</button> <b>3 日</b>；留職停薪復職當學年度兼任行政者，按實際兼任月數比例核給<button type="button" class="term" data-t="休假">休假</button>。</li>
+<li><button type="button" class="term" data-t="休假">休假</button>原則與補助：以寒暑假實施為原則（不影響教學及校務得於學期中核給），得以時計。具 10 日以上<button type="button" class="term" data-t="休假">休假</button>資格者每學年至少應休畢 10 日（<button type="button" class="term" data-t="國旅卡">國旅卡</button>補助）；超過 10 日部分按日支給休假補助費 <b>600 元</b>（未休假不予保留，因公務核准無法休假者酌予獎勵）。</li></ul></div>
+<div class="law-pay"><h3>薪資怎麼算</h3>
+<p><button type="button" class="term" data-t="休假">休假</button>期間不得扣薪，<button type="button" class="term" data-t="主管職務加給">主管職務加給</button>與<button type="button" class="term" data-t="行政工作獎金">行政工作獎金</button>照發；不休假加班費或休假補助費可於 04 自訂項目自行加列試算。</p></div>
+<p class="law-src">依據：<button type="button" class="term" data-t="教師請假規則">教師請假規則</button>第 8、10、11 條；公立中小學兼任行政職務教師休假補助基準。</p>
+</div>
+
+<div class="law-topic" data-topic="study" hidden>
+<h2><button type="button" class="term" data-t="在職進修">在職進修</button></h2>
+<span class="law-status">現行規定・各縣市細節以人事室為準</span>
+<div class="law-card new"><h3>最新規定</h3><ul>
+<li>公餘時間進修（夜間、假日、寒暑假）：不給<button type="button" class="term" data-t="公假">公假</button>、不影響薪資；仍須事前申請學校同意，畢業後才能辦理<button type="button" class="term" data-t="學歷改敘">學歷改敘</button>。</li>
+<li>部分辦公時間進修：經學校同意後，每週核給<button type="button" class="term" data-t="公假">公假</button>最高 <b>8 小時</b>（不得扣薪），所遺課務通常須自理（調課、補課或自付代課鐘點費，依各縣市規定）。</li>
+<li>全時進修：自行申請多採「留職停薪」（期間不支薪、不計年資）；僅經主管機關或學校主動薦送指派始得「帶職帶薪」。</li>
+<li>代理教師進修：公餘進修可比照辦理；部分辦公時間進修，依教育部 113 年函釋，經學校同意得利用無課務時段參加，比照專任教師每週公假最高 8 小時、業務自理（各縣市細節不同）；全時留職停薪／帶職帶薪進修不適用代理聘期。聘期內取得較高學歷者，可予改敘。</li>
+<li>申請限制與義務：多須服務滿 1 年以上，並受校內進修人數比例限制（一般約 5%～10%，依各縣市規定）；全時留停或帶職帶薪進修期滿後，須履行對應年限之服務義務。</li></ul></div>
+<div class="law-pay"><h3>薪資怎麼算</h3>
+<p><button type="button" class="term" data-t="學歷改敘">學歷改敘</button>：須事前經學校同意進修與教學有關知能，取得較高學歷始得依《教師待遇條例》辦理<button type="button" class="term" data-t="學歷改敘">學歷改敘</button>（碩士 245 起敘、博士 330 起敘，併採不含進修期間之服務優良年資；原薪級較高者從優維持）。</p>
+<p>薪點上限與加給差異：取得碩士以上學歷後，最高<button type="button" class="term" data-t="本薪">本薪</button>由 450 升至 525（年功薪最高 650），且 475 薪點以上<button type="button" class="term" data-t="學術研究加給">學術研究加給</button>可支領 <b>37,780 元</b>（學士／專科最高停在 32,140 元）；可直接在 01 基本設定切換「學歷」與「薪點」試算改敘後差額。</p></div>
+<p class="law-src">依據：教師進修研究等專業發展辦法；<button type="button" class="term" data-t="教師請假規則">教師請假規則</button>第 4 條；教師待遇條例第 10 條。</p>
+</div>
+
 <div class="law-topic" data-topic="birth" hidden>
 <h2>產假・<button type="button" class="term" data-t="產前假">產前假</button></h2>
 <span class="law-status">已修正發布・116/1/1 施行</span>
-<div class="law-cols">
-<div class="law-card"><h3>原來的（115 年底前）</h3><ul>
-<li><button type="button" class="term" data-t="產前假">產前假</button> <b>8 日</b>，得分次請，<b>不得保留到分娩後</b>。</li>
-<li>正式教師<button type="button" class="term" data-t="娩假">娩假</button>（產假）<b>42 日</b>，一次請畢，不得扣除寒暑假日數。</li>
-<li>勞工產假 <b>8 星期</b>。</li></ul></div>
-<div class="law-card new"><h3>更新的（116/1/1 起）</h3><ul>
+<div class="law-card new"><h3>最新規定（116/1/1 起）</h3><ul>
 <li><button type="button" class="term" data-t="產前假">產前假</button>仍 <b>8 日</b>，沒請完的<b>可於分娩後併<button type="button" class="term" data-t="娩假">娩假</button>請</b>。</li>
 <li>正式教師<button type="button" class="term" data-t="娩假">娩假</button> <b>72 日</b>（多 30 日）；第 43～72 日有工作意願可申請提前<button type="button" class="term" data-t="銷假">銷假</button>，學校應同意。</li>
 <li>勞工產假 <b>14 星期</b>，第 9～14 星期可申請提前<button type="button" class="term" data-t="銷假">銷假</button>。</li></ul></div>
-</div>
+
 <div class="law-pay"><h3>薪資怎麼算</h3>
 <p>正式教師<button type="button" class="term" data-t="產前假">產前假</button>、<button type="button" class="term" data-t="娩假">娩假</button>期間<b>不得扣薪</b>；兼任導師／行政的<button type="button" class="term" data-t="職務加給">職務加給</button>是否照發，依實際兼任與免兼規定，請人事室確認。</p>
 <p>代理教師產假期間固定薪照給；<button type="button" class="term" data-t="教保員">教保員</button>依<button type="button" class="term" data-t="勞動基準法">勞動基準法</button>，到職滿 6 個月照給、未滿 6 個月減半（契約有更優約定從其約定）。薪資試算 01 基本設定勾「產假中」即可試算金額。</p></div>
@@ -623,15 +675,11 @@ function xianSha256(input){
 <div class="law-topic" data-topic="partner" hidden>
 <h2><button type="button" class="term" data-t="陪產檢及陪產假">陪產檢及陪產假</button></h2>
 <span class="law-status">已三讀／已修正發布・116/1/1 施行</span>
-<div class="law-cols">
-<div class="law-card"><h3>原來的</h3><ul>
-<li>陪伴配偶產檢、分娩：<b>7 日</b>，得分次請。</li>
-<li>陪產應於分娩日或流產當日及其前後合計 15 日內請。</li></ul></div>
-<div class="law-card new"><h3>更新的（116/1/1 起）</h3><ul>
+<div class="law-card new"><h3>最新規定（116/1/1 起）</h3><ul>
 <li>增為 <b>14 日</b>，得分次請、可按時計。</li>
 <li>陪產檢於配偶懷孕期間請；陪產於<button type="button" class="term" data-t="性別平等工作法">性別平等工作法</button>施行細則所定期間內請。</li>
 <li>116/1/1 當天還在可請期間、7 日還沒請完的，總日數可增加到 14 日。</li></ul></div>
-</div>
+
 <div class="law-pay"><h3>薪資怎麼算</h3>
 <p>正式教師期間<b>不得扣薪</b>；勞工身分（代理、<button type="button" class="term" data-t="教保員">教保員</button>）<button type="button" class="term" data-t="陪產檢及陪產假">陪產檢及陪產假</button>期間<b>薪資照給</b>。</p></div>
 <p class="law-src">依據：<button type="button" class="term" data-t="教師請假規則">教師請假規則</button>第 3 條；<button type="button" class="term" data-t="性別平等工作法">性別平等工作法</button>第 15 條。</p>
@@ -640,16 +688,11 @@ function xianSha256(input){
 <div class="law-topic" data-topic="childcare" hidden>
 <h2><button type="button" class="term" data-t="育兒假">育兒假</button> 60 日</h2>
 <span class="law-status">新增・116/1/1 施行</span>
-<div class="law-cols">
-<div class="law-card"><h3>原來的</h3><ul>
-<li>沒有「<button type="button" class="term" data-t="育兒假">育兒假</button>」這個假別。</li>
-<li>勞工子女滿 3 歲前，可按日請<button type="button" class="term" data-t="育嬰留職停薪">育嬰留職停薪</button>，合計 <b>30 日</b>。</li>
-<li>正式教師零星照顧需求多用事假／家庭照顧假（併入事假 7 日，超過按日扣薪）。</li></ul></div>
-<div class="law-card new"><h3>更新的（116/1/1 起）</h3><ul>
+<div class="law-card new"><h3>最新規定（116/1/1 起）</h3><ul>
 <li>8 歲以下子女（含收養先行共同生活），每名子女 <b>60 日</b>，以日計。</li>
 <li>子女生病、停托、停課、預防接種、親職活動，或其他須親自照顧事由可請；學校／雇主不得拒絕、不得不利處分。</li>
 <li>日數<b>併入<button type="button" class="term" data-t="育兒留職停薪">育兒留職停薪</button>期間</b>計算，不是額外再加 60 日；滿 3 歲前先以 30 日為限，未請完可於滿 9 歲前請（勞工子法）。</li></ul></div>
-</div>
+
 <div class="law-pay"><h3>薪資怎麼算</h3>
 <p><b>按日扣除薪給</b>（雇主不給薪），但符合資格可依法請領<button type="button" class="term" data-t="育兒留職停薪津貼">育兒留職停薪津貼</button>，按日比例領；津貼月數領滿後再請<button type="button" class="term" data-t="育兒假">育兒假</button>，就沒有津貼。</p>
 <p>正式教師津貼走<button type="button" class="term" data-t="公教人員保險法">公教人員保險法</button>，該法 12/29 協商通過、<b>待院會<button type="button" class="term" data-t="三讀">三讀</button></b>（見左側「待」）；代理、<button type="button" class="term" data-t="教保員">教保員</button>走<button type="button" class="term" data-t="就業保險">就業保險</button>，已<button type="button" class="term" data-t="三讀">三讀</button>。</p></div>
@@ -659,15 +702,11 @@ function xianSha256(input){
 <div class="law-topic" data-topic="leave" hidden>
 <h2><button type="button" class="term" data-t="育兒留職停薪">育兒留職停薪</button></h2>
 <span class="law-status">已修正發布／已三讀・116/1/1 施行</span>
-<div class="law-cols">
-<div class="law-card"><h3>原來的</h3><ul>
-<li>正式教師：養育<b>3 足歲以下</b>子女（或照顧 3 足歲以下孫子女）可申請，學校不得拒絕；最長至滿 3 足歲止。</li>
-<li>勞工：子女滿 <b>3 歲前</b>，每名子女最長 <b>2 年</b>。</li></ul></div>
-<div class="law-card new"><h3>更新的（116/1/1 起）</h3><ul>
+<div class="law-card new"><h3>最新規定（116/1/1 起）</h3><ul>
 <li>正式教師：撫育<b>8 歲以下子女或孫子女</b>可申請，可請到<b>滿 9 歲止，但總長不逾 3 年</b>；同時撫育 2 人以上合併計算，以最幼者 3 年為限。</li>
 <li>勞工：撫育 8 歲以下子女，至滿 9 歲止，每名子女最長仍 <b>2 年</b>。</li>
 <li>「<button type="button" class="term" data-t="育嬰留職停薪">育嬰留職停薪</button>」改名「<button type="button" class="term" data-t="育兒留職停薪">育兒留職停薪</button>」；教育人員另新增照護重大傷病兄弟姊妹留停，最長 1 年。</li></ul></div>
-</div>
+
 <div class="law-pay"><h3>薪資怎麼算</h3>
 <p>留停期間學校／雇主<b>不支薪</b>，收入靠<button type="button" class="term" data-t="育兒留職停薪津貼">育兒留職停薪津貼</button>（下一項）。兼行政教師留停 3 個月以上未滿 6 個月得免兼行政、6 個月以上應免兼行政。</p></div>
 <p class="law-src">依據：<button type="button" class="term" data-t="教育人員留職停薪辦法">教育人員留職停薪辦法</button>第 4、5 條（115/11/20 修正發布、116/1/1 施行）；<button type="button" class="term" data-t="性別平等工作法">性別平等工作法</button>第 16 條。</p>
@@ -676,16 +715,12 @@ function xianSha256(input){
 <div class="law-topic" data-topic="allowance" hidden>
 <h2><button type="button" class="term" data-t="育兒留職停薪津貼">育兒留職停薪津貼</button> 6+3</h2>
 <span class="law-status">就業保險已三讀・公保法待三讀</span>
-<div class="law-cols">
-<div class="law-card"><h3>原來的</h3><ul>
-<li>每人每名子女最長 <b>6 個月</b>，雙親合計 12 個月。</li>
-<li>正式教師（<button type="button" class="term" data-t="公保">公保</button>）：前 6 個月平均保險俸額（只看<button type="button" class="term" data-t="本薪">本薪</button>）× <b>80%</b>（法定 60%＋加發 20%）。例：190 薪點<button type="button" class="term" data-t="本薪">本薪</button> 25,050 元 → 每月約 <b>20,040 元</b>。</li>
-<li>代理、<button type="button" class="term" data-t="教保員">教保員</button>（<button type="button" class="term" data-t="就業保險">就業保險</button>）：平均月<button type="button" class="term" data-t="投保薪資">投保薪資</button> × 80%，上限 45,800 元 → 每月最高 <b>36,640 元</b>；<button type="button" class="term" data-t="就業保險">就業保險</button>年資須滿 1 年。</li></ul></div>
-<div class="law-card new"><h3>更新的（116/1/1 起）</h3><ul>
+<div class="law-card new"><h3>最新規定（116/1/1 起）</h3><ul>
 <li><b>6+3</b>：雙親都領滿 6 個月後，各可再領 <b>3 個月</b>，每人最長 9 個月、合計 18 個月；一方有特殊事由無法共同撫育者，另一方領滿 6 個月可直接再領 3 個月。</li>
 <li><button type="button" class="term" data-t="就業保險">就業保險</button>：年資放寬為合計滿 <b>6 個月</b>；<button type="button" class="term" data-t="投保薪資">投保薪資</button>上限 50,600 元為預告草案待核定（每月最高 40,480 元），正式分級表發布後為準，發布前以現行 45,800 元試算。</li>
-<li>正式教師：<button type="button" class="term" data-t="公教人員保險法">公教人員保險法</button> 12/29 協商通過改以<button type="button" class="term" data-t="俸給總額">俸給總額</button> 80% 計算、對齊 6+3 與滿 9 歲前、追溯 116/1/1，<b>待院會<button type="button" class="term" data-t="三讀">三讀</button>公布</b>，三讀前先不要當已確定金額。</li></ul></div>
-</div>
+<li>正式教師現行（<button type="button" class="term" data-t="公保">公保</button>）：前 6 個月平均保險俸額（只看<button type="button" class="term" data-t="本薪">本薪</button>）× <b>80%</b>。例：190 薪點<button type="button" class="term" data-t="本薪">本薪</button> 25,050 元 → 每月約 <b>20,040 元</b>。</li>
+<li>正式教師新制：<button type="button" class="term" data-t="公教人員保險法">公教人員保險法</button> 12/29 協商通過改以<button type="button" class="term" data-t="俸給總額">俸給總額</button> 80% 計算、對齊 6+3 與滿 9 歲前、追溯 116/1/1，<b>待院會<button type="button" class="term" data-t="三讀">三讀</button>公布</b>，三讀前先不要當已確定金額。</li></ul></div>
+
 <div class="law-pay"><h3>提醒</h3>
 <p>正式教師要領津貼，留停期間須<b>選擇繼續加保</b><button type="button" class="term" data-t="公保">公保</button>，選退保就領不到；<button type="button" class="term" data-t="育兒假">育兒假</button>按日請領也併入津貼月數。</p></div>
 <p class="law-src">依據：<button type="button" class="term" data-t="就業保險法">就業保險法</button>第 19-2、19-3 條（115/11/13 <button type="button" class="term" data-t="三讀">三讀</button>、116/1/1 施行）；<button type="button" class="term" data-t="公教人員保險法">公教人員保險法</button>修正草案 115/12/29 朝野協商通過。</p>
@@ -694,14 +729,10 @@ function xianSha256(input){
 <div class="law-topic" data-topic="miscarriage" hidden>
 <h2><button type="button" class="term" data-t="流產假">流產假</button></h2>
 <span class="law-status">教師維持・勞工延長・116/1/1 施行</span>
-<div class="law-cols">
-<div class="law-card"><h3>原來的</h3><ul>
-<li>正式教師：懷孕滿 20 週以上 <b>42 日</b>；12 週以上未滿 20 週 <b>21 日</b>；未滿 12 週 <b>14 日</b>。</li>
-<li>勞工：妊娠 3 個月以上 4 星期；2 個月以上未滿 3 個月 1 星期；未滿 2 個月 5 日。</li></ul></div>
-<div class="law-card new"><h3>更新的（116/1/1 起）</h3><ul>
+<div class="law-card new"><h3>最新規定（116/1/1 起）</h3><ul>
 <li>正式教師天數<b>不變</b>（42／21／14 日），一次請畢、不得扣除寒暑假；先請的<button type="button" class="term" data-t="娩假">娩假</button>日數要扣除。</li>
 <li>勞工：3 個月以上維持 4 星期；2 個月以上未滿 3 個月增為 <b>2 星期</b>；未滿 2 個月增為 <b>10 日</b>。</li></ul></div>
-</div>
+
 <div class="law-pay"><h3>薪資怎麼算</h3>
 <p>正式教師期間<b>不得扣薪</b>；勞工身分依<button type="button" class="term" data-t="勞動基準法">勞動基準法</button>產假工資規定（滿 6 個月照給、未滿減半），新增天數薪資雇主可向政府申請補助。</p></div>
 <p class="law-src">依據：<button type="button" class="term" data-t="教師請假規則">教師請假規則</button>第 3 條；<button type="button" class="term" data-t="性別平等工作法">性別平等工作法</button>第 15 條。</p>
@@ -710,16 +741,12 @@ function xianSha256(input){
 <div class="law-topic" data-topic="raise" hidden>
 <h2>調薪・<button type="button" class="term" data-t="教保員">教保員</button></h2>
 <span class="law-status">115 已實施・116 待預算通過</span>
-<div class="law-cols">
-<div class="law-card"><h3>原來的（已併入試算）</h3><ul>
-<li>115/7/1 起<button type="button" class="term" data-t="學術研究加給">學術研究加給</button>、<button type="button" class="term" data-t="主管職務加給">主管職務加給</button>各定額 <b>+2,000 元</b>（追加預算已<button type="button" class="term" data-t="三讀">三讀</button>，12 月起補發、追溯 7/1）。</li>
-<li>公幼<button type="button" class="term" data-t="教保員">教保員</button> 115/8/1 起每月 <b>+2,000 元</b>。</li>
-<li>主畫面「加2000前／後」就是對照這一筆。</li></ul></div>
-<div class="law-card new"><h3>更新的（116/1/1 預計）</h3><ul>
+<div class="law-card new"><h3>最新規定（116/1/1 起）</h3><ul>
+<li>115/7/1 <button type="button" class="term" data-t="學術研究加給">學術研究加給</button>、<button type="button" class="term" data-t="主管職務加給">主管職務加給</button>各 +2,000 元與公幼<button type="button" class="term" data-t="教保員">教保員</button> 115/8/1 +2,000 元，已併入現行試算基準。</li>
 <li>軍公教<button type="button" class="term" data-t="通案調薪">通案調薪</button> <b>+4%</b>：行政院已核定、經費納入 116 年度總預算案，<b>待立法院審議通過</b>才實施，所以主數字先不併入，08 區可試算。</li>
 <li>公幼<button type="button" class="term" data-t="教保員">教保員</button>：具教師證者另訂新基準表（學士初任 50,830 元）；其他<button type="button" class="term" data-t="教保員">教保員</button>通案 +4% 再加 2,500～3,500 元（學士初任 48,800 元），08 區已可試算。</li>
 <li>準公共幼兒園每月最低薪資提高 6,000 元；一般私幼每人每月政府支持金 2,000 元（教育部 116 新制）。</li></ul></div>
-</div>
+
 <div class="law-pay"><h3>薪資怎麼算</h3>
 <p>116 年 4% 正式實施後，會拿掉「加2000前」切換、把 4% 併入主數字；現在先用 08「加薪試算對照」看差額。</p></div>
 <p class="law-src">依據：行政院人事行政總處 115/12/24 待遇提升方案；教育部 115/12/18 學前教保方案、12/24 新制說明。</p>
@@ -739,7 +766,7 @@ function xianSha256(input){
 <li><button type="button" class="term" data-t="就業保險">就業保險</button><button type="button" class="term" data-t="投保薪資">投保薪資</button>上限 50,600 元：勞動部預告草案待核定，正式發布前以現行 45,800 元試算。</li></ul></div>
 </div>
 <div class="law-pay"><h3>怎麼看這頁</h3>
-<p>左側標「新」的，是已<button type="button" class="term" data-t="三讀">三讀</button>或已修正發布、116/1/1 施行的；標「待」的還沒完成立法，先知道方向就好，金額不要先算進薪水。</p></div>
+<p>其他主題列的是 116/1/1 最新規定；這一頁標「待」的還沒完成立法，先知道方向就好，金額不要先算進薪水。</p></div>
 <p class="law-src">查核日期：115/12/29 晚間。法條以全國法規資料庫與主管機關公布為準。</p>
 </div>
 </section>
@@ -1373,7 +1400,7 @@ var TERMS={
 "就業保險":"代理教師與教保員參加的保險，育兒留停津貼由此給付，116/1/1 起 6+3 個月。",
 "就業保險法":"規範就業保險與育兒留職停薪津貼的法律，115/11/13 三讀修正、116/1/1 施行。",
 "投保薪資":"雇主申報的保險級距金額，不是實領薪水；育兒留停津貼以留停前 6 個月平均投保薪資計算。",
-"流產假":"懷孕流產時可請的假，正式教師依懷孕週數給 42／21／14 日，不得扣薪。"
+"流產假":"懷孕流產時可請的假，正式教師依懷孕週數給 42／21／14 日，不得扣薪。","事假":"因私事請的假，每學年7日，超過規定日數按日扣薪。","病假":"因疾病或安胎休養請的假，每學年28日內不扣薪。","生理假":"女性教師每月得請1日，全學年未逾3日不併入病假。","休假":"兼任行政職務教師依服務年資核給的年假，寒暑假實施為原則。","公假":"因公務或經核准進修等事由請的假，期間薪資照給。","國旅卡":"休假補助用的國民旅遊卡，具10日以上休假資格者至少休畢10日。","身心調適假":"每學年3日、併入事假計算，不用附證明，學校不得拒絕。","家庭照顧假":"照顧家庭成員的假，每學年7日併入事假，不計入考核事病假。","延長病假":"重病或安胎經核准的長期病假，2年內合併不得超過1年。","在職進修":"任教期間再進修學位或知能，分公餘、部分辦公時間與全時三種。","學歷改敘":"進修取得較高學歷後，依新學歷重新核定薪級。"
 };
 
 /* salary point options */
@@ -2638,14 +2665,14 @@ document.querySelectorAll("details.note[open]").forEach(function(o){o.open=false
 });
 })();
 </script>
-<div class="xm-version">standalone40</div>
+<div class="xm-version">standalone41</div>
 <script>
 if('serviceWorker' in navigator){
   var hadController = !!navigator.serviceWorker.controller;
   var reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', function(){
     if(!hadController || reloaded) return;
-    try{ if(sessionStorage.getItem('sw-reloaded-40')) return; sessionStorage.setItem('sw-reloaded-40','1'); }catch(e){}
+    try{ if(sessionStorage.getItem('sw-reloaded-41')) return; sessionStorage.setItem('sw-reloaded-41','1'); }catch(e){}
     reloaded = true; location.reload();
   });
   navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(function(reg){
@@ -2656,7 +2683,7 @@ if('serviceWorker' in navigator){
   }).catch(function(){});
 }
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v12</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v13</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 <div id="json-backup-pill" style="position:fixed;left:10px;bottom:10px;z-index:7999;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,'Noto Sans TC',sans-serif"><button type="button" id="jb-exp" style="padding:3px 8px;border-radius:999px;border:1px solid #1b5e3c;background:#1b5e3c;color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📤 匯出JSON</button><label style="padding:3px 8px;border-radius:999px;border:1px solid rgba(110,95,75,.3);background:rgba(255,253,248,.92);color:#4a3f35;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📥 匯入JSON<input type="file" id="jb-imp" accept=".json,application/json" style="display:none"></label></div>
 <style>@media print{#json-backup-pill,#app-ver-pill{display:none!important}}</style>
