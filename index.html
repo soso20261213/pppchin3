@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone50">
+<meta name="version" content="standalone51">
 <link rel="manifest" href="manifest.webmanifest?v=new3">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v3.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icons/apple-touch-icon-v3.png">
@@ -1322,11 +1322,17 @@ function xianSha256(input){
 <div class="sec-head h-lav collapsible-head" data-toggle="leaveSec" data-name="兼行政休假補助試算"><span class="no">11</span><span class="sec-title">兼行政<button type="button" class="term" data-t="休假">休假</button>補助試算</span><span class="sec-actions"><span class="sec-summary" id="sumLeave"></span><button type="button" class="sec-clear" data-clear-section="leave" aria-label="清除兼行政休假補助試算">清除</button><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="leaveBody" aria-label="展開兼行政休假補助試算">展開 ▾</button></span></div>
 <div class="sec-body" id="leaveBody">
 <details class="note"><summary aria-label="說明" title="說明">ⓘ</summary><div class="note-body">
-<p>僅適用兼任行政職務教師。<button type="button" class="term" data-t="休假">休假</button>日數依服務年資：未滿 1 年保障 3 日、滿 1 年 7 日、滿 3 年 14 日、滿 6 年 21 日、滿 9 年 28 日、滿 14 年 30 日。<button type="button" class="term" data-t="國旅卡">國旅卡</button>補助 10 日內每日 1,600 元（最高 16,000 元），超過 10 日休假補助費每日 600 元。實務上通常須先休畢強制休假 10 日，超過 10 日之未休天數始得請領不休假加班費。</p>
+<p>僅適用兼任行政職務教師。依《教師請假規則》第 8 條，<b>專任教師年資可併計核給休假</b>（例：111.8.1 到職，到第 8 年 118 學年度才開始兼行政，仍併計前 7 年專任年資，直接核給 21 日）。休假日數依已滿學年：未滿 1 年保障 3 日、滿 1 年 7 日、滿 3 年 14 日、滿 6 年 21 日、滿 9 年 28 日、滿 14 年 30 日；若學年度開始 1 個月後（9/2 起）到職，次學年按在職月數比例計。<button type="button" class="term" data-t="國旅卡">國旅卡</button>補助 10 日內每日 1,600 元（最高 16,000 元），超過 10 日休假補助費每日 600 元。實務上通常須先休畢強制休假 10 日，超過 10 日之未休天數始得請領不休假加班費。</p>
 </div></details>
 <p class="hint hidden" id="leaveAdminHint">目前 01 區未選兼行政職務，以下金額僅供試算參考。</p>
 <div class="grid">
-<div class="field"><span class="flabel">服務年資（年）</span>
+<div class="field"><span class="flabel">到職日／入職日（民國或西元皆可，優先自動換算）</span>
+<input type="text" id="leaveStartDate" placeholder="例：111.8.1 或 2022-08-01（留空改用下方年資）">
+<div class="hint" id="leaveDateHint">依《教師請假規則》第 8 條，專任教師年資會自動併計；不管第幾年才兼行政，均自入職日起算總服務學年。</div></div>
+<div class="field"><span class="flabel">試算學年度（可往後切換看未來兼行政天數）</span>
+<select id="leaveSchoolYear"></select>
+<div class="hint">例：111.8.1 到職、切到「118 學年度（第 8 年）」即可直接看出併計滿 7 年核給 21 日</div></div>
+<div class="field"><span class="flabel">服務年資（年，清空到職日時可手動填）</span>
 <input type="number" id="leaveYears" inputmode="decimal" min="0" max="50" step="0.5" value="1">
 <div class="hint" id="leaveEntitledHint"></div></div>
 <div class="field"><span class="flabel">本學年預計<button type="button" class="term" data-t="休假">休假</button>日數（空白＝核給日數）</span>
@@ -1540,6 +1546,30 @@ sel.innerHTML=html;
  var h="";for(var m=1;m<=12;m++)h+='<option value="'+m+'"'+(m===10?" selected":"")+">"+m+" 個月</option>";
  $(id).innerHTML=h;
 });
+function currentSchoolYearRoc(){
+ var now=new Date(),roc=now.getFullYear()-1911,m=now.getMonth()+1;
+ return m>=8?roc:(roc-1);
+}
+(function(){
+ var sy=currentSchoolYearRoc(),sel=$("leaveSchoolYear");
+ if(!sel)return;
+ var h='<option value="auto" selected>本學年度（'+sy+' 學年度：'+sy+'/8/1～'+(sy+1)+'/7/31）</option>';
+ for(var y=sy-2;y<=sy+15;y++){
+  h+='<option value="'+y+'">'+y+' 學年度（'+y+'/8/1～'+(y+1)+'/7/31）</option>';
+ }
+ sel.innerHTML=h;
+})();
+function parseStartDate(raw){
+ var s=(raw||"").trim();
+ if(!s)return null;
+ var m=s.match(/^(\d{2,4})[.\-\/年\s]+(\d{1,2})[.\-\/月\s]+(\d{1,2})日?$/);
+ if(!m)return null;
+ var y=parseInt(m[1],10),mo=parseInt(m[2],10),d=parseInt(m[3],10);
+ if(mo<1||mo>12||d<1||d>31)return null;
+ var rocY=y>=1900?(y-1911):y;
+ if(rocY<50||rocY>180)return null;
+ return{rocY:rocY,m:mo,d:d,label:rocY+"/"+mo+"/"+d};
+}
 var MODE="month";
 var VERSION="after";
 function syncVersionButtons(){
@@ -1834,8 +1864,45 @@ function allowanceCalc(r){
  return{marriage:marriage,birth:birth,funeral:funeral,edu:edu,total:marriage+birth+funeral+edu};
 }
 function leaveCalc(r){
+ var rawDate=$("leaveStartDate")?$("leaveStartDate").value:"";
+ var parsed=parseStartDate(rawDate);
+ var curSY=currentSchoolYearRoc();
+ var syVal=$("leaveSchoolYear")?$("leaveSchoolYear").value:"auto";
+ var targetSY=(syVal==="auto"||!parseInt(syVal,10))?curSY:parseInt(syVal,10);
  var years=Math.max(0,num("leaveYears"));
- var entitled=years>=14?30:years>=9?28:years>=6?21:years>=3?14:years>=1?7:3;
+ var entitled=3,dateNote="",fromDate=false;
+ if(parsed){
+  fromDate=true;
+  var startSY=parsed.m>=8?parsed.rocY:(parsed.rocY-1);
+  var lateStart=!(parsed.m===8||(parsed.m===9&&parsed.d===1));
+  var nthYear=targetSY-startSY+1;
+  if(targetSY<startSY){
+   years=0;entitled=0;
+   dateNote="試算學年度（"+targetSY+"）早於到職學年度（"+startSY+"），請調整試算學年度。";
+  }else if(!lateStart){
+   years=targetSY-startSY;
+   entitled=years>=14?30:years>=9?28:years>=6?21:years>=3?14:years>=1?7:3;
+   dateNote=parsed.label+" 到職 → "+targetSY+" 學年度（第 "+nthYear+" 年）已滿 "+years+" 學年（專任年資已併計），核給 "+entitled+" 日。";
+  }else{
+   if(targetSY===startSY){
+    years=0;entitled=3;
+    dateNote=parsed.label+"（9/2 後到職）→ "+targetSY+" 學年度（第 1 年）未滿 1 學年，保障 3 日。";
+   }else if(targetSY===startSY+1){
+    var monthsInFirst=parsed.m>=8?(12-(parsed.m-8)):(8-parsed.m);
+    monthsInFirst=Math.max(1,Math.min(11,monthsInFirst));
+    years=Math.round(monthsInFirst/12*10)/10;
+    entitled=Math.max(3,Math.round(7*monthsInFirst/12*2)/2);
+    dateNote=parsed.label+"（9/2 後到職）→ 次學年（"+targetSY+"）按首年在職約 "+monthsInFirst+"/12 個月比例估約 "+entitled+" 日（實際以人事室核定為準）。";
+   }else{
+    years=targetSY-startSY-1;
+    entitled=years>=14?30:years>=9?28:years>=6?21:years>=3?14:years>=1?7:3;
+    dateNote=parsed.label+"（9/2 後到職）→ "+targetSY+" 學年度（第 "+nthYear+" 年）已滿 "+years+" 完整學年（專任年資已併計），核給 "+entitled+" 日。";
+   }
+  }
+ }else{
+  entitled=years>=14?30:years>=9?28:years>=6?21:years>=3?14:years>=1?7:3;
+  if(rawDate.trim())dateNote="日期格式未辨識，請輸入如 111.8.1 或 2022-08-01（目前暫用下方手動年資計算）。";
+ }
  var planRaw=$("leavePlanDays").value.trim();
  var plan=planRaw===""?entitled:Math.min(entitled,Math.max(0,num("leavePlanDays")));
  var overtimeCap=Math.max(0,entitled-10-Math.max(0,plan-10));
@@ -1843,7 +1910,7 @@ function leaveCalc(r){
  var card=Math.min(plan,10)*1600;
  var extra=Math.max(0,plan-10)*600;
  var overtime=Math.round((r.baseOrig+r.academicOrig+r.adminOrig)/30*overtimeDays);
- return{years:years,entitled:entitled,plan:plan,overtimeCap:overtimeCap,overtimeDays:overtimeDays,card:card,extra:extra,overtime:overtime,total:card+extra+overtime};
+ return{years:years,entitled:entitled,plan:plan,overtimeCap:overtimeCap,overtimeDays:overtimeDays,card:card,extra:extra,overtime:overtime,total:card+extra+overtime,fromDate:fromDate,dateNote:dateNote,targetSY:targetSY,startLabel:parsed?parsed.label:""};
 }
 function render(){
 var pctRaw=parseFloat($("raisePct").value);
@@ -2022,10 +2089,13 @@ taxRow("津貼合計","",allow.total,false,true);
 $("allowanceAddBtn").textContent=allow.total>0?("＋ 把這筆 "+fmt(allow.total)+" 元算進本月薪水"):"＋ 算進本月薪水";
 $("allowanceAddBtn").disabled=!formal||allow.total<=0;
 var leave=leaveCalc(r);window.__leave=leave;
-var leaveModified=$("leaveYears").value!=="1"||$("leavePlanDays").value.trim()!==""||num("leaveOvertimeDays")>0;
+var leaveModified=$("leaveStartDate").value.trim()!==""||$("leaveSchoolYear").value!=="auto"||$("leaveYears").value!=="1"||$("leavePlanDays").value.trim()!==""||num("leaveOvertimeDays")>0;
 $("sumLeave").textContent=(leave.total&&(r.admin>0||leaveModified))?("合計 "+fmt(leave.total)):"";
 $("leaveAdminHint").classList.toggle("hidden",r.admin>0);
-$("leaveEntitledHint").textContent="核給休假 "+leave.entitled+" 日";
+$("leaveYears").disabled=leave.fromDate;
+if(leave.fromDate)$("leaveYears").value=leave.years;
+$("leaveDateHint").textContent=leave.dateNote||"依《教師請假規則》第 8 條，專任教師年資會自動併計；不管第幾年才兼行政，均自入職日起算總服務學年。";
+$("leaveEntitledHint").textContent=(leave.fromDate?"已由到職日自動換算（清空到職日可改手動填）；":"")+"核給休假 "+leave.entitled+" 日";
 $("leaveOvertimeHint").textContent="上限為超過 10 日之未休天數，目前最多 "+leave.overtimeCap+" 日";
 $("leaveDetail").innerHTML=
 taxRow(termBtn("國旅卡")+"補助","min(預計休假 "+leave.plan+" 日, 10) × 1,600",leave.card)+
@@ -2077,7 +2147,7 @@ $("subHours").value="0";$("subMonths").value="10";$("tutorMonths").value="10";$(
 $("customAddList").innerHTML="";$("customDedList").innerHTML="";
 $("voluntary").value="0";$("laborVoluntary").value="0";
 $("dependents").value="0";$("healthOverride").value="";
-$("yearEndMonths").value="12";$("appraisal").value="1";$("raisePct").value="4";$("careRaiseExtra").value="2500";$("allowMarriage").checked=false;$("allowBirth").checked=false;$("allowFuneral").value="none";$("eduStage").value="none";$("eduCount").value="1";$("leaveYears").value="1";$("leavePlanDays").value="";$("leaveOvertimeDays").value="0";
+$("yearEndMonths").value="12";$("appraisal").value="1";$("raisePct").value="4";$("careRaiseExtra").value="2500";$("allowMarriage").checked=false;$("allowBirth").checked=false;$("allowFuneral").value="none";$("eduStage").value="none";$("eduCount").value="1";$("leaveStartDate").value="";$("leaveSchoolYear").value="auto";$("leaveYears").value="1";$("leavePlanDays").value="";$("leaveOvertimeDays").value="0";
 }
 var SCENARIOS={
 bachelor:function(){$("identity").value="formalNew";$("salaryPoint").value="190";$("teacherEdu").value="bachelor"},
@@ -2149,7 +2219,7 @@ allowance:{name:"公教生活津貼速算",fn:function(){
 $("allowMarriage").checked=false;$("allowBirth").checked=false;$("allowFuneral").value="none";$("eduStage").value="none";$("eduCount").value="1";
 }},
 leave:{name:"兼行政休假補助試算",fn:function(){
-$("leaveYears").value="1";$("leavePlanDays").value="";$("leaveOvertimeDays").value="0";
+$("leaveStartDate").value="";$("leaveSchoolYear").value="auto";$("leaveYears").value="1";$("leavePlanDays").value="";$("leaveOvertimeDays").value="0";
 }}
 };
 var secClearArmed=null,secClearTimer=null;
@@ -2584,8 +2654,9 @@ t="<table><tbody>"+
 h+=vaSec("10","公教生活津貼速算","h-pink",t);
 }
 var leave=leaveCalc(r);
-if((r.admin>0||$("leaveYears").value!=="1"||$("leavePlanDays").value.trim()!==""||num("leaveOvertimeDays")>0)&&leave.total>0){
+if((r.admin>0||$("leaveStartDate").value.trim()!==""||$("leaveYears").value!=="1"||$("leavePlanDays").value.trim()!==""||num("leaveOvertimeDays")>0)&&leave.total>0){
 t="<table><tbody>"+
+(leave.fromDate?vaRow("到職日／試算學年度",esc(leave.startLabel)+"／"+leave.targetSY+" 學年度（專任年資併計）"):"")+
 vaRow("服務年資／核給休假",leave.years+" 年／"+leave.entitled+" 日")+
 vaRow("預計休假日數",leave.plan+" 日")+
 vaAmt(termBtn("國旅卡")+"補助","",leave.card,false)+
@@ -2674,7 +2745,7 @@ var suppressSave=false;
 var SAVE_FIELDS=["identity","stage","salaryPoint","teacherEdu","special","adminRole","adminBonus","adminBonusCustom","adminBonusMode","careEdu","careLevel","careAdminRole",
 "remote","mountain","island","regionYears","regionCustom",
 "subHours","subMonths","subRate","tutorHours","tutorRate","tutorMonths","clubHours","clubRate","clubMonths","afterHours","afterRate","afterMonths",
-"voluntary","laborVoluntary","dependents","healthOverride","yearEndMonths","appraisal","raisePct","careRaiseExtra","maternityDays","childDays","unpaidPersonalDays","allowFuneral","eduStage","eduCount","leaveYears","leavePlanDays","leaveOvertimeDays"];
+"voluntary","laborVoluntary","dependents","healthOverride","yearEndMonths","appraisal","raisePct","careRaiseExtra","maternityDays","childDays","unpaidPersonalDays","allowFuneral","eduStage","eduCount","leaveStartDate","leaveSchoolYear","leaveYears","leavePlanDays","leaveOvertimeDays"];
 var SAVE_CHECKS=["allowMarriage","allowBirth","cert","homeroom","careCert","maternity","maternitySix","childLeave","childAllowanceOn","maternityDutyStop"];
 var PROFILES=[];
 var ACTIVE_PROFILE_ID=null;
@@ -2965,7 +3036,7 @@ if('serviceWorker' in navigator){
   }).catch(function(){});
 }
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v22</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v23</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 <div id="json-backup-pill" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:7999;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,'Noto Sans TC',sans-serif"><button type="button" id="jb-exp" style="padding:3px 8px;border-radius:999px;border:1px solid #1b5e3c;background:#1b5e3c;color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📤 匯出JSON</button><label style="padding:3px 8px;border-radius:999px;border:1px solid rgba(110,95,75,.3);background:rgba(255,253,248,.92);color:#4a3f35;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📥 匯入JSON<input type="file" id="jb-imp" accept=".json,application/json" style="display:none"></label></div>
 <style>@media print{#json-backup-pill,#app-ver-pill{display:none!important}}</style>
