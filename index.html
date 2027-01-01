@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone56">
+<meta name="version" content="standalone57">
 <link rel="manifest" href="manifest.webmanifest?v=new3">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v3.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icons/apple-touch-icon-v3.png">
@@ -1487,8 +1487,8 @@ function xianSha256(input){
 <dialog id="quickPickDialog" aria-labelledby="qpTitle">
 <div class="qp-head" id="qpTitle">☑️ 快速勾選大項（自動帶入）</div>
 <div class="qp-body">
-<p class="qp-note">薪點與學歷請在 01 基本設定選擇；其餘身分、階段、職務加給與常見大項在這裡一次選好勾好，按「套用並自動帶入」即完成設定並展開對應區塊。</p>
-<div class="qp-sec-lbl">一、身分與學校階段</div>
+<p class="qp-note">身分、階段、薪點、學歷、職務加給與常見大項都能在這裡一次選好勾好，按「套用並自動帶入」即完成設定並展開對應區塊。</p>
+<div class="qp-sec-lbl">一、身分・階段・薪點與學歷</div>
 <div class="qp-item">
 <div class="qp-top-grid">
 <div class="qp-top-cell"><label for="qpIdentity">身分</label>
@@ -1505,6 +1505,22 @@ function xianSha256(input){
 <option value="junior">國中</option>
 <option value="senior">高中</option>
 </select></div>
+<div class="qp-top-cell" id="qpPointCell"><label for="qpPoint">薪點（本薪）</label>
+<select id="qpPoint"></select></div>
+<div class="qp-top-cell" id="qpEduCell"><label for="qpEdu">學歷</label>
+<select id="qpEdu">
+<option value="bachelor">學士／專科（最高本薪 450）</option>
+<option value="master">碩士以上（本薪可達 475 以上）</option>
+</select></div>
+<div class="qp-top-cell hidden" id="qpCareEduCell"><label for="qpCareEdu">教保員學歷</label>
+<select id="qpCareEdu">
+<option value="junior">教保員・專科</option>
+<option value="bachelor">教保員・學士</option>
+<option value="master">教保員・碩士以上</option>
+<option value="assistant">助理教保員</option>
+</select></div>
+<div class="qp-top-cell hidden" id="qpCareLevelCell"><label for="qpCareLevel">教保員級別</label>
+<select id="qpCareLevel"></select></div>
 </div>
 </div>
 <div class="qp-sec-lbl">二、職務與加給</div>
@@ -3133,9 +3149,21 @@ el.addEventListener("change",function(){if(sec.classList.contains("closed"))setS
 (function(){
 var dlg=$("quickPickDialog"),btn=$("quickPickBtn");
 if(!dlg||!btn)return;
+function syncQpCareLevels(){
+var edu=$("qpCareEdu").value,sel=$("qpCareLevel"),cur=sel.value||$("careLevel").value||"1";
+var plus=(edu!=="assistant"&&VERSION!=="before")?2000:0,html="";
+CARE_SALARY[edu].forEach(function(amt,i){html+='<option value="'+(i+1)+'">第 '+(i+1)+' 級　月薪 '+fmt(amt+plus)+'</option>'});
+sel.innerHTML=html;
+sel.value=(parseInt(cur,10)>=1&&parseInt(cur,10)<=20)?cur:"1";
+}
 function syncQpVisibility(){
-var id=$("qpIdentity").value,isCare=id==="caregiver",isAgent=id==="agent",isAsst=isCare&&$("careEdu").value==="assistant";
+var id=$("qpIdentity").value,isCare=id==="caregiver",isAgent=id==="agent",isAsst=isCare&&$("qpCareEdu").value==="assistant";
 $("qpStageCell").classList.toggle("hidden",isCare);
+$("qpPointCell").classList.toggle("hidden",isCare);
+$("qpEduCell").classList.toggle("hidden",isCare);
+$("qpCareEduCell").classList.toggle("hidden",!isCare);
+$("qpCareLevelCell").classList.toggle("hidden",!isCare);
+if(isCare)syncQpCareLevels();
 $("qpWrapHomeroom").classList.toggle("hidden",isCare);
 $("qpWrapSpecial").classList.toggle("hidden",isCare);
 $("qpWrapAdmin").classList.toggle("hidden",isAsst);
@@ -3159,10 +3187,17 @@ if(cb)it.classList.toggle("checked",!!cb.checked);
 dlg.querySelectorAll("input[type=checkbox]").forEach(function(cb){cb.addEventListener("change",syncQpExtras)});
 $("qpIdentity").addEventListener("change",syncQpVisibility);
 $("qpStage").addEventListener("change",syncQpVisibility);
+$("qpCareEdu").addEventListener("change",syncQpVisibility);
 function openQp(){
 var id=$("identity").value,isCare=id==="caregiver",isAgent=id==="agent";
+if(!$("qpPoint").options.length)$("qpPoint").innerHTML=$("salaryPoint").innerHTML;
 $("qpIdentity").value=id;
 $("qpStage").value=$("stage").value;
+$("qpPoint").value=$("salaryPoint").value;
+$("qpEdu").value=$("teacherEdu").value;
+$("qpCareEdu").value=$("careEdu").value;
+syncQpCareLevels();
+$("qpCareLevel").value=$("careLevel").value;
 syncQpVisibility();
 $("qpHomeroom").checked=$("homeroom").checked;
 var sp=parseInt($("special").value,10)||0;
@@ -3192,15 +3227,21 @@ $("qpCancelBtn").addEventListener("click",closeQp);
 dlg.addEventListener("click",function(e){if(e.target===dlg)closeQp()});
 $("qpApplyBtn").addEventListener("click",function(){
 var prevStage=$("stage").value;
-var id=$("qpIdentity").value,isCare=id==="caregiver",isAgent=id==="agent",isAsst=isCare&&$("careEdu").value==="assistant";
+var id=$("qpIdentity").value,isCare=id==="caregiver",isAgent=id==="agent",isAsst=isCare&&$("qpCareEdu").value==="assistant";
 $("identity").value=id;
 if(!isCare){
 var newStage=$("qpStage").value;
 $("stage").value=newStage;
+$("salaryPoint").value=$("qpPoint").value;
+$("teacherEdu").value=$("qpEdu").value;
 if(newStage!==prevStage){
 if(STAGE_RATE[newStage])$("subRate").value=STAGE_RATE[newStage];
 else if(newStage==="kinder")$("subRate").value="0";
 }
+}else{
+$("careEdu").value=$("qpCareEdu").value;
+updateCareLevelOptions();
+$("careLevel").value=$("qpCareLevel").value;
 }
 if(!isCare){
 $("homeroom").checked=$("qpHomeroom").checked;
@@ -3283,7 +3324,7 @@ if('serviceWorker' in navigator){
   }).catch(function(){});
 }
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v28</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v29</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 <div id="json-backup-pill" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:7999;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,'Noto Sans TC',sans-serif"><button type="button" id="jb-exp" style="padding:3px 8px;border-radius:999px;border:1px solid #1b5e3c;background:#1b5e3c;color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📤 匯出JSON</button><label style="padding:3px 8px;border-radius:999px;border:1px solid rgba(110,95,75,.3);background:rgba(255,253,248,.92);color:#4a3f35;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📥 匯入JSON<input type="file" id="jb-imp" accept=".json,application/json" style="display:none"></label></div>
 <style>@media print{#json-backup-pill,#app-ver-pill{display:none!important}}</style>
