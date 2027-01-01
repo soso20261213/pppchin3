@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone57">
+<meta name="version" content="standalone58">
 <link rel="manifest" href="manifest.webmanifest?v=new3">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v3.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icons/apple-touch-icon-v3.png">
@@ -392,7 +392,7 @@ h1{font-size:1.28rem;line-height:1.25;margin:10px 2px 0}
 .scenarios-toggle{flex:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;height:27px;min-height:27px;padding:2px 12px;font-size:12.5px;font-weight:800;color:#1f5c4e;background:var(--mint-bg);border:1px solid var(--mint);border-radius:99px;line-height:1.2;white-space:nowrap}
 .quickpick-btn{flex:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;height:30px;min-height:30px;padding:2px 13px;font-size:13px;font-weight:900;color:#fff;background:linear-gradient(180deg,#2e7d6b 0%,#236253 100%);border:1px solid #1d5144;border-radius:99px;line-height:1.2;white-space:nowrap;box-shadow:0 2px 6px rgba(46,125,107,.22)}
 .quickpick-btn:active{transform:scale(.97)}
-dialog#quickPickDialog{border:none;border-radius:18px;padding:0;width:min(94vw,520px);max-height:90dvh;background:#fffdf7;color:var(--ink);box-shadow:0 18px 50px rgba(60,40,10,.35);margin:auto}
+dialog#quickPickDialog{border:none;border-radius:18px;padding:0;width:min(94vw,580px);max-height:90dvh;background:#fffdf7;color:var(--ink);box-shadow:0 18px 50px rgba(60,40,10,.35);margin:auto}
 dialog#quickPickDialog[open]{display:flex;flex-direction:column}
 dialog#quickPickDialog::backdrop{background:rgba(59,45,35,.48)}
 .qp-head{background:var(--mint);color:#fff;font-weight:900;font-size:1.08rem;padding:11px 16px;text-align:center;flex:none}
@@ -405,9 +405,9 @@ dialog#quickPickDialog::backdrop{background:rgba(59,45,35,.48)}
 .qp-check input[type=checkbox]{width:20px;height:20px;min-height:20px;accent-color:var(--mint);cursor:pointer;flex:none;margin:0}
 .qp-check .qp-sub{font-size:.8rem;font-weight:600;color:var(--muted);margin-left:auto}
 .qp-extra{display:flex;flex-direction:column;gap:7px;padding-top:6px;border-top:1px dashed #d8cbb3}
-.qp-extra select,.qp-top-grid select{min-height:36px;padding:5px 10px;font-size:.9rem}
+.qp-extra select,.qp-top-grid select{min-height:38px;padding:5px 8px;font-size:.88rem}
 .qp-top-grid{display:grid;grid-template-columns:1fr;gap:8px}
-@media(min-width:460px){.qp-top-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:460px){.qp-top-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
 .qp-top-cell{display:flex;flex-direction:column;gap:4px}
 .qp-top-cell label{font-size:.82rem;font-weight:800;color:var(--muted)}
 .qp-foot{display:flex;gap:8px;padding:11px 16px calc(11px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1.5px solid var(--line);flex:none}
@@ -1509,8 +1509,8 @@ function xianSha256(input){
 <select id="qpPoint"></select></div>
 <div class="qp-top-cell" id="qpEduCell"><label for="qpEdu">學歷</label>
 <select id="qpEdu">
-<option value="bachelor">學士／專科（最高本薪 450）</option>
-<option value="master">碩士以上（本薪可達 475 以上）</option>
+<option value="bachelor">學士／專科</option>
+<option value="master">碩士以上</option>
 </select></div>
 <div class="qp-top-cell hidden" id="qpCareEduCell"><label for="qpCareEdu">教保員學歷</label>
 <select id="qpCareEdu">
@@ -3324,7 +3324,7 @@ if('serviceWorker' in navigator){
   }).catch(function(){});
 }
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v29</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v30</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 <div id="json-backup-pill" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:7999;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,'Noto Sans TC',sans-serif"><button type="button" id="jb-exp" style="padding:3px 8px;border-radius:999px;border:1px solid #1b5e3c;background:#1b5e3c;color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📤 匯出JSON</button><label style="padding:3px 8px;border-radius:999px;border:1px solid rgba(110,95,75,.3);background:rgba(255,253,248,.92);color:#4a3f35;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📥 匯入JSON<input type="file" id="jb-imp" accept=".json,application/json" style="display:none"></label></div>
 <style>@media print{#json-backup-pill,#app-ver-pill{display:none!important}}</style>
