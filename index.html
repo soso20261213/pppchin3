@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone51">
+<meta name="version" content="standalone52">
 <link rel="manifest" href="manifest.webmanifest?v=new3">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v3.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icons/apple-touch-icon-v3.png">
@@ -871,8 +871,8 @@ function xianSha256(input){
 </div>
 <div class="field"><span class="flabel">身分</span>
 <select id="identity">
-<option value="formalOld">正式教師（112/7/1 前初任）</option>
-<option value="formalNew">正式教師（112/7/1 後初任）</option>
+<option value="formalOld">正式教師（112/7/1 前初任／舊制）</option>
+<option value="formalNew">正式教師（112/7/1 後初任／新制）</option>
 <option value="agent">代理教師</option>
 <option value="caregiver">教保員（公幼契約進用）</option>
 </select>
@@ -1530,7 +1530,7 @@ var TERMS={
 "就業保險":"代理教師與教保員參加的保險，育兒留停津貼由此給付，116/1/1 起 6+3 個月。",
 "就業保險法":"規範就業保險與育兒留職停薪津貼的法律，115/11/13 三讀修正、116/1/1 施行。",
 "投保薪資":"雇主申報的保險級距金額，不是實領薪水；育兒留停津貼以留停前 6 個月平均投保薪資計算。",
-"流產假":"懷孕流產時可請的假，正式教師依懷孕週數給 42／21／14 日，不得扣薪。","事假":"因私事請的假，每學年7日，超過規定日數按日扣薪。","病假":"因疾病或安胎休養請的假，每學年28日內不扣薪。","生理假":"女性教師每月得請1日，全學年未逾3日不併入病假。","休假":"兼任行政職務教師依服務年資核給的年假，寒暑假實施為原則。","公假":"因公務或經核准進修等事由請的假，期間薪資照給。","國旅卡":"休假補助用的國民旅遊卡，具10日以上休假資格者至少休畢10日。","身心調適假":"每學年3日、併入事假計算，不用附證明，學校不得拒絕。","家庭照顧假":"照顧家庭成員的假，每學年7日併入事假，不計入考核事病假。","延長病假":"重病或安胎經核准的長期病假，2年內合併不得超過1年。","在職進修":"任教期間再進修學位或知能，分公餘、部分辦公時間與全時三種。","學歷改敘":"進修取得較高學歷後，依新學歷重新核定薪級。","婚假":"結婚給的假，14日，登記日前10日起3個月內請畢。","喪假":"親屬死亡給的假，依親等5至15日，百日內請畢。","二代健保補充保費":"獎金超過投保金額4倍的部分，要扣2.11%補充保費。","公教生活津貼":"正式公教人員的結婚、生育、喪葬與子女教育補助。","不休假加班費":"兼行政因公務核准沒休完的休假，改領的加班費。"
+"流產假":"懷孕流產時可請的假，正式教師依懷孕週數給 42／21／14 日，不得扣薪。","事假":"因私事請的假，每學年7日，超過規定日數按日扣薪。","病假":"因疾病或安胎休養請的假，每學年28日內不扣薪。","生理假":"女性教師每月得請1日，全學年未逾3日不併入病假。","休假":"兼任行政職務教師依服務年資核給的年假，寒暑假實施為原則。","公假":"因公務或經核准進修等事由請的假，期間薪資照給。","國旅卡":"休假補助用的國民旅遊卡，具10日以上休假資格者至少休畢10日。","身心調適假":"每學年3日、併入事假計算，不用附證明，學校不得拒絕。","家庭照顧假":"照顧家庭成員的假，每學年7日併入事假，不計入考核事病假。","延長病假":"重病或安胎經核准的長期病假，2年內合併不得超過1年。","在職進修":"任教期間再進修學位或知能，分公餘、部分辦公時間與全時三種。","學歷改敘":"進修取得較高學歷後，依新學歷重新核定薪級。","婚假":"結婚給的假，14日，登記日前10日起3個月內請畢。","喪假":"親屬死亡給的假，依親等5至15日，百日內請畢。","二代健保補充保費":"獎金超過投保金額4倍的部分，要扣2.11%補充保費。","公教生活津貼":"正式公教人員的結婚、生育、喪葬與子女教育補助。","超過 10 日休假補助費":"前 10 日強制休假須刷國旅卡（每日 1,600 元）；第 11 日起只要實際有請休假，免刷卡、免附收據，每休 1 日直接發 600 元現金補助。若因公務核准未休，可改領不休假加班費（二選一，不重複領）。","不休假加班費":"兼行政因公務核准沒休完的休假，改領的加班費。"
 };
 
 /* salary point options */
@@ -1578,7 +1578,7 @@ $("verBefore").classList.toggle("on",VERSION==="before");
 $("verAfter").setAttribute("aria-pressed",VERSION==="after"?"true":"false");
 $("verBefore").setAttribute("aria-pressed",VERSION==="before"?"true":"false");
 }
-var IDENTITY_NAME={formalOld:"正式教師（112/7/1 前初任）",formalNew:"正式教師（112/7/1 後初任）",agent:"代理教師",caregiver:"教保員（公幼契約進用）"};
+var IDENTITY_NAME={formalOld:"正式教師（112/7/1 前初任／舊制）",formalNew:"正式教師（112/7/1 後初任／新制）",agent:"代理教師",caregiver:"教保員（公幼契約進用）"};
 function careSubtitle(r){return r.careEdu==="assistant"?("助理教保員・第 "+r.careLevel+" 級"):(IDENTITY_NAME.caregiver+"・"+CARE_EDU_NAME[r.careEdu]+"・第 "+r.careLevel+" 級")}
 function updateCareLevelOptions(){
 var edu=$("careEdu").value,sel=$("careLevel");
@@ -2099,7 +2099,7 @@ $("leaveEntitledHint").textContent=(leave.fromDate?"已由到職日自動換算�
 $("leaveOvertimeHint").textContent="上限為超過 10 日之未休天數，目前最多 "+leave.overtimeCap+" 日";
 $("leaveDetail").innerHTML=
 taxRow(termBtn("國旅卡")+"補助","min(預計休假 "+leave.plan+" 日, 10) × 1,600",leave.card)+
-taxRow("超過 10 日休假補助費","max(0, "+leave.plan+" − 10) × 600",leave.extra)+
+taxRow(termBtn("超過 10 日休假補助費"),"max(0, "+leave.plan+" − 10) × 600（第 11 日起有休即領，免刷國旅卡）",leave.extra)+
 taxRow("預估"+termBtn("不休假加班費"),"(本薪＋學術研究＋主管加給)/30 × "+leave.overtimeDays+" 日",leave.overtime)+
 taxRow("休假補助與加班費合計","",leave.total,false,true);
 $("leaveAddBtn").textContent=leave.total>0?("＋ 把這筆 "+fmt(leave.total)+" 元算進本月薪水"):"＋ 算進本月薪水";
@@ -2660,7 +2660,7 @@ t="<table><tbody>"+
 vaRow("服務年資／核給休假",leave.years+" 年／"+leave.entitled+" 日")+
 vaRow("預計休假日數",leave.plan+" 日")+
 vaAmt(termBtn("國旅卡")+"補助","",leave.card,false)+
-vaAmt("超過 10 日休假補助費","",leave.extra,false)+
+vaAmt(termBtn("超過 10 日休假補助費"),"第 11 日起有休即領 600 元／日，免刷國旅卡",leave.extra,false)+
 vaAmt("預估"+termBtn("不休假加班費"),leave.overtimeDays+" 日",leave.overtime,false)+
 '<tr class="total"><td>休假補助與加班費合計</td><td class="amt">'+fmt(leave.total)+"</td></tr></tbody></table>";
 h+=vaSec("11","兼行政休假補助試算","h-lav",t);
@@ -3036,7 +3036,7 @@ if('serviceWorker' in navigator){
   }).catch(function(){});
 }
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v23</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v24</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 <div id="json-backup-pill" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:7999;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,'Noto Sans TC',sans-serif"><button type="button" id="jb-exp" style="padding:3px 8px;border-radius:999px;border:1px solid #1b5e3c;background:#1b5e3c;color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📤 匯出JSON</button><label style="padding:3px 8px;border-radius:999px;border:1px solid rgba(110,95,75,.3);background:rgba(255,253,248,.92);color:#4a3f35;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📥 匯入JSON<input type="file" id="jb-imp" accept=".json,application/json" style="display:none"></label></div>
 <style>@media print{#json-backup-pill,#app-ver-pill{display:none!important}}</style>
