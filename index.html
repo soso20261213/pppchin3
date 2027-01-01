@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone55">
+<meta name="version" content="standalone56">
 <link rel="manifest" href="manifest.webmanifest?v=new3">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v3.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icons/apple-touch-icon-v3.png">
@@ -405,7 +405,11 @@ dialog#quickPickDialog::backdrop{background:rgba(59,45,35,.48)}
 .qp-check input[type=checkbox]{width:20px;height:20px;min-height:20px;accent-color:var(--mint);cursor:pointer;flex:none;margin:0}
 .qp-check .qp-sub{font-size:.8rem;font-weight:600;color:var(--muted);margin-left:auto}
 .qp-extra{display:flex;flex-direction:column;gap:7px;padding-top:6px;border-top:1px dashed #d8cbb3}
-.qp-extra select{min-height:36px;padding:5px 10px;font-size:.9rem}
+.qp-extra select,.qp-top-grid select{min-height:36px;padding:5px 10px;font-size:.9rem}
+.qp-top-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:460px){.qp-top-grid{grid-template-columns:1fr 1fr}}
+.qp-top-cell{display:flex;flex-direction:column;gap:4px}
+.qp-top-cell label{font-size:.82rem;font-weight:800;color:var(--muted)}
 .qp-foot{display:flex;gap:8px;padding:11px 16px calc(11px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1.5px solid var(--line);flex:none}
 .qp-foot .btn{flex:1;min-height:42px;padding:8px 12px;font-size:.98rem}
 .qp-foot .btn.cancel{background:#fff;color:var(--muted);border:1.5px solid #cbb894}
@@ -1483,8 +1487,27 @@ function xianSha256(input){
 <dialog id="quickPickDialog" aria-labelledby="qpTitle">
 <div class="qp-head" id="qpTitle">☑️ 快速勾選大項（自動帶入）</div>
 <div class="qp-body">
-<p class="qp-note">薪點與學歷請在 01 基本設定選擇；其餘職務、加給與常見項目在這裡一次勾好，按「套用並自動帶入」系統就會幫您填好並展開對應區塊。</p>
-<div class="qp-sec-lbl">一、職務與加給</div>
+<p class="qp-note">薪點與學歷請在 01 基本設定選擇；其餘身分、階段、職務加給與常見大項在這裡一次選好勾好，按「套用並自動帶入」即完成設定並展開對應區塊。</p>
+<div class="qp-sec-lbl">一、身分與學校階段</div>
+<div class="qp-item">
+<div class="qp-top-grid">
+<div class="qp-top-cell"><label for="qpIdentity">身分</label>
+<select id="qpIdentity">
+<option value="formalOld">正式教師（112/7/1 前初任／舊制）</option>
+<option value="formalNew">正式教師（112/7/1 後初任／新制）</option>
+<option value="agent">代理教師</option>
+<option value="caregiver">教保員（公幼契約進用）</option>
+</select></div>
+<div class="qp-top-cell" id="qpStageCell"><label for="qpStage">學校階段</label>
+<select id="qpStage">
+<option value="kinder">幼教老師（幼兒園）</option>
+<option value="elem">國小</option>
+<option value="junior">國中</option>
+<option value="senior">高中</option>
+</select></div>
+</div>
+</div>
+<div class="qp-sec-lbl">二、職務與加給</div>
 <div class="qp-item" id="qpWrapHomeroom"><label class="qp-check"><input type="checkbox" id="qpHomeroom"><span>兼任導師</span><span class="qp-sub">+4,000／月</span></label></div>
 <div class="qp-item" id="qpWrapSpecial">
 <label class="qp-check"><input type="checkbox" id="qpSpecial"><span>特教職務加給</span><span class="qp-sub">2,800 或 900</span></label>
@@ -1517,7 +1540,7 @@ function xianSha256(input){
 </div>
 <div class="qp-item hidden" id="qpWrapCert"><label class="qp-check"><input type="checkbox" id="qpCert"><span>具合格教師證</span><span class="qp-sub">代理／教保員適用</span></label></div>
 
-<div class="qp-sec-lbl">二、其他常見大項（勾選即展開對應區）</div>
+<div class="qp-sec-lbl">三、其他常見大項（勾選即展開對應區）</div>
 <div class="qp-item" id="qpWrapDep">
 <label class="qp-check"><input type="checkbox" id="qpDep"><span>健保依附眷屬</span><span class="qp-sub">未勾＝僅本人</span></label>
 <div class="qp-extra hidden" id="qpDepExtra">
@@ -3110,6 +3133,20 @@ el.addEventListener("change",function(){if(sec.classList.contains("closed"))setS
 (function(){
 var dlg=$("quickPickDialog"),btn=$("quickPickBtn");
 if(!dlg||!btn)return;
+function syncQpVisibility(){
+var id=$("qpIdentity").value,isCare=id==="caregiver",isAgent=id==="agent",isAsst=isCare&&$("careEdu").value==="assistant";
+$("qpStageCell").classList.toggle("hidden",isCare);
+$("qpWrapHomeroom").classList.toggle("hidden",isCare);
+$("qpWrapSpecial").classList.toggle("hidden",isCare);
+$("qpWrapAdmin").classList.toggle("hidden",isAsst);
+$("qpWrapCert").classList.toggle("hidden",!(isAgent||(isCare&&!isAsst)));
+var roleSel=$("qpAdminRole"),stg=$("qpStage").value;
+for(var i=0;i<roleSel.options.length;i++){
+var v=roleSel.options[i].value;
+roleSel.options[i].hidden=isCare?(v!=="leader"&&v!=="director1"&&v!=="kinderPrincipal"):(v==="kinderPrincipal"&&stg!=="kinder");
+}
+if(roleSel.options[roleSel.selectedIndex]&&roleSel.options[roleSel.selectedIndex].hidden)roleSel.value="leader";
+}
 function syncQpExtras(){
 $("qpSpecialExtra").classList.toggle("hidden",!$("qpSpecial").checked);
 $("qpAdminExtra").classList.toggle("hidden",!$("qpAdmin").checked);
@@ -3120,12 +3157,13 @@ if(cb)it.classList.toggle("checked",!!cb.checked);
 });
 }
 dlg.querySelectorAll("input[type=checkbox]").forEach(function(cb){cb.addEventListener("change",syncQpExtras)});
+$("qpIdentity").addEventListener("change",syncQpVisibility);
+$("qpStage").addEventListener("change",syncQpVisibility);
 function openQp(){
-var id=$("identity").value,isCare=id==="caregiver",isAgent=id==="agent",isAsst=isCare&&$("careEdu").value==="assistant";
-$("qpWrapHomeroom").classList.toggle("hidden",isCare);
-$("qpWrapSpecial").classList.toggle("hidden",isCare);
-$("qpWrapAdmin").classList.toggle("hidden",isAsst);
-$("qpWrapCert").classList.toggle("hidden",!(isAgent||(isCare&&!isAsst)));
+var id=$("identity").value,isCare=id==="caregiver",isAgent=id==="agent";
+$("qpIdentity").value=id;
+$("qpStage").value=$("stage").value;
+syncQpVisibility();
 $("qpHomeroom").checked=$("homeroom").checked;
 var sp=parseInt($("special").value,10)||0;
 $("qpSpecial").checked=sp>0;
@@ -3133,10 +3171,6 @@ if(sp>0)$("qpSpecialVal").value=String(sp);
 var curAdm=isCare?$("careAdminRole").value:$("adminRole").value;
 $("qpAdmin").checked=curAdm!=="none";
 var roleSel=$("qpAdminRole");
-for(var i=0;i<roleSel.options.length;i++){
-var v=roleSel.options[i].value;
-roleSel.options[i].hidden=isCare?(v!=="leader"&&v!=="director1"&&v!=="kinderPrincipal"):(v==="kinderPrincipal"&&$("stage").value!=="kinder");
-}
 if(curAdm!=="none")roleSel.value=isCare?(curAdm==="director"?"director1":curAdm==="principal"?"kinderPrincipal":"leader"):curAdm;
 $("qpAdminBonus").value=$("adminBonus").value;
 $("qpCert").checked=isAgent?$("cert").checked:$("careCert").checked;
@@ -3157,7 +3191,17 @@ btn.addEventListener("click",openQp);
 $("qpCancelBtn").addEventListener("click",closeQp);
 dlg.addEventListener("click",function(e){if(e.target===dlg)closeQp()});
 $("qpApplyBtn").addEventListener("click",function(){
-var id=$("identity").value,isCare=id==="caregiver",isAgent=id==="agent",isAsst=isCare&&$("careEdu").value==="assistant";
+var prevStage=$("stage").value;
+var id=$("qpIdentity").value,isCare=id==="caregiver",isAgent=id==="agent",isAsst=isCare&&$("careEdu").value==="assistant";
+$("identity").value=id;
+if(!isCare){
+var newStage=$("qpStage").value;
+$("stage").value=newStage;
+if(newStage!==prevStage){
+if(STAGE_RATE[newStage])$("subRate").value=STAGE_RATE[newStage];
+else if(newStage==="kinder")$("subRate").value="0";
+}
+}
 if(!isCare){
 $("homeroom").checked=$("qpHomeroom").checked;
 $("special").value=$("qpSpecial").checked?$("qpSpecialVal").value:"0";
@@ -3239,7 +3283,7 @@ if('serviceWorker' in navigator){
   }).catch(function(){});
 }
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v27</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v28</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 <div id="json-backup-pill" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:7999;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,'Noto Sans TC',sans-serif"><button type="button" id="jb-exp" style="padding:3px 8px;border-radius:999px;border:1px solid #1b5e3c;background:#1b5e3c;color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📤 匯出JSON</button><label style="padding:3px 8px;border-radius:999px;border:1px solid rgba(110,95,75,.3);background:rgba(255,253,248,.92);color:#4a3f35;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📥 匯入JSON<input type="file" id="jb-imp" accept=".json,application/json" style="display:none"></label></div>
 <style>@media print{#json-backup-pill,#app-ver-pill{display:none!important}}</style>
