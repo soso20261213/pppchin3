@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone58">
+<meta name="version" content="standalone59">
 <link rel="manifest" href="manifest.webmanifest?v=new3">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v3.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icons/apple-touch-icon-v3.png">
@@ -1552,7 +1552,14 @@ function xianSha256(input){
 <option value="2000">行政工作獎金：第一級 2,000</option>
 <option value="custom">行政工作獎金：縣市加碼／自訂金額</option>
 </select>
+<input type="number" id="qpAdminBonusCustom" class="hidden" inputmode="numeric" min="0" step="100" placeholder="填每月合計金額，例：2000、3000" style="min-height:36px;padding:5px 10px;font-size:.9rem">
+<select id="qpAdminBonusMode" class="hidden" aria-label="行政工作獎金發放方式">
+<option value="monthly">發放方式：當月隨薪發（計入本月與全年）</option>
+<option value="semester">發放方式：學期／另行核發（不入本月，計入全年）</option>
+<option value="unpaid">發放方式：暫未核發（本月與全年先不計）</option>
+</select>
 </div>
+<div class="hint hidden" id="qpBothWarn" style="color:#a03d1e;font-weight:700;margin:0">⚠️ 同時勾選導師與行政：須經主管機關核准才可同時支領，若無兼領請只勾一項。</div>
 </div>
 <div class="qp-item hidden" id="qpWrapCert"><label class="qp-check"><input type="checkbox" id="qpCert"><span>具合格教師證</span><span class="qp-sub">代理／教保員適用</span></label></div>
 
@@ -3156,7 +3163,8 @@ CARE_SALARY[edu].forEach(function(amt,i){html+='<option value="'+(i+1)+'">第 '+
 sel.innerHTML=html;
 sel.value=(parseInt(cur,10)>=1&&parseInt(cur,10)<=20)?cur:"1";
 }
-function syncQpVisibility(){
+var qpLastId="";
+function syncQpVisibility(isInit){
 var id=$("qpIdentity").value,isCare=id==="caregiver",isAgent=id==="agent",isAsst=isCare&&$("qpCareEdu").value==="assistant";
 $("qpStageCell").classList.toggle("hidden",isCare);
 $("qpPointCell").classList.toggle("hidden",isCare);
@@ -3168,16 +3176,28 @@ $("qpWrapHomeroom").classList.toggle("hidden",isCare);
 $("qpWrapSpecial").classList.toggle("hidden",isCare);
 $("qpWrapAdmin").classList.toggle("hidden",isAsst);
 $("qpWrapCert").classList.toggle("hidden",!(isAgent||(isCare&&!isAsst)));
+if(!isInit&&id!==qpLastId){
+if(isAgent)$("qpCert").checked=$("cert").checked;
+else if(isCare)$("qpCert").checked=$("careCert").checked;
+}
+qpLastId=id;
 var roleSel=$("qpAdminRole"),stg=$("qpStage").value;
 for(var i=0;i<roleSel.options.length;i++){
 var v=roleSel.options[i].value;
-roleSel.options[i].hidden=isCare?(v!=="leader"&&v!=="director1"&&v!=="kinderPrincipal"):(v==="kinderPrincipal"&&stg!=="kinder");
+var hide=isCare?(v!=="leader"&&v!=="director1"&&v!=="kinderPrincipal"):(v==="kinderPrincipal"&&stg!=="kinder");
+roleSel.options[i].hidden=hide;
+roleSel.options[i].disabled=hide;
 }
 if(roleSel.options[roleSel.selectedIndex]&&roleSel.options[roleSel.selectedIndex].hidden)roleSel.value="leader";
+syncQpExtras();
 }
 function syncQpExtras(){
 $("qpSpecialExtra").classList.toggle("hidden",!$("qpSpecial").checked);
 $("qpAdminExtra").classList.toggle("hidden",!$("qpAdmin").checked);
+var abVal=$("qpAdminBonus").value;
+$("qpAdminBonusCustom").classList.toggle("hidden",!($("qpAdmin").checked&&abVal==="custom"));
+$("qpAdminBonusMode").classList.toggle("hidden",!($("qpAdmin").checked&&abVal!=="0"));
+$("qpBothWarn").classList.toggle("hidden",!($("qpIdentity").value!=="caregiver"&&$("qpHomeroom").checked&&$("qpAdmin").checked));
 $("qpDepExtra").classList.toggle("hidden",!$("qpDep").checked);
 dlg.querySelectorAll(".qp-item").forEach(function(it){
 var cb=it.querySelector("input[type=checkbox]");
@@ -3185,9 +3205,10 @@ if(cb)it.classList.toggle("checked",!!cb.checked);
 });
 }
 dlg.querySelectorAll("input[type=checkbox]").forEach(function(cb){cb.addEventListener("change",syncQpExtras)});
-$("qpIdentity").addEventListener("change",syncQpVisibility);
-$("qpStage").addEventListener("change",syncQpVisibility);
-$("qpCareEdu").addEventListener("change",syncQpVisibility);
+$("qpAdminBonus").addEventListener("change",syncQpExtras);
+$("qpIdentity").addEventListener("change",function(){syncQpVisibility(false)});
+$("qpStage").addEventListener("change",function(){syncQpVisibility(false)});
+$("qpCareEdu").addEventListener("change",function(){syncQpVisibility(false)});
 function openQp(){
 var id=$("identity").value,isCare=id==="caregiver",isAgent=id==="agent";
 if(!$("qpPoint").options.length)$("qpPoint").innerHTML=$("salaryPoint").innerHTML;
@@ -3198,7 +3219,8 @@ $("qpEdu").value=$("teacherEdu").value;
 $("qpCareEdu").value=$("careEdu").value;
 syncQpCareLevels();
 $("qpCareLevel").value=$("careLevel").value;
-syncQpVisibility();
+qpLastId=id;
+syncQpVisibility(true);
 $("qpHomeroom").checked=$("homeroom").checked;
 var sp=parseInt($("special").value,10)||0;
 $("qpSpecial").checked=sp>0;
@@ -3208,7 +3230,9 @@ $("qpAdmin").checked=curAdm!=="none";
 var roleSel=$("qpAdminRole");
 if(curAdm!=="none")roleSel.value=isCare?(curAdm==="director"?"director1":curAdm==="principal"?"kinderPrincipal":"leader"):curAdm;
 $("qpAdminBonus").value=$("adminBonus").value;
-$("qpCert").checked=isAgent?$("cert").checked:$("careCert").checked;
+$("qpAdminBonusCustom").value=$("adminBonusCustom").value;
+$("qpAdminBonusMode").value=$("adminBonusMode").value||"monthly";
+$("qpCert").checked=isAgent?$("cert").checked:isCare?$("careCert").checked:$("cert").checked;
 var dep=parseInt($("dependents").value,10)||0;
 $("qpDep").checked=dep>0;
 if(dep>0)$("qpDepVal").value=String(dep);
@@ -3232,11 +3256,14 @@ $("identity").value=id;
 if(!isCare){
 var newStage=$("qpStage").value;
 $("stage").value=newStage;
+var isK=newStage==="kinder";
+$("kinderPrincipalOpt").hidden=!isK;
+$("kinderPrincipalOpt").disabled=!isK;
 $("salaryPoint").value=$("qpPoint").value;
 $("teacherEdu").value=$("qpEdu").value;
 if(newStage!==prevStage){
 if(STAGE_RATE[newStage])$("subRate").value=STAGE_RATE[newStage];
-else if(newStage==="kinder")$("subRate").value="0";
+else if(isK)$("subRate").value="0";
 }
 }else{
 $("careEdu").value=$("qpCareEdu").value;
@@ -3253,10 +3280,19 @@ var rv=$("qpAdminRole").value;
 if(isCare){$("careAdminRole").value=rv==="director1"?"director":rv==="kinderPrincipal"?"principal":"leader"}
 else{$("adminRole").value=rv}
 $("adminBonus").value=$("qpAdminBonus").value;
+$("adminBonusCustom").value=$("qpAdminBonus").value==="custom"?$("qpAdminBonusCustom").value:"";
+$("adminBonusMode").value=$("qpAdminBonus").value!=="0"?($("qpAdminBonusMode").value||"monthly"):"monthly";
 }else{
 if(isCare)$("careAdminRole").value="none";else $("adminRole").value="none";
 $("adminBonus").value="0";
+$("adminBonusCustom").value="";
+$("adminBonusMode").value="monthly";
 }
+}else{
+$("careAdminRole").value="none";
+$("adminBonus").value="0";
+$("adminBonusCustom").value="";
+$("adminBonusMode").value="monthly";
 }
 if(isAgent)$("cert").checked=$("qpCert").checked;
 else if(isCare&&!isAsst)$("careCert").checked=$("qpCert").checked;
@@ -3324,7 +3360,7 @@ if('serviceWorker' in navigator){
   }).catch(function(){});
 }
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v30</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v31</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 <div id="json-backup-pill" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:7999;display:inline-flex;align-items:center;gap:4px;font-family:system-ui,'Noto Sans TC',sans-serif"><button type="button" id="jb-exp" style="padding:3px 8px;border-radius:999px;border:1px solid #1b5e3c;background:#1b5e3c;color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📤 匯出JSON</button><label style="padding:3px 8px;border-radius:999px;border:1px solid rgba(110,95,75,.3);background:rgba(255,253,248,.92);color:#4a3f35;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)">📥 匯入JSON<input type="file" id="jb-imp" accept=".json,application/json" style="display:none"></label></div>
 <style>@media print{#json-backup-pill,#app-ver-pill{display:none!important}}</style>
